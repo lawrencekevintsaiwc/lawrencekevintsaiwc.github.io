@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CHM 旅館管理專業人員認證｜快問快答挑戰（全 397 題）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 65%, #090d16 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-serif-title {
+      font-family: 'Playfair Display', 'Noto Sans TC', serif;
+    }
+
+    /* 玻璃擬態卡片 */
+    .glass-card {
+      background: rgba(30, 41, 59, 0.8);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 選項按鈕動效 */
+    .option-btn {
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(245, 158, 11, 0.85);
+      background: rgba(51, 65, 85, 0.92);
+      box-shadow: 0 8px 20px -6px rgba(245, 158, 11, 0.28);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(0) scale(0.99);
+    }
+
+    /* 正確與錯誤動畫 */
+    @keyframes pulseSuccess {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.018); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes shakeError {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-7px); }
+      40% { transform: translateX(7px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    .animate-correct {
+      animation: pulseSuccess 0.38s ease-out forwards;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.3), rgba(5, 150, 105, 0.45)) !important;
+      border-color: #10b981 !important;
+      box-shadow: 0 0 25px rgba(16, 185, 129, 0.38);
+    }
+
+    .animate-wrong {
+      animation: shakeError 0.4s ease-in-out forwards;
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(185, 28, 28, 0.45)) !important;
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.32);
+    }
+
+    /* 連擊徽章彈跳 */
+    @keyframes popIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      75% { transform: scale(1.15); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .combo-pop {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    /* 頁面淡入 */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-enter {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-900">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 border-b border-amber-500/20 bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <button onclick="returnToMenu()" class="flex items-center gap-2.5 text-left group focus:outline-none">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-amber-500/20 group-hover:scale-105 transition">
+          CHM
+        </div>
+        <div>
+          <h1 class="text-sm sm:text-base font-bold text-amber-300 tracking-wide leading-tight">旅館管理專業人員認證</h1>
+          <p class="text-[11px] text-slate-400">全二十大單元完整題庫｜快問快答互動特訓（共 397 題）</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <!-- 計時器開關 -->
+        <button id="timerToggleBtn" onclick="toggleTimerSetting()" title="切換每題限時模式"
+          class="px-3 py-1.5 rounded-xl text-xs font-medium border border-slate-700 bg-slate-800/80 text-amber-300 hover:border-amber-400/50 transition flex items-center gap-1.5">
+          <span id="timerIcon">⏱️</span>
+          <span id="timerLabel">限時 20s</span>
+        </button>
+
+        <!-- 音效開關 -->
+        <button id="soundToggleBtn" onclick="toggleSound()" title="開啟或關閉音效"
+          class="p-2 rounded-xl border border-slate-700 bg-slate-800/80 text-slate-200 hover:border-amber-400/50 transition">
+          <span id="soundIcon">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="max-w-5xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ================= 1. 主選單畫面 ================= -->
+    <section id="menuScreen" class="screen-enter space-y-6">
+      <!-- 歡迎橫幅 -->
+      <div class="glass-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-3">
+          <span>✨ Fisher-Yates 雙重洗牌｜題目順序 × 四個選項順序 每次開局全自動打亂</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
+          CHM 認證快問快答挑戰賽（397 題全制霸版）
+        </h2>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+          完整收錄 <span class="text-amber-400 font-bold">全 20 大單元、397 道</span> 認證核心題庫。每次作答皆會重新打亂題序與 A/B/C/D 選項位置，徹底破除「背選項位置」盲點，訓練考場直覺反射！
+        </p>
+
+        <!-- 數據統計小卡 -->
+        <div class="grid grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-700/70">
+          <div class="bg-slate-900/65 rounded-2xl p-3 text-center border border-slate-800">
+            <div class="text-xs text-slate-400">題庫總數</div>
+            <div class="text-xl sm:text-2xl font-black text-amber-400 mt-0.5">397 <span class="text-xs font-normal text-slate-400">題</span></div>
+          </div>
+          <div class="bg-slate-900/65 rounded-2xl p-3 text-center border border-slate-800">
+            <div class="text-xs text-slate-400">歷史最高分</div>
+            <div id="bestScoreDisplay" class="text-xl sm:text-2xl font-black text-emerald-400 mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-900/65 rounded-2xl p-3 text-center border border-slate-800">
+            <div class="text-xs text-slate-400">待複習錯題</div>
+            <div id="wrongCountDisplay" class="text-xl sm:text-2xl font-black text-rose-400 mt-0.5">0 <span class="text-xs font-normal text-slate-400">題</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 核心挑戰模式選擇 -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <!-- 極速快問快答 20 題 -->
+        <button onclick="startGame('quick20')"
+          class="glass-card rounded-2xl p-5 text-left hover:border-amber-400 transition group relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-xl shadow-lg">
+              ⚡
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold">推薦暖身</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white mt-3.5 group-hover:text-amber-300 transition">極速隨機 20 題</h3>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">從全 397 題中隨機抽取 20 題進行高強度快節奏測驗，適合碎片時間快速刷題。</p>
+        </button>
+
+        <!-- 全部 397 題大挑戰 -->
+        <button onclick="startGame('all')"
+          class="glass-card rounded-2xl p-5 text-left hover:border-emerald-400 transition group relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 flex items-center justify-center text-xl shadow-lg">
+              🏆
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">完整通關</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white mt-3.5 group-hover:text-emerald-300 transition">全題庫 397 題馬拉松</h3>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">挑戰全部 20 大單元 397 道考題，題目與選項順序全打亂，全面檢驗應試實力。</p>
+        </button>
+
+        <!-- 全部 317 題大挑戰 -->
+        <button onclick="startGame('all')"
+          class="glass-card rounded-2xl p-5 text-left hover:border-emerald-400 transition group relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 flex items-center justify-center text-xl shadow-lg">
+              🏆
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 text-xs font-bold">完整通關</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white mt-3.5 group-hover:text-emerald-300 transition">全題庫 317 題馬拉松</h3>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">挑戰全部 16 大單元 317 道考題，題目與選項順序全打亂，全面檢驗應試實力。</p>
+        </button>
+
+        <!-- 錯題本特訓 -->
+        <button id="practiceWrongCardBtn" onclick="startGame('wrong')" disabled
+          class="glass-card rounded-2xl p-5 text-left hover:border-rose-400 disabled:opacity-50 disabled:hover:border-amber-500/25 disabled:cursor-not-allowed transition group relative overflow-hidden">
+          <div class="flex items-start justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center text-xl shadow-lg">
+              🎯
+            </div>
+            <span class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-300 text-xs font-bold"><span id="wrongBtnCount">0</span> 題待練</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white mt-3.5 group-hover:text-rose-300 transition">錯題本強化特訓</h3>
+          <p class="text-xs text-slate-400 mt-1 leading-relaxed">針對答錯過的題目反覆抽考，答對後自動移出錯題本，徹底消滅知識死角。</p>
+        </button>
+      </div>
+
+      <!-- 20 大單元分科特訓網格 -->
+      <div class="glass-card rounded-2xl p-5 sm:p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-bold text-amber-300 flex items-center gap-2">
+            <span>📚</span> 依二十大單元分科特訓（題序與選項皆自動洗牌）
+          </h3>
+          <span class="text-xs text-slate-400">點擊任一單元立即進入專項測驗</span>
+        </div>
+        <div id="unitGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- 動態生成 20 大單元卡片 -->
+        </div>
+      </div>
+
+      <!-- 鍵盤操作小提示 -->
+      <div class="text-center text-xs text-slate-500">
+        💡 電腦版支援鍵盤快選：按 <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">1~4</kbd> 或 <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">A~D</kbd> 作答，按 <kbd class="px-1.5 py-0.5 bg-slate-800 rounded border border-slate-700 text-slate-300">Enter / Space</kbd> 進入下一題
+      </div>
+    </section>
+
+    <!-- ================= 2. 遊戲答題畫面 ================= -->
+    <section id="quizScreen" class="hidden space-y-5">
+      <!-- 頂部狀態列：進度、分數、連擊 -->
+      <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="confirmQuit()" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">
+            ← 結束
+          </button>
+          <div>
+            <span id="unitBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30">
+              單元標籤
+            </span>
+            <div class="text-xs text-slate-400 mt-1">
+              第 <span id="currentQNum" class="text-white font-bold text-sm">1</span> / <span id="totalQNum">20</span> 題
+            </div>
+          </div>
+        </div>
+
+        <!-- 連擊與分數 -->
+        <div class="flex items-center gap-4">
+          <div id="comboBadge" class="hidden px-3 py-1 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-black text-xs shadow-lg">
+            🔥 <span id="comboCount">2</span> COMBO!
+          </div>
+          <div class="text-right">
+            <div class="text-[11px] text-slate-400">目前得分</div>
+            <div id="scoreDisplay" class="text-xl font-black text-amber-400 tabular-nums">0</div>
+          </div>
+        </div>
+
+        <!-- 整體進度條 -->
+        <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- 倒數計時條（限時模式顯示） -->
+      <div id="timerBarWrapper" class="w-full h-2.5 bg-slate-800/90 rounded-full overflow-hidden border border-slate-700/60">
+        <div id="timerBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-100 ease-linear" style="width: 100%"></div>
+      </div>
+
+      <!-- 題目卡片 -->
+      <div id="questionCard" class="glass-card rounded-3xl p-6 sm:p-8 space-y-6">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs text-slate-400">
+            <span id="originalIdLabel">原題庫編號 #1</span>
+            <span id="timerText" class="font-mono font-bold text-amber-300">20.0s</span>
+          </div>
+          <h2 id="questionText" class="text-lg sm:text-2xl font-bold text-white leading-snug tracking-wide">
+            題目載入中...
+          </h2>
+        </div>
+
+        <!-- 四個打亂後的選項按鈕 -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3">
+          <!-- 動態生成 -->
+        </div>
+
+        <!-- 答題回饋與下一題按鈕 -->
+        <div id="feedbackBox" class="hidden pt-4 border-t border-slate-700/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div id="feedbackTitle" class="font-black text-base flex items-center gap-2"></div>
+            <div id="feedbackDetail" class="text-xs sm:text-sm text-slate-300"></div>
+          </div>
+          <button id="nextBtn" onclick="nextQuestion()"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 shrink-0">
+            <span id="nextBtnText">下一題</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. 結算成績單畫面 ================= -->
+    <section id="resultScreen" class="hidden space-y-6">
+      <div class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-6 relative overflow-hidden">
+        <div id="resultRankIcon" class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-br from-amber-300 to-amber-600 text-slate-950 flex items-center justify-center text-4xl shadow-xl">
+          🏆
+        </div>
+
+        <div>
+          <div id="resultRankTitle" class="text-amber-300 font-bold text-sm tracking-widest uppercase">CHM 認證模擬測驗結果</div>
+          <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-black text-white mt-1">太棒了！表現優異！</h2>
+        </div>
+
+        <!-- 核心數據五宮格 -->
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">總得分</div>
+            <div id="finalScore" class="text-2xl font-black text-amber-400 mt-1">0</div>
+          </div>
+          <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">答對題數</div>
+            <div id="finalCorrect" class="text-2xl font-black text-emerald-400 mt-1">0 / 0</div>
+          </div>
+          <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">正確率</div>
+            <div id="finalAccuracy" class="text-2xl font-black text-sky-400 mt-1">0%</div>
+          </div>
+          <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">最高連擊</div>
+            <div id="finalMaxCombo" class="text-2xl font-black text-orange-400 mt-1">0</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-slate-900/70 rounded-2xl p-4 border border-slate-800">
+            <div class="text-xs text-slate-400">總花費時間</div>
+            <div id="finalTimeSpent" class="text-2xl font-black text-purple-400 mt-1">0s</div>
+          </div>
+        </div>
+
+        <!-- 本局答錯題目回顧 -->
+        <div id="sessionWrongReview" class="hidden text-left bg-slate-900/75 rounded-2xl p-5 border border-rose-500/30 space-y-3">
+          <h3 class="text-sm font-bold text-rose-300 flex items-center gap-2">
+            <span>📌</span> 本局答錯題目檢討（已自動加入錯題本）
+          </h3>
+          <div id="sessionWrongList" class="space-y-3 max-h-80 overflow-y-auto pr-1 text-xs sm:text-sm">
+            <!-- 動態生成錯題解析 -->
+          </div>
+        </div>
+
+        <!-- 結算按鈕列 -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button onclick="restartCurrentMode()"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-sm shadow-lg transition">
+            🔄 再玩一次（重新洗牌）
+          </button>
+          <button id="resultRetryWrongBtn" onclick="startGame('wrong')"
+            class="hidden w-full sm:w-auto px-6 py-3.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-bold text-sm shadow-lg transition">
+            🎯 立即重練錯題
+          </button>
+          <button onclick="returnToMenu()"
+            class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition">
+            🏠 返回主選單
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 自訂提示訊息框（取代 alert/confirm） -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="glass-card rounded-2xl p-6 max-w-sm w-full space-y-4 text-center">
+        <div class="text-3xl">⚠️</div>
+        <h3 id="modalTitle" class="text-lg font-bold text-white">確定要結束本局測驗嗎？</h3>
+        <p id="modalDesc" class="text-xs text-slate-300">目前的答題進度將不會計入結算成績。</p>
+        <div class="flex gap-3 pt-2">
+          <button onclick="closeModal()" class="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">
+            繼續答題
+          </button>
+          <button id="modalConfirmBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500 hover:bg-rose-400 text-white text-xs font-bold">
+            確定離開
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    /**
+     * 二十大單元中繼資料定義
+     */
+    const UNITS_META = [
+      { key: 'unit1', code: '單元一', title: '旅館產業結構實務' },
+      { key: 'unit2', code: '單元二', title: '旅館建設設備實務' },
+      { key: 'unit3', code: '單元三', title: '客務管理實務' },
+      { key: 'unit4', code: '單元四', title: '房務管理實務' },
+      { key: 'unit5', code: '單元五', title: '餐飲管理實務' },
+      { key: 'unit6', code: '單元六', title: '飲料管理實務' },
+      { key: 'unit7', code: '單元七', title: '人力資源管理實務' },
+      { key: 'unit8', code: '單元八', title: '業務行銷推廣實務' },
+      { key: 'unit9', code: '單元九', title: '安全與衛生管理實務' },
+      { key: 'unit10', code: '單元十', title: '休閒服務管理實務' },
+      { key: 'unit11', code: '單元十一', title: '俱樂部管理實務' },
+      { key: 'unit12', code: '單元十二', title: '工程管理實務' },
+      { key: 'unit13', code: '單元十三', title: '財務管理實務' },
+      { key: 'unit14', code: '單元十四', title: '總務管理實務' },
+      { key: 'unit15', code: '單元十五', title: '接待禮儀實務' },
+      { key: 'unit16', code: '單元十六', title: '電話禮儀實務' },
+      { key: 'unit17', code: '單元十七', title: '客訴與危機處理實務' },
+      { key: 'unit18', code: '單元十八', title: '優質服務實務' },
+      { key: 'unit19', code: '單元十九', title: '職業倫理實務' },
+      { key: 'unit20', code: '單元二十', title: '旅館永續發展實務' }
+    ];
+
+    /**
+     * 完整收錄 CHM 旅館管理專業人員認證 全二十大單元題庫（共 397 題）
+     * 格式：[單元代號, 題目, 選項1, 選項2, 選項3, 選項4, 正解索引0~3]
+     */
+    const RAW_DATA = [
+      // ==================== 單元一：旅館產業結構實務 (24題) ====================
+      ['unit1', '旅館在整建規劃，需投入大筆資金，固定資產占比高，故其經濟特性屬於？', '快速回收', '短期投資', '集中投資', '中期投資', 2],
+      ['unit1', '旅宿產業的經濟特性為何？', '商品無儲存性', '需求具波動性', '資本密集性高', '以上皆是', 3],
+      ['unit1', '住宿服務業之定義是從事何種住宿服務之行業，有些場所僅提供住宿服務，有些場所則提供結合何種之複合式服務？', '短期或臨時性；結合住宿、餐飲、交通及休閒設施', '短期或臨時性；結合住宿、餐飲及休閒設施', '月或臨時性；結合住宿、餐飲、交通及休閒設施', '半長期或臨時性住宿；結合住宿、餐飲及休閒設施', 0],
+      ['unit1', '下列何者非旅館產業的服務特性？', '產品不可儲存性', '需求多變性', '資本與勞力密集', '需求敏感性低', 3],
+      ['unit1', '旅館業基於在競爭的市場上與避免被模仿，應該採取？', '內部行銷', '區隔定位', '創新服務', '服務品質', 2],
+      ['unit1', '中華民國現行旅館評鑑制度是採？', '等級評鑑', '梅花評鑑', '星級評鑑', 'AAA評鑑', 2],
+      ['unit1', '旅館開發定位採用國家、地區或縣市的區隔方式是屬於？', '人口統計區隔', '心理區隔', '行為區隔', '地理區隔', 3],
+      ['unit1', '國內旅館家數，分布最多的地區？', '北部地區', '中部地區', '中南部地區', '南部地區', 0],
+      ['unit1', '國內福華飯店與長榮酒店是屬於何種類型態之經營方式？', '國內外的連鎖型旅館', '國內的連鎖型旅館', '加盟連鎖型旅館', '管理契約型旅館', 1],
+      ['unit1', '諾富特（Novotel）是屬於哪個旅館集團？', '希爾頓旅館集團（Hilton International Hotels）', '萬豪國際旅館集團（Marriott International）', '凱悅旅館集團（Hyatt Group）', '雅高旅館集團（Accor Group）', 3],
+      ['unit1', '國內哪個旅館品牌是屬於洲際旅館集團（InterContinental Hotels Group）旗下？', '晶華', '假日', '凱悅', '遠東國際', 1],
+      ['unit1', '麗思卡爾頓（Ritz-Carlton）是屬於哪個旅館集團？', '萬豪國際旅館集團（Marriott International）', '凱悅旅館集團（Hyatt Group）', '雅高旅館集團（Accor Group）', '希爾頓旅館集團（Hilton International Hotels）', 0],
+      ['unit1', '雅高旅館集團（Accor Group）是哪一國知名的旅館集團？', '美國', '英國', '法國', '義大利', 2],
+      ['unit1', '旅館產業可採用何種分析方式瞭解營運目標？', '日、週', '月、假日', '年度、季節', '以上皆是', 3],
+      ['unit1', '旅館產業進行節能減碳之社會行銷概念主要是？', '降低成本', '促銷的功能', '重視消費大眾的利益', '滿足市場需求', 2],
+      ['unit1', '旅館加盟商本身可藉母公司之品牌與形象開拓市場，並藉此提高名氣與身價。子公司可獲得母公司提供之管理作業標準、共享市場資訊、連鎖訂房系統與廣告宣傳等。請問是何種經營方式的優點？', '獨立經營', '加盟連鎖型', '管理契約型', '會員組織', 1],
+      ['unit1', '下列何者非觀光餐旅產業進行異業結盟的目的？', '分散風險', '開發新市場', '降低成本', '不需要開發新產品', 3],
+      ['unit1', '亞都麗緻旅館以精緻商務旅館自居，是採取何種行銷策略？', '品牌策略', '創新服務', '內部行銷', '區隔定位', 3],
+      ['unit1', '根據行政院主計處，行業標準分類，旅館產業是分類在？', 'I大類「住宿與餐飲類」', 'I大類「住宿與不動產類」', 'I大類「住宿與營造業」', 'I大類「住宿、娛樂及休閒服務業」', 0],
+      ['unit1', '旅館的營業支出，可以分為變動費用與以下哪項？', '固定費用', '裝潢費用', '人事費用', '水電費用', 0],
+      ['unit1', '旅館提供旅客完善的服務、清潔衛生、優良舒適與精緻的住宿設施，並設有二間以上餐廳、旅遊（商務）中心、會議室等設施，經過評鑑將可獲評為幾星級旅館？', '4星級', '5星級', '6星級', '5顆梅花', 0],
+      ['unit1', '參照中華民國交通部觀光署行政資訊網觀光雙語詞彙中英對照表，國內 International Tourist Hotels 是指？', '商務旅館', '國際觀光旅館', '一般觀光旅館', '度假旅館', 1],
+      ['unit1', '下列何者非連鎖旅館的型態？', '直營連鎖，租賃連鎖', '收購，委託經營管理', '會員連鎖，特許加盟', '創業投資連鎖', 3],
+      ['unit1', '旅館業者可以採用何種服務來提供客製化服務？', '接送服務', '餐點桌邊服務', '房間送餐服務', '管家服務', 3],
+
+      // ==================== 單元二：旅館建設設備實務 (20題) ====================
+      ['unit2', '綠色旅館的客房為節約水電、備品及洗滌劑對環境的汙染，所以？', '仍需每天更換布巾', '不換布巾', '沒有布巾', '不一定每天更換布巾', 3],
+      ['unit2', '在旅館中，下列四項何者的能源消耗費用最大？', '水費', '蒸氣費用', '燃料費用', '電費', 3],
+      ['unit2', '旅館照明系統設計，需注意哪些部份？', '色彩亮度', '光源投射方式', '節能因素', '以上皆是', 3],
+      ['unit2', '旅館的強電器系統設計，需有下列何項？', '供電系統', '緊急照明系統', '配電系統', '以上皆是', 3],
+      ['unit2', '下列何者是迄今為止最常見、成本最低的光源？', '人造光', '自然光', '螢光', '以上皆是', 1],
+      ['unit2', '旅館裝置時，依臺電規則供電，需憑藉下列何項來設置供電系統？', '契約容量約定', '供電說明書', '電力設計規範', '緊急電力契約', 0],
+      ['unit2', '旅館的成本支出關係著收入的百分比，對於每年成本支出的變化，下列描述何者適當？', '對於每年的變化可以忽視不管', '每年都一樣', '變化很大，但可以預測', '無法預測得知', 2],
+      ['unit2', '旅館設施的維護和運轉必須處於最佳狀態，是因為？', '設施的開發代表投資者在經營利潤與物業增值的投資報酬', '避免更多成本的投入', '設施具有增加飯店物業營收的關鍵影響力', '以上皆是', 3],
+      ['unit2', '大、中型旅館自設洗衣房比委託洗衣公司統包每日送洗，可降低下列何項？', '運輸車輛', '房間備品', '布件管理', '成本', 3],
+      ['unit2', '雙層玻璃的主要功能？', '抗反光', '保溫、隔音效果好', '防風', '以上皆非', 1],
+      ['unit2', '旅館通用的 FRP 玻璃纖維材質浴缸，具有下列何項優點？', '可大量製造', '價錢相對便宜', '安裝方便', '以上皆是', 3],
+      ['unit2', '興建整棟旅館建築物時，需考慮相關建築法，需視下列何項為參考？', '建蔽率', '容積率', '面臨道路寬度', '以上皆是', 3],
+      ['unit2', '燈具的清潔可使照明系統保持發出更亮的光，因此旅館應該多久進行一次燈具的清洗？', '半年一次', '每季一次', '依照旅館位置及需求制定清潔方案', '每天清潔', 2],
+      ['unit2', '在旅館內部空間，不論任何季節，主要供應下列何種系統？', '供應冷氣', '供熱', '加濕', '除濕', 0],
+      ['unit2', '有些旅館經營者認為某些環保行動會引起客人負面的反應，在這樣的考量下，應該採取何種作法來達到飯店環保策略？', '重新設計活動，使之看起來與原先不同，儘管在本質上其實是一樣的', '繼續執行，只要該環境計劃經過了旅館董事會議批准', '重新改寫活動方案中不被市政機構接受的部分', '讓員工、消費者和社區居民參與活動的開發與開展', 3],
+      ['unit2', '旅館是否設置洗衣房，需視下列何項為參考？', '洗滌量', '客房間數', '投資條件', '以上皆是', 3],
+      ['unit2', '旅館浴室化妝鏡，為了避免霧氣產生，會在鏡面背後加裝？', '瓦斯管', '加熱線圈', '太陽能板', '冷凝器', 1],
+      ['unit2', '旅館洗衣房的理想大小，取決於何？', '每天平均客人數量', '飯店餐廳的數量', '使用布製品的種類和數量', '以上所有', 3],
+      ['unit2', '旅館的弱電器系統設計，需有下列何項？', '通訊電話', '廣播', '網際網路', '以上皆是', 3],
+      ['unit2', '旅館在供應緊急停電時，需具有下列何項設備設計？', '電梯系統', '照明系統', '緊急備用發電機系統', '水力馬達', 2],
+
+      // ==================== 單元三：客務管理實務 (24題) ====================
+      ['unit3', '客人準備於飯店大廳內吸菸時？', '向客人開罰單', '立即制止，請其移動到可以吸菸區', '通知飯店保安，將客人趕走', '最好向上級報告，請總經理出面處理', 1],
+      ['unit3', '櫃台人員迎接客人應該？', '主動親切微笑', '勿眼神交會，避免客人尷尬', '因為需要使用電腦，所以坐著處理客人接待', '不用刻意笑臉迎接', 0],
+      ['unit3', '旅客打電話至櫃檯抱怨隔壁房抽菸嚴重，較適宜處理方式為？', '打電話告知隔壁房不要抽菸', '請房務去隔壁房告知不要抽菸', '立即安排換房，再撥電話告知隔壁房不行於房內抽菸', '安撫旅客忍耐', 2],
+      ['unit3', '身為公司第一線與客人接觸的櫃檯人員，其工作主要涉及以下哪些面向？', '溝通技巧', '電話禮儀', '接待禮儀', '以上皆是', 3],
+      ['unit3', '飯店客人欲離開，請飯店服務人員，將客人車輛駕至大門，應該回應？', '請其他飯店同事，陪同客人至停車場取車', '藉故告知客人因為人手不足，歸還鑰匙，指出停車場位置，請其自行前往', '先跟客人索取小費，再去將車子開來大門。', '親切確認客人的要求，告知客人大約幾分鐘可以將車取來，請其稍後，並迅速且小心的將車子駕至大門', 3],
+      ['unit3', '請問排房時，下列哪一種旅客的房間最好能盡量安排靠近電梯？', '行動不便的旅客', '帶小孩子的旅客', '商業旅客', '長期住客', 0],
+      ['unit3', '客人打電話到櫃檯，詢問遺失物，較適宜處理方式為？', '沒有看到喔', '下次幫您找找', '會請房務人員確認後，再與您電話告知', '客人離開後與飯店無關', 2],
+      ['unit3', '飯店 VIP 貴賓抵達，飯店第一線人員應該如何作為宜？', '應該一視同仁，請他排隊登記入住', '幫 VIP 貴賓，到入住排隊隊伍中插個隊，讓其能快點入住', '迅速通報主管，飯店高階主管應該出面接待，且事先確認二次接待路線與房況', '服務中心人員應該快速迎向前，快速安排入房，再去通知主管', 2],
+      ['unit3', '飯店人員在大廳發現客人遺留之雨傘，應該？', '其妥善保管，並登記拾獲地點／時間／樣式…等，並請服務中心同事留意，返回飯店找傘的客人正確性，才能交還遺失物', '客人應該不會來拿，飯店人員可以帶回家私人使用', '雨傘不是貴重物品，就移至飯店門口當愛心傘使用', '將傘轉移給飯店停車場人員使用，可為客人撐傘之使用', 0],
+      ['unit3', '下列哪一項工作不屬於服務中心的工作職掌？', '引導入住旅客到櫃檯', '旅客行李管理（寄存與領放）', '住客換房時之行李處理作業', '檢查客房冰箱飲料', 3],
+      ['unit3', '汽車旅館型櫃檯人員，對於服務流程上，較注重於客人隱私與下列何者？', '辦理入住時間', '汽車品牌', '人員數量', '以上皆是', 3],
+      ['unit3', '未事先訂房而自己來旅館住宿的客人稱為？', 'come in', 'FIT (foreign individual tourist)', 'walk-in', 'service charge', 2],
+      ['unit3', '一般旅館所設商務中心，歸屬於那個部門維護管理？', '餐飲部', '房務部', '客務部', '業務部', 2],
+      ['unit3', '遇到大型團體入住時，可以如何減少 CHECK IN 時間，如何避免讓團體擠在大廳影響其他旅客？', '請團體提早 CHECK IN', '先將房卡準備好，直接至遊覽車上發放房卡，並說明相關注意事項，旅客下車後即可直接進房', '依照正常 CHECK IN 流程辦理', '請團體旅客分批 CHECK IN', 1],
+      ['unit3', '旅客打電話至櫃檯抱怨隔壁房嘻笑的聲音太大聲，已經嚴重干擾到該旅客休息，請問身為客務人員的你要如何處理較適宜？', '直接打電話給發出噪音的旅客，告知他們已干擾到隔壁的旅客', '請房務人員去敲門請客人小聲一點', '查詢是否有其他空房，先替投訴的旅客更換房間；再撥電話請發出噪音的旅客是否可將電視聲音關小聲一點', '安撫投訴的旅客，並請該旅客盡量忍耐', 2],
+      ['unit3', '旅館為縮短旅客抵達時登記作業時間，減少錯誤並方便作業，通常於旅客到達前已為預先訂房之旅客排定了房間，此稱為？', '配房', '換房', '排房', '賣房', 2],
+      ['unit3', '房號 1310 的客人打電話至櫃檯，客訴房間蚊子多，請問櫃台人員該如何處理？', '拿捕蚊燈給旅客', '誠心地向旅客致歉，並立即幫客人更換至高樓層的客房', '請房務人員拿蚊香給客人', '跟旅客致歉，並解釋飯店沒發生過這種事情', 1],
+      ['unit3', '服務復原（service recovery）指的是？', '提供道歉或補償來彌補服務失誤，以挽回不滿意顧客的心', '員工顧客服務訓練課程結束後，讓員工輕鬆一下以恢復精神', '服務顧客的第一線員工重回工作崗位', '顧客服務計畫', 0],
+      ['unit3', '確認旅客訂房記錄時，下列何項資料較不具重要性？', '訂房者姓名', '付款方式', '出生年月日', '房價', 2],
+      ['unit3', '戶外雨天，飯店來客攜傘至飯店，應該？', '請客人自行將傘擺飯店大門外', '因為怕弄濕飯店地面，嚴格禁止客人攜帶濕傘入內', '為客人提供傘套', '請客人登記，將傘收入行李庫房', 2],
+      ['unit3', '第一線與客人接觸的櫃檯人員，適合的服務工作態度？', '合宜溝通方式', '親切電話禮儀', '貼心服務流程', '以上皆是', 3],
+      ['unit3', '深夜遇有詢問有否空房之醉客，應該如何處置？', '藉故拒收酒醉客人', '將其留置大廳沙發區一晚，並予監視，以策安全', '問出地址，幫客人叫計程車，請司機送他回家', '觀察酒醉程度，先安排至大廳等候沙發，給與溫水，待稍清醒後，協助登記入住，且陪伴至客房', 3],
+      ['unit3', '旅客持住宿卷（Voucher）住宿時，應抱持何種心態？', '住宿卷價格較便宜，所以服務品質也可以打折', '住宿卷會拉低平均房價，所以跟旅客說客滿了', '旅客願意先花錢購買住宿券，是我們飯店值得珍惜的重要旅客', '旅客貪小便宜才會買住宿券，所以安排較差的房間給住宿卷的旅客', 2],
+      ['unit3', '客人因為久候入住登記，表現不滿，應如何應對？', '立即上前詢問，能否為其服務；試著找其他有空的櫃台人員服務，若暫無人手，就請客人先坐於櫃檯旁客椅休息，等候 C/I', '先找間空房，帶客人進房，請他 10 分鐘後，再下樓親自辦理登記入住', '向客人說明，飯店必須一視同仁', '可以上前請客人稍安勿躁', 0],
+
+      // ==================== 單元四：房務管理實務 (20題) ====================
+      ['unit4', '下列何種器具的功能是利用高壓蒸氣來清理或整燙傢俱、椅面或衣物？', 'Vacuum Cleaner', 'Carpet Cleaner', 'Electric Wax Machine', 'Steam Cleaner', 3],
+      ['unit4', '要做好房間清潔服務工作，房務人員除了要有耐心和體力之外，還要有一套完整？', '全新的備品車', '工作清潔流程', '整組清潔用品', '大台吸塵器', 1],
+      ['unit4', '請問旅館中哪一個部門負責客衣送洗、開夜床、全館布巾與員工制服管理？', '餐飲部', '管理部', '客務部', '房務部', 3],
+      ['unit4', '為了提升服務品質，房務員進行客房清潔前必須做好前置準備工作，簽到後需穿著何種服裝，注意自己的儀容？', '工作制服', '自己喜歡的衣服', '運動衣', '涼感排汗衣', 0],
+      ['unit4', '旅館內哪個部門最大的目標是追求品質與效率，且一直是旅館成功的幕後功臣？', '業務部', '客務部', '房務部', '服務中心', 2],
+      ['unit4', '下列關於房務部的描述，何者有錯？', '對於旅館內部的安全有相當大的幫助', '房務員離開房間前的最後一眼就是顧客進門的第一眼', '一流的房務部門是一間旅館成功的幕後功臣', '良好的外語及服務是房務員的基本能力', 3],
+      ['unit4', '旅館客房品質的維護，與客房打掃計畫及下列何項息息相關？', '完整的在職教育', '強健體力', '人員越多越好', '名牌清潔工具', 0],
+      ['unit4', '如有客人在房務員清潔客房時表示要進入客房，應該如何處理最為恰當？', '房務員應立即離開客房，將房間留給客人', '房務員應該委婉請客人出示鑰匙確認身份，才能讓客人進入房間', '請客人在門外稍後，加快速度清潔完後再讓客人進入', '先開啟旁邊的客房讓客人稍作休息等候，將客房清潔完畢後再讓客人進房', 1],
+      ['unit4', '下列何者屬於房務備品中的消耗性備品？', '攪拌棒', '服務指南', '客房餐飲菜單', '漱口杯', 0],
+      ['unit4', '房間完成刷洗清潔工作且補充浴室備品及毛巾後，最後需再確認下列何項？', '備品與入住人數是否相符', '有無遺留毛髮', '水珠或水漬', '以上皆是', 3],
+      ['unit4', '打掃房間時，看到客房門前掛有「DND」，或看到房門反鎖，千萬不可進入？', '請勿打擾', '視而不見', '需要清潔', '叫餐服務', 0],
+      ['unit4', '房務員進行客房整理工作時，進入房間後的第一個動作通常為下列何者？', '補充備品', '拉開窗簾', '收集使用過的布巾', '鋪床', 1],
+      ['unit4', '房務部門除了客房清潔工作之外，還需負責哪些範圍？', '旅客遺失物品管理', '備品儲存管理', '布巾管理', '以上皆是', 3],
+      ['unit4', '下列何項工作通常不是由房務部負責？', '擦鞋服務', '客房遺失物管理', '公共區域清潔', '客房餐飲製備', 3],
+      ['unit4', '下列哪個部門的工作可以及時觀察房間內設備維持在最佳狀態，協助增加使用壽命降低故障率？', '安全部', '總務部', '房務部', '客務部', 2],
+      ['unit4', '房務員進行房間整理工作時通常會依據何種報表？', '訂房日報表', '房間狀態報表', '晨呼一覽表', '用餐人數統計表', 1],
+      ['unit4', '下列何者屬於房間盥洗間內的備品？', 'Shower cap', 'Mattress', 'Duvet cover', 'Pillow', 0],
+      ['unit4', '辦事員在整理當日遷出的客房時若在房內發現遺落的錢包應該如何處理較為恰當？', '立即連絡櫃台通知顧客', '將負責的房間全部整理完畢後帶回房務部辦公室', '原封不動地放回原位', '先清點錢包內的金額數量後交給房務主管', 0],
+      ['unit4', '下列關於客房清潔服務之要領，何者敘述錯誤？', '由上到下', '由裡到外', '先抹後鋪', '環形清理', 2],
+      ['unit4', '房務員在進入房間前的第一項動作應該為下列何者？', '用適當的音量向房內表明身分並詢問是否可以整理房間', '先檢查房門上是否有掛 DND 牌', '先使用鑰匙將房門打開約 30 公分', '長壓門鈴兩下提醒住客', 1],
+
+      // ==================== 單元五：餐飲管理實務 (24題) ====================
+      ['unit5', '如何建立良好的顧客關係：下列何者有誤？', '記住顧客的姓名', '時常微笑', '隨時開罪客人', '傾聽顧客的聲音', 2],
+      ['unit5', '當餐廳發生火警時應該如何優先處置？', '先疏散員工', '進行滅火', '廣播告知並指引顧客離開現場', '打電話報警', 2],
+      ['unit5', '餐廳前廳主管現場控制要點，下列何者為非？', '程序控制', '上菜時機的控制', '結帳的控制', '人力的控制', 2],
+      ['unit5', '在包廂內宴客，主人家坐在哪個方向最佳？', '面對沙發', '面對廳門', '面對窗戶', '皆可', 1],
+      ['unit5', '客人因等菜時間太長，要求取消食物時，以下處理何者有誤？', '先檢查點菜單，看是否漏寫', '詢問廚房食材是否已烹調', '向客人介紹菜時應提及烹調時間較長菜式，避免久候', '直接通知主管取消', 3],
+      ['unit5', '某天有組中外聯姻的宴席，在擺設主桌餐具時，您會如何安排？', '照一般喜宴主桌之餐具擺設', '全部餐具均安排中西式餐具', '事先詢問主桌賓客名單，並個別安排中西式餐具', '以上皆非', 2],
+      ['unit5', '遞送菜單時應該如何做較適當？', '成對的客人應先從男賓客開始', '從客人的右手邊進行', '菜單遞送後立即詢問客人要點哪些菜色', '先從小朋友開始點菜', 1],
+      ['unit5', '飯店在準備、執行宴會服務時，下列哪個部門較不會參與其中？', '行銷企劃部', '人資部', '財務部', '餐飲部', 2],
+      ['unit5', '遇到傷殘人士來餐廳用餐，下列何者為正確？', '用異樣眼光看著客人', '小心協助提供必要的幫忙', '安排到餐廳的角落，不要影響其他客人', '安排離取餐最遠的桌子', 1],
+      ['unit5', '客人在用餐過程中，提到趕時間須前往機場搭飛機時，身為服務人員的您要如何做？', '向該餐廳主管報告', '去廚房向主廚報告', '為了維持菜色品質，仍須照常上菜', '以上皆非', 0],
+      ['unit5', '服務員於上湯時不慎打翻，應該如何處理？', '迅速逃離現場', '打翻難免不需向客人道歉', '立即向客人致歉並整理桌面，查看客人是否燙傷', '交給主管處理', 2],
+      ['unit5', '客人來用餐但餐廳已客滿，下列處理方式何者有誤？', '徵詢客人是否願意稍後，儘快安排', '留下客人聯絡電話，待空位時電話通知客人前來用餐', '建議客人至其他餐廳用餐', '不用按先來後到原則直接帶客人入座', 3],
+      ['unit5', '一般飯店使用的會議桌之標準尺寸為何？', '90 cm * 60 cm', '180 cm * 60 cm', '210 cm * 60 cm', '240 cm * 60 cm', 1],
+      ['unit5', '一般會議廳的桌型擺法，下列選項哪一項不常見？', '教室型', '劇院型', '八字型', '口字型', 2],
+      ['unit5', '小強想成為優秀服務員，他應具備何種經驗；下列何者有誤？', '主動了解菜品', '為顧客提供滿意的服務', '給客人額外的獎勵', '仔細觀察客人動態', 2],
+      ['unit5', '分菜時如有菜餚無法分配完，剩餘的菜餚須如何處理？', '直接詢問客人是否要打包', '直接將剩餘菜餚收走', '將菜餚直接放在桌上讓賓客取用', '以上皆非', 2],
+      ['unit5', '在傳統風俗習慣中，國人一般而言不喜歡在何時結婚？', '閏月', '孤鸞年', '農曆七月', '以上皆是', 3],
+      ['unit5', '如何提高廚師工作效率，下列何者有誤？', '讓廚師感覺到公平', '幫助廚師找出問題', '增加工資與福利', '注重廚師階級管理', 3],
+      ['unit5', '客人問的菜式，服務員不懂時；下列方式何者為正確？', '直接回答客人我不知道', '假裝很忙躲開', '請教廚師或主管即時向客人解答', '請客人稍等後忘記回答', 2],
+      ['unit5', '倘若飯店提供顧客，簡易自助餐吧檯與每人一份主餐，請問該提供型應稱之為？', 'buffet', 'set', 'a la carte', 'semi-buffet', 3],
+      ['unit5', '酒會餐點服務的重點何者為是？', '提供酒精性飲料為主', '餐點以方便進食為主', '餐食會無限量供應', '會場會安排桌椅給賓客使用', 1],
+      ['unit5', '最不受歡迎的服務員，有以下哪些特質？', '有敬業精神', '態度傲慢', '群體意識很強', '形象清新、服儀整齊', 1],
+      ['unit5', '領檯員引導客人至用餐座位時，下列何者正確？', '配合客人步行速度', '走在客人前方即可', '迅速引導客人入座，並立即回到領檯處接待其他客人', '請負責此客人區域的服務人員，來引領客人入座', 0],
+      ['unit5', '餐飲器具中若有銀器，需多久定期保養一次？', '三個月', '六個月', '九個月', '一年', 0],
+
+      // ==================== 單元六：飲料管理實務 (24題) ====================
+      ['unit6', '打烊收吧時，果汁機（Blender）的插座應該如何處理？', '確認插座插好並檢查無漏電', '將插頭拔起', '將總電源箱關閉', '視情形而定', 1],
+      ['unit6', '香檳酒的氣泡來源為？', '人工添加', '發酵轉化', '人工培養', '以上皆是', 1],
+      ['unit6', '啤酒與泡沫的黃金比例為？', '3 : 7', '5 : 5', '7 : 3', '9 : 1', 2],
+      ['unit6', '咖啡使用量大之飯店、吧台，常使用之全自動、半自動義式咖啡機沖煮咖啡，保養使用常識下列何者為非？', '開機後需等待熱機後方可使用', '咖啡豆渣槽（盒）滿時需取出清理', '機器故障時由調酒員先自行拆卸修理', '每日需清洗保養咖啡機', 2],
+      ['unit6', '飲料的售價減去成本等於多少？', '淨利', '毛利', '單位成本', '總利潤', 1],
+      ['unit6', '琴酒（Gin）有著清爽香味是因為蒸餾時加入何種香料？', '薄荷', '羅勒', '茴香', '杜松子', 3],
+      ['unit6', '葡萄的酸度來源為？', '日照', '溫差', '土壤', '雨水', 1],
+      ['unit6', '葡萄酒服勤時醒酒過瓶，點蠟燭作用是為了什麼？', '看清瓶中雜質', '增加熱對流', '增加氣氛與專業度', '提高酒的溫度', 0],
+      ['unit6', '酒吧調酒所使用的糖，以何種最常見也最方便？', '砂糖', '冰糖', '糖水', '蜂蜜', 2],
+      ['unit6', '倒酒服務時，當男主人試酒之後，必須由女賓客開始服勤，並依順時鐘方向做倒酒服務，而最後是？', '男賓客', '男主人（試酒者）', '年紀最輕的女賓', '女主人', 1],
+      ['unit6', '吧台之飲料貯存管理採用下列何種方式？', '先進先出', '先進後出', '後進先出', '以上皆可', 0],
+      ['unit6', '熱咖啡拿鐵（Coffee Latte）與卡布奇諾（Cappuccino）兩者，若同樣以 30 cc 的濃縮咖啡（Espresso）為基底，下列所述何者正確？', '咖啡拿鐵的熱牛奶約 80%、熱奶泡 20%', '咖啡拿鐵的熱牛奶約 20%、熱奶泡 80%', '卡布奇諾的熱牛奶約 40%、熱奶泡 60%', '卡布奇諾因奶泡成份多，喝起來的牛奶味道較咖啡拿鐵來的重', 0],
+      ['unit6', '葡萄酒侍酒師主要需為哪種酒醒酒？', '白酒', '紅酒', '香檳酒', '以上皆是', 1],
+      ['unit6', '侍酒師開酒後將軟木塞交給點酒的客人，並詢問是否需要代為試酒，接著？', '待客人應許後、倒約 10 cc 至試酒杯、並轉身背對客人試酒', '待客人應許後、倒約 70 cc 至試酒杯、並轉身背對客人試酒', '待客人應許後、倒約 10 cc 至試酒杯、面對客人試酒', '待客人應許後、倒約 70 cc 至試酒杯、面對客人試酒', 0],
+      ['unit6', '顧客於座位上打翻飲料時，造成桌面、椅子、地面髒污，應優先做何處置？', '拿拖把將濕滑地面處理', '以抹布將顧客桌面擦乾', '遞紙巾給顧客並協助換桌', '通報給主管處理', 2],
+      ['unit6', '位於飯店大廳處，設有桌椅座位，並供應飲料、咖啡或酒類的地方，其英文稱為？', 'Coffee Bar', 'Drinking Bar', 'Lobby Bar', 'Lounge Bar', 2],
+      ['unit6', '吧台依職務分工的不同，下列何者需要向顧客打招呼？', '負責收銀工作者', '負責調製飲品工作者', '負責接待工作者', '以上皆是', 3],
+      ['unit6', '調酒裝飾物之敘述下列何者為非？', '所有蔬果類裝飾物在切割前都須清洗乾淨方便應大量製作好置於常溫下', '上糖之裝飾法有鹽口杯之製作，亦有糖口杯', '已切割之水果飾物，為取用方便大量製作好置於常溫下', '芹菜修切成適合長度浸泡於冰水中，也是一種裝飾物', 2],
+      ['unit6', '一般而言，我們將調酒做幾個簡單的分類，下列何者為非？', '依時間性，分長飲型與短飲型', '依酒精成份，分硬性飲料與軟性飲料', '依溫度，分冷飲與熱飲', '依糖度，分甜飲與酸飲', 3],
+      ['unit6', '利用虹吸原理的虹吸式咖啡沖煮法（Syphon），下列所述何者正確？', '適合沖煮出濃郁的濃縮咖啡（Espresso）', '下座加熱方式最好採取瓦斯爐或火力強勁的噴射爐以瞬間升溫', '過程中需不停的以攪拌匙充分攪拌，使咖啡粉末持續均勻散佈在水中', '熄火降溫後，上座已煮好的咖啡液流經中間之濾網濾布到下球燒杯中', 3],
+      ['unit6', '在天冷中遞上一杯熱咖啡給顧客，首要優先注意？', '是否添加適量的糖', '給予更多份量的奶油球', '沖煮咖啡前需溫杯', '雙手遞送咖啡給顧客', 2],
+      ['unit6', '下列何者為好的咖啡豆保存方法？', '與味道強烈的食物並存', '低溫冷藏保存', '單向排氣閥的咖啡專用袋', '放入塑膠罐中', 2],
+      ['unit6', '食物與酒的搭配順序，下列何者為非？', '先喝不甜的，再喝甜的', '先喝酒精度高的，再喝酒精度低的', '先喝年輕的，再喝陳年的', '先喝質樸的，再喝質濃的', 1],
+      ['unit6', '桶裝生啤酒機的內外導酒管應該多久清洗一次？', '一天', '三至五天', '一星期', '一個月', 0],
+
+      // ==================== 單元七：人力資源管理實務 (24題) ====================
+      ['unit7', '針對自我提升管理能力的思考方向，包括那三方面？', '企劃能力、執行力、管控力', '口語能力、執行力、管控力', '判斷能力、執行力、管控力', '客訴能力、執行力、管控力', 0],
+      ['unit7', '勞動契約的意義為？', '約定薪資福利之契約', '約定勞雇關係之契約', '約定工作期作效之契約', '約定責任比例之契約', 1],
+      ['unit7', '全民健康保險法規定，公司亦應於僱用員工後幾日內為員工投保健保？', '3 天', '7 天', '15 天', '試用期過後', 0],
+      ['unit7', '薪資調查的方式，以下敘述何者為非？', '一般而言，許多大型企業或專門的顧問公司，薪資調查會藉由一般公證單位進行', '蒐集資料時，應針對不同的產業、不同規模、不同職務個別調查，資訊才會較具參考性', '基於禮尚往來原則，詢問取得對方公司資訊的同時，也要將自己公司的資訊主動告知對方', '另一種在餐旅業常被使用的方法為同業間的比較', 0],
+      ['unit7', '因應新版個資法，飯店人資單位應採取的對策為何？', '需要蒐集相關資料時，應告知該員工', '在員工同意的前提下，使用員工個資於業務相關工作', '個人資料應加強保管、處理，以避免個資外洩', '以上皆是', 3],
+      ['unit7', '勞基法第七十條規定：「雇主僱用勞工人數在三十人以上者，應依其事業性質，針對相關事項訂立工作規則，報請主管機關核備後並公開揭示之。」請問，相關事項可以包含的項目為何？', '工作時間、休息、休假、國定紀念日、特別休假及繼續性工作之輪班方法', '延長工作時間', '津貼與獎金', '以上皆是', 3],
+      ['unit7', '還在試用期的新進人員對公司來說，下列何者為是？', '還不是正式員工，不用投勞保', '還不是正式員工，但是要投保', '是正式員工，等過試用期再投保', '是正式員工，要立刻加保', 3],
+      ['unit7', '關於事假的申請，下列敘述何者有誤？', '應事先提出申請', '一年內不可請超過 14 天', '需經單位主管核准才可生效', '需提出正式證明即可申請', 3],
+      ['unit7', '組織生涯發展的功能，對員工的好處為？', '提升個人工作滿足感', '獲得個人潛能充份發揮的機會', '對未來更具方向性', '以上皆是', 3],
+      ['unit7', '現代企業人力資源管理，需具有五種基本功能，下列敘述何者為非？', '規劃、招聘來招募企業所需要的員工', '使企業內部的個體和客戶的目標趨向企業的要求和理念', '通過薪酬、考核、晉升等一系列管理活動，保持員工的積極性', '通過培訓、跨部門輪調學習，來促進員工知識、技巧和其他方面素質提高', 1],
+      ['unit7', '違法未替員工投保就業保險，雇主有可能受到的罰鍰為何？', '會被處二千元以上二萬元以下罰款', '會被處六千元以上六萬元以下罰款', '處應負擔保險費金額的 10 倍罰鍰', '會按照公司應該負擔的保險費金額，處以五倍罰鍰', 2],
+      ['unit7', '企業為了讓新進員工在最短的時間內瞭解公司的各項重要政策、各項設施、服務的精神與理念、禮儀的規定、出勤等規章所實施的訓練，稱之為？', '在職訓練', '新進員工說明會', '交叉訓練', '見習訓練', 1],
+      ['unit7', '員工激勵要素為何？', '薪資福利', '工作內容及工作量', '挑戰性及未來發展與升遷機會', '以上皆是', 3],
+      ['unit7', '員工離職時不得請求資遣費之情形，下列何者敘述有誤？', '員工被公司依法解雇', '公司與員工在僱用時已簽訂契約', '員工自請離職', '定期契約期滿離職', 1],
+      ['unit7', '工作說明書的目的，以下何者為非？', '人力資源規劃的依據', '就職與任用皆可以此為標竿', '員工福利', '管理發展', 2],
+      ['unit7', '政府對企業進用身心障礙員工提供職務再設計補助，下列敘述何者錯誤？', '補助雇主購置就業輔具', '改善工作設備、環境及條件', '協助身障勞工克服工作障礙，發揮工作潛能', '每一個案每年最高補助 5 萬元', 3],
+      ['unit7', '「適合運用於與顧客有互動關係的訓練，員工可在某種特定情境下扮演某種角色，因而有機會嘗試在此情境下的不同處理方式。」，請問此段敘述，指的是那一種訓練方式？', 'Case Study', 'Role Play', 'Game', 'Discussion', 1],
+      ['unit7', '勞基法規範的標準工時，勞基法第三十條對法定工時的規範為：「勞工每日正常工作時間不得超過幾小時」？', '7.5 小時', '8 小時', '9 小時', '10 小時', 1],
+      ['unit7', '「員工福利」指的是員工薪資以外的間接報酬，它最主要的目的，以下何者正確？', '提供公司所能改善的勞工生活品質，提高員工的工作情緒，保障生活安定，增加工作效率', '業外收入', '不用報個人所得稅的收入', '私人利益', 0],
+      ['unit7', '以下何種狀況，雇主得不經預告即可終止勞動契約？', '故意損耗機器、工具、原料、產品或其他雇主所有物品，或故意洩漏雇主技術上、營業上之秘密，致雇主受有損害者', '無正當理由曠職一日者', '企業虧損或業務緊縮', '業主歇業', 0],
+      ['unit7', '訓練主管單位在決定訓練需求時，以下的考慮因素包括那一項？', '公司的年度訓練重點', '顧客反映及抱怨', '員工工作需求', '以上皆是', 3],
+      ['unit7', '下列何種方式可加強企業文化之深植？', '角色塑造', '獎勵分配合理化', '制定甄選與解雇之準則', '以上皆是', 3],
+      ['unit7', '勞工保險，分為哪幾類？', '車禍事故保險、職業災害保險', '普通事故保險、職業災害保險', '員工旅遊平安險、職業災害保險', '天然災害險、職業災害保險', 1],
+      ['unit7', '上述項目，哪項不得動用職工福利金？', '依法由雇主負擔者，如勞保費、健康檢查費等', '屬事業單位營運必要之支出，如工作服、工作鞋等', '對外之捐贈、贊助或出借，如對火災戶的捐助等', '以上皆是', 3],
+
+      // ==================== 單元八：業務行銷推廣實務 (20題) ====================
+      ['unit8', '與客房、餐飲、櫃檯、工程及其他營業部門協調聯繫，瞭解各部門營業狀況及活動，並蒐集市場各種相關資料，擬訂全盤業務推廣計劃及市場行銷計劃，以上是誰的職責？', '客服業務主管', '餐飲部經理', '行銷業務主管', '總經理', 2],
+      ['unit8', '業務人員在拜訪旅行社，遇到旅行社討價還價時，為了公司能多進些團體，一般而言可以做何處理？', '完全依照旅行社要求的價格，立刻降價求售，避免被別的飯店搶去商機', '為了維護飯店的價格機制，採取不降價策略，維持飯店的價格品質', '與飯店主管聯繫，討論應對方式後，以個案配合旅行社處理，避免失去商機', '以上皆非', 2],
+      ['unit8', '「傳錯一張報價，壞了一次交易；壞了一次交易，得罪一團客戶；得罪一團客戶，傷了飯店信用；傷了飯店信用，輸了飯店形象；輸了飯店形象，賠掉飯店營收。」以上這句話，符合什麼效應的說法？', '不值得效應', '效能遞減效應', '蝴蝶效應', '邊際效應', 2],
+      ['unit8', '海外業務拜訪首先該準備什麼工作？', '了解拜訪對象是否為從事台灣 out bound 旅遊業務', '公司文宣資料及可能需要之報價資料', '電話或 e-mail 邀約旅行社確認拜訪日期及時間', '以上皆是', 3],
+      ['unit8', '與某一旅行社洽談年度保證量 1000 間房間的用量，請問在 FOC（20－1）的基礎下，每間房間售價 1000 元，旅行社應該付飯店多少錢？', '950000', '1000000', '953000', '947000', 0],
+      ['unit8', '業務人員需要具備的技巧有哪些？', '市場應變資訊收集', '客戶關係經營', '簡報與溝通技巧', '以上皆是', 3],
+      ['unit8', '什麼情況下較適合用到 Case By Case？', '淡季補量時', '訂單的房間數量大時', '訂單的營業額大時', '以上皆是', 3],
+      ['unit8', '以下何者是媒體型態？', '入口網站', '報章雜誌', '電台電視', '以上皆是', 3],
+      ['unit8', '林先生自飯店委託代銷的線上訂房網站訂房成功後，經過兩小時打電話到飯店說要取消，請問您會如何處理？', '直接向林先生說明不准取消', '委婉向林先生說明可以延期', '委婉向林先生說明須由線上訂房網站處理取消事宜', '依照飯店訂房定型化契約辦理', 2],
+      ['unit8', '飯店業務團體開發有哪些？', 'In bound 團體', '國民旅遊團體', '直客團體', '以上皆是', 3],
+      ['unit8', '人員銷售工作有幾項要訣？', '充分瞭解你的產品知識', '充分瞭解顧客需求', '充分瞭解你的銷售形象', '以上皆是', 3],
+      ['unit8', '站在公司業務行銷的立場上，包裝專案時需優先考量那些狀況？', '銷售的價格', '顧客的喜好', '專案的內容是否豐富', '以上皆是', 3],
+      ['unit8', '會議展覽產業包含哪些？', '會議（Meetings）', '獎勵旅遊（Incentives）', '大型國際會議（Conventions）與展覽（Exhibitions）', '以上皆是', 3],
+      ['unit8', '消費者的習性常因為時間、環境、服務等等因素而改變，因此我們為了讓飯店的來客率持續穩定，應該要做到？', '重視客戶抱怨，積極改善缺失', '時常關心老客戶，提供超值的服務', '勤於開發新客戶，並對市場上新客戶的需求改變具有相當的敏感度，藉此反映回飯店尋求改善及調整服務機制', '以上皆是', 3],
+      ['unit8', '我是飯店業務專員；會議假期結束後，活動單位的承辦人打電話向我說明，對於飯店的會議場所空調冷度不夠，提出抱怨；請問我應該如何回應？', '客人永遠是對的；所以照單全收，並且答應做折讓動作，消除客人心中的抱怨', '以客為尊；委婉解釋空調問題是工程部門的疏失，並且答應做折讓動作，消除客人心中的抱怨', '細聽客人的抱怨，委婉告知將了解原因，並且答應客人在知道原因之後，會回復客人知悉，尋求客人的諒解，並會因為客人的反應而改善缺失；必要時協同主管攜帶伴手禮親自登門拜訪，緩和客人的情緒', '站在客人的立場，都是要討便宜的，請公司核定幾張免費住宿券寄過去給客人就好', 2],
+      ['unit8', '住宿券的履約保證責任方式有許多種，以下何者為非？', '住宿券商品（服務）內容表彰之金額，已經由金融機構提供足額履約保證', '住宿券商品（服務）禮券所收取之金額，已存入發行人於金融機構開立之信託專戶，專款專用；所稱專用，係指供發行人履行交付商品或提供服務義務使用', '住宿券商品（服務）禮券已加入由商業同業公會辦理之同業禮券聯合連帶保證協定，持該禮券可依面額向加入本協定之公司購買等值之商品（服務）禮券', '住宿券商品（服務）禮券，已與其他旅館業相互連帶擔保（保證人與發行人之旅館體可位於同一直轄市或縣（市），市占率百分之十五以上且已取得「旅館業登記證」者）。持本禮券可依面額向上列旅館業購買等值之商品（服務）。上列旅館業不得為任何異議或差別待遇，亦不得要求任何費用或補償', 3],
+      ['unit8', '以下哪些是飯店可能接觸到的配銷通路？', '旅行社', '訂房中心', '福利委員會', '以上皆是', 3],
+      ['unit8', '飯店 OP 排房，不小心算錯房間數，導致某團體爆房 1 間，而當天住宿全滿；請問以下何者處理方式為宜？', '告知旅行社或遊覽車真實狀況，並委婉道歉尋求解決方法', '盡快清房，將未付訂金的散客直接拉房取消', '在爆房 1 間的情況下，強迫私領房外調', '責備飯店 OP，要其負責到底', 0],
+      ['unit8', '下週有一會議假期貴賓團訂了 100 間房將近 300 人入住，我是飯店台北駐地業務人員，飯店位於墾丁，所以我較佳的處理方式是？', '撥電話回館內請團控人員熱心接待招呼', '向總經理報告請其出面接待問候', '電話聯繫貴賓團主辦人告知入住等注意事項及現場聯繫人', '親自回館內接待服務', 2],
+      ['unit8', '旅行社帶團入住後，隔天早上誑言現款不夠，拒不付帳強行要離開，較好的解決方式是？', '擋車擋團，不讓其離去；直到付清', '請警察到現場調解', '通知旅行社負責人知悉，並由導遊或領隊簽認切結書保證會付款', '委婉告知領隊或導遊未付款之嚴重性，並寄發存證信函催款', 3],
+
+      // ==================== 單元九：安全與衛生管理實務 (20題) ====================
+      ['unit9', '市售常見之泡沫滅火器，不應用於撲滅下列何種狀態之火災？', '廢紙堆起火', '炒菜時油鍋起火', '通電中的配電盤起火', '未通電的廢棄電線起火', 2],
+      ['unit9', '旅館業應將以下何者置於客房明顯光亮處所？', '客房價格', '旅客住宿須知', '避難逃生路線圖', '以上皆是', 3],
+      ['unit9', '食品冷凍庫之溫度應維持攝氏幾度以下？', '負 20', '負 18', '負 16', '負 10', 1],
+      ['unit9', '為減少搬運時的傷害，何者不適合？', '可儘量增加搬運距離', '採用適當的搬運方法', '可以車輛搬運', '可以器具代替人力', 0],
+      ['unit9', '有關工作場所安全衛生，下列何者有誤？', '應備有員工自助餐', '員工工作後身體有被污染之虞時，應備有相關洗濯設備', '應備置足夠急救藥品及器材', '員工應定期接受健康檢查', 0],
+      ['unit9', '若為節省時間，而在未斷電情況下清理機臺，易發生那些危害？', '雷擊', '感電', '墜落', '崩塌', 1],
+      ['unit9', '消防栓之使用，以下作業流程，順序何者正確？（甲）拉直水帶、（乙）動馬達、（丙）向火點灑水、（丁）打開控制梢', '甲乙丙丁', '丁甲丙乙', '甲乙丁丙', '丁甲乙丙', 2],
+      ['unit9', '砧板使用，在生的和熟的食物在處理上應如何？', '共用一塊', '分開使用', '工作量小時只用一塊', '預算不足時只用一塊', 1],
+      ['unit9', '來賓會客、洽公及開會，須予登記並做以下什麼動作才能進出後場辦公處所？', '押保證金', '換發來賓證', '專人陪同', '登記即可', 2],
+      ['unit9', 'HACCP（Hazard Analysis and Critical Control Points）危害分析重要管制點系統中的 CCP 代表什麼意思？', '危害分析', '重要管制點', '重要危害', '危害管制', 1],
+      ['unit9', '選購塑膠類食品用容器具及包裝時，應注意何者，確保使用安全？', '型狀', '顏色', '耐熱溫度', '品牌', 2],
+      ['unit9', '火警探測器如時常誤動作，造成房客困擾，採下列何種解決方式較佳？', '先放著不管讓工程部處理', '將受信總機移報開關關閉', '將受信總機地區鈴開關關閉', '請合格的消防專業技術人員檢修', 3],
+      ['unit9', '旅館客房對吸菸的規定以下何者正確？', '客房內全面禁菸', '區隔吸菸樓層與禁菸樓層', '設置無菸客房提供不吸菸房客', '以上皆非', 0],
+      ['unit9', '主管機關對旅館得實施定期或不定期檢查，主要為以下何項目？', '建築管理與防火避難設施', '消防安全設備', '營業衛生', '以上皆是', 3],
+      ['unit9', '以下針對乾粉滅火器說明，何者錯誤？', '白色粉末', '有導電性，不適合電器火災', '可用於油類火災', '使用時應站在上風處', 1],
+      ['unit9', '旅館業發現旅客有下列情形之一者，應即報請當地警察機關處理或為必要之處理？', '攜帶槍械或其他違禁物品者', '施用毒品者', '有自殺跡象或死亡者', '以上皆是', 3],
+      ['unit9', '若有旅客非法活動情事發生，以下處置何者較不適宜？', '直接教訓旅客', '通知相關單位', '保全監視錄影資料', '配合警方處理', 0],
+      ['unit9', '旅館從業人員於發現顧客有發燒、嘔吐、腹瀉等疑似群聚感染傳染病症狀時，應立即通知什麼單位處理？', '衛生局', '衛生福利部', '保全人員', '環保局', 0],
+      ['unit9', '以下哪類食品之肉毒桿菌毒素中毒風險較高？', '真空包裝冷藏食品', '購入之香腸與火腿', '罐頭食品', '自製醬菜醃肉', 3],
+      ['unit9', '如員工發現場所內部之防火避難設施損壞或阻塞等缺失，應先向誰反應改善？', '消防機關', '建管單位', '防火管理人', '保全人員', 2],
+
+      // ==================== 單元十：休閒服務管理實務 (20題) ====================
+      ['unit10', '不重視服務品質，會造成？', '員工士氣高', '顧客滿意', '必須處理顧客投訴', '收益增加', 2],
+      ['unit10', '以下何者非為休閒產業？', '風景區', '博弈', '購物中心', '物流', 3],
+      ['unit10', '人們減少從事劇烈活動，增加從事和緩運動的時間，是隨著何者而增長？', '職位', '資產', '工作量', '年齡', 3],
+      ['unit10', '休閒領域中的專有名詞「LOHAS」的中文通稱是？', '樂活', '優活', '快活', '慢活', 0],
+      ['unit10', '以下何種旅宿業的服務複雜度最高？', '民宿', '商務旅館', '汽車旅館', '渡假村', 3],
+      ['unit10', '棒球經典賽、奧運、世界運動會等休閒活動可稱為？', '文化觀光', '會議觀光', '運動觀光', '體能觀光', 2],
+      ['unit10', '若要創造旅客良好的服務體驗感，何者錯誤？', '對整個住宿服務流程感到舒服', '只要在意提供的服務內容，不用理會旅客所付的價格', '視覺、嗅覺等各種感官都會影響服務體驗感', '人員的服務接觸是服務體驗感受的關鍵之一', 1],
+      ['unit10', '以下何者不屬於服務產業部門？', '企業顧問', '貿易', '礦業', '餐旅', 2],
+      ['unit10', '旅客對於餐飲的需求，主要屬於馬斯洛（Maslow）需求理論的？', '社會需求', '安全需求', '生理需求', '自我實現', 2],
+      ['unit10', '原則上，奧運會每隔幾年會在不同國家地區舉辦？', '4 年', '2 年', '3 年', '8 年', 0],
+      ['unit10', '請問，高鐵車票沒賣出，這種狀況是屬於服務的哪個特性？', '成長性', '易逝性', '需求性', '銷售性', 1],
+      ['unit10', '公司舉辦服務教育訓練，全體同仁參與訓練，目的是為了達到企業所要求的？', '服務品質', '硬式管理', '營收目標', '超越過去', 0],
+      ['unit10', '服務業的產品特性，下列何者錯誤？', '產品變化大', '資本密集產業', '會有消費者共同參與', '服務品質不易控制', 1],
+      ['unit10', '消費者為何產生不滿意？', '實際結果高於預期', '期待與實際結果之差距', '沒有期待', '實際結果等於預期', 1],
+      ['unit10', '休閒渡假館的客房需求以哪個類型為主？', '單床', '宿舍型房', '雙床房', '連通房', 2],
+      ['unit10', '服務的「易逝性」是指？', '服務可以先儲存起來', '服務可以退還', '服務無法先儲存', '可以把服務保存起來', 2],
+      ['unit10', '以下何者不是休閒活動？', '專業的工作', '觀賞演唱會', '聽愛聽的音樂', '唱卡拉 OK', 0],
+      ['unit10', '旅館櫃檯人員直接與顧客接觸，因此是屬於以下哪種服務接觸？', '間接人員接觸', '直接代表接觸', '遠距服務接觸', '直接人員接觸', 3],
+      ['unit10', '提供服務人員提供服務同時，顧客也必須親臨現場才能獲得服務。此指的是服務的哪項特性？', '有形性', '異質性', '不可分割性', '以上皆是', 2],
+      ['unit10', '如何提高家庭多參與休閒活動？', '強調刺激性', '延長營業時間', '提供教練課程', '針對家庭客設計優惠', 3],
+
+      // ==================== 單元十一：俱樂部管理實務 (18題) ====================
+      ['unit11', '游泳池的水質滅菌處理，常用的方式為何？', '氯系殺菌劑', '臭氧殺菌', '非氯殺菌劑（陽離子）', '以上皆是', 3],
+      ['unit11', '健身房使用規定中，有關年齡限制主要目的是為了防範：', '避免小孩身體發育未全造成身體傷害', '避免小孩大吵影響其他客人', '避免使用器材高度限制孩童無法使用', '避免孩童語言不通', 0],
+      ['unit11', '健身房之管理，以下何者應禁止？', '使用者患有氣喘', '使用者穿著拖鞋', '年幼使用者獨自使用', '以上皆是', 3],
+      ['unit11', '游泳池的哪些資訊，業者應以明顯方式公告？', '水質', '水深', '開放使用時間', '以上皆是', 3],
+      ['unit11', '旅客泡湯前，應提醒之注意事項，不包含？', '入浴前應洗淨身體', '入浴前後應補充水分', '入浴前應先吃飽', '泡湯時間不宜過長', 2],
+      ['unit11', '關於健身房之管理，以下何者說明正確？', '應投保公共意外責任保險', '健身器具應有使用說明', '教練應有合格證照', '以上皆是', 3],
+      ['unit11', '健身房不應帶下列何種物品進場？', '隨身聽', '毛巾', '礦泉水', '刀械', 3],
+      ['unit11', '俱樂部游泳池工作人員應勸阻以下何種客人下池？', '飲酒過量、明顯醉態者', '攜帶動物入池', '罹患傳染性皮膚病', '以上皆是', 3],
+      ['unit11', '健身房管理之說明，以下何者錯誤？', '顧客應請先了解各項運動器材的使用方法', '體貼顧客狀況，故不用特別要求其服裝種類', '應禁止使用者嘻戲、吸煙、嚼食檳榔等', '顧客使用器材，應先評估自身身體及體能限制', 1],
+      ['unit11', '健身房的跑步機是屬於何類訓練機器？', '重量訓練器材', '心肺功能訓練器材', '體操器材', '以上皆非', 1],
+      ['unit11', '下列敘述何者正確？', '長途旅行後身心疲憊最適宜泡湯放鬆紓解壓力', '泡湯可舒緩肌腱性疼痛症候群及神經炎者', '飯後 60 分鐘內不宜泡湯，應於空腹時', '為避免視線模糊導致意外，近視（遠視）者可攜帶隱形眼鏡泡湯', 1],
+      ['unit11', '運動休閒俱樂部從業經理人員需具備何種的能力？', '溝通、危機管理、人力資源管理', '行銷、行政管理', '財務管理', '以上皆是', 3],
+      ['unit11', '以下何者不屬於商務聯誼為主的俱樂部？', '亞太聯誼社', '高雄漢來飯店', '小墾丁度假村', '遠企飯店健身中心', 2],
+      ['unit11', '救生員之職責為者說明有誤？', '觀察活動者身心狀態或情緒反應，並作適當處理', '觀察水域有無發生危及水域活動者身心安全之情況，並立即處理', '水域或活動者發生事故時，待警消到場，交由警消急救', '保護或救助活動者身心安全', 2],
+      ['unit11', '保持游泳池 spa 水療水質的穩定，以下幾個原則有哪一個是對的？', '理想的water系統循環設備建置', '長期專人管理', '使用者的清潔習慣的配合', '以上皆是', 3],
+      ['unit11', '以下何者為溫泉水之消毒方式？', '加熱法消毒', '氯系消毒劑消毒', '臭氧消毒', '以上皆是', 3],
+      ['unit11', '如果在游泳池或溫泉池有客人發生嚴重性傷害，以下處理何者有誤？', '立即通報 119 送醫', '通知主管及家屬', '評估是否現場緊急救護止血固定或 CPR 操作', '先請其他客人協助處理', 3],
+      ['unit11', '針對商務聯誼為主的健身俱樂部，以下何者說明正確？', '地點大都在商業區內為主', '常附屬在高級五星級飯店內', '大部份也都附設游泳池以吸引更多商務人士', '以上皆是', 3],
+
+      // ==================== 單元十二：工程管理實務 (18題) ====================
+      ['unit12', '以下何者不屬工程部門主要管理之設備？', '鍋爐', '廚具', '給水', '空調', 1],
+      ['unit12', '熱水供應忽冷忽熱，可能發生的原因在於？', '熱水管線的加壓馬達壓力過大', '冷水管線的加壓馬達壓力過大', '管線破裂', '以上皆有可能', 3],
+      ['unit12', '台電供電壓降或欠相可能發生的現象是？', '緊急發電機會啟動', '電梯無法啟動', '斷水', '斷電', 1],
+      ['unit12', '某單一客房反映冷氣不涼（仍有送風），該旅館採用中央空調系統，可能發生的原因為何？', '冰水機的出水溫度異常', '房間內的空調恆溫感應開關損壞', '冰水主機停機', '以上皆是', 3],
+      ['unit12', '若用電設備的線路保護用的電力熔絲（保險絲）經常燒斷，造成停電，下列何者不是正確的作法？', '改以大一級或兩級規格的保險絲或斷路器就不會燒斷了', '設法提高用電設備的功率效能', '減少線路連接的電氣設備數', '重新設計線路，更換電路', 0],
+      ['unit12', '冰水主機停止運轉，有可能是？', '冰水主機的出水溫度已降到設定之標準值，所以停機', '控制面板燒壞或電磁閥故障', '停電', '以上皆是', 3],
+      ['unit12', '以下關於 LED 的敘述，何者為非？', 'LED 的原理是發光二極體（Light Emitting Diode, LED）', 'LED 是利用電能直接轉化為光能的原理', 'LED 光源具有體積小、壽命短、效率高的特性', 'LED 大多為直射光源', 2],
+      ['unit12', '旅館工程部常為其他單位支援何工作？', '餐廳電源、音量、光度', '宴會所需投影設備', '客房門鎖換修', '以上皆是', 3],
+      ['unit12', '當遇有強大外力破壞時，哪一種玻璃較為安全，玻璃碎片較不會四處散落？', '平板玻璃', '強化玻璃', '膠合玻璃', '鐵絲玻璃', 2],
+      ['unit12', '下列何者是火警偵測器材？', '偵煙器', '溫濕度計', '定溫式偵測器', '差動式偵測器', 1],
+      ['unit12', '下列何者燈泡發光用電效率最高？', '鹵素燈泡', '白熾燈泡', 'LED 燈泡', '省電燈泡', 2],
+      ['unit12', '以下何者不屬於消防檢查之項目？', '熱水系統', '偵煙感知器', '灑水頭', '防火材質', 0],
+      ['unit12', '大理石表面被黏度指數 30 的潤滑油卡垢，較好的 DIY 去除的方式是？', '使用清水搓洗表面使其乾淨', '衛生紙隔離後使用工業用雙氧水 17% 滴在卡垢處去汙', '使用漂白水 1 : 100 稀釋後低在卡垢處輕擦去汙', '使用牙膏沾在牙刷上沾水輕刷去汙', 0],
+      ['unit12', '空調設備之管理，其日常檢查時應注意項目？', '風量檢查', '噪音檢查', '板葉清潔', '以上皆是', 3],
+      ['unit12', '一般而言，負責飯店的消防設備及器材、總機電話器材、防颱設備器材、音響訊號設備器材之正常運作，訂定定期檢查保養表，督導按期實施的部門是哪一個？', '客務部', '餐飲部', '工程部', '房務部', 2],
+      ['unit12', '旅館能源統計分析表須填載項目，不包含？', '客房使用率', '客房售價', '耗水量', '耗電量', 1],
+      ['unit12', '屋頂漏水，如何做到較好的防水處理？', '加蓋雨遮擋雨', '使用化學藥劑施打防水針', '屋頂刨除重新以防水材料打底止水', '免刨底直接塗上瀝青', 2],
+      ['unit12', '工程部人員若發現物品已不堪修護，應該如何處理？', '填報報廢單知會財務部', '必須修到好', '帶回家自用', '直接丟棄', 0],
+
+      // ==================== 單元十三：財務管理實務 (18題) ====================
+      ['unit13', '餐廳的客單價計算方式以下何者正確？', '單價／總營收', '單價／來客數', '銷售總收入／來客數', '銷售總收入／單價', 2],
+      ['unit13', '在投資風險方面，風險有幾種類型，以下哪項名詞是對的？', '可分散風險', '不可分散風險', '系統風險', '以上皆是', 3],
+      ['unit13', '在財務方面，營運資金指的是以下哪項？', '現金', '應收帳款', '存貨', '以上皆是', 3],
+      ['unit13', '某飯店餐廳有 280 個座位，其座位使用率及每人平均消費如下：2012 年 7 月及 2013 年 7 月之座位使用率分別為 170% 及 190%；每人平均消費分別為：280 元及 330 元。請問，2013 年 7 月之營業收入增長了多少 %？', '75.91 %', '31.52 %', '24.08 %', '31.72 %', 3],
+      ['unit13', '小花的公司有跟飯店簽約，可以讓住客不用現場付費，住宿後再向其公司收款。在飯店的財務帳上，會先以下何種方式處理？', '呆帳', '掛帳', '挪移帳', '轉移帳', 1],
+      ['unit13', '飯店若與旅行社有約定以月底對帳，收到旅行社的票據／匯款／現金再沖收帳款稱為什麼？', '應收帳款', '應付帳款', '應收票據', '應付票據', 0],
+      ['unit13', '小華某天至飯店的日本料理餐廳用餐，請問這屬於飯店的營業收入當中的哪種收入？', '客房收入', '購物中心收入', '餐飲收入', '會議收入', 2],
+      ['unit13', '在財務方面，淨營運資金指的是以下哪項？', '流動資產 - 流動負債', '流動負債 - 流動資產', '現金 - 負債', '現金 - 存貨', 0],
+      ['unit13', '飯店的經營成本當中，以下哪項會列入為經營成本？', '人事費用', '洗衣費用', '廣宣費用', '以上皆是', 3],
+      ['unit13', '消防設備檢查、電梯保養費屬於會計科目裡的哪一種成本？', '修繕維護費', '消耗品費', '雜項購置', '清潔費', 0],
+      ['unit13', '餐飲財務管理係指以下哪一項？', '倉儲管理', '服務管理', '客製化服務', '預算編列管理', 3],
+      ['unit13', '客人向網通公司訂房，飯店於月底和網通結清，在此之前客人入住，報表上應如何呈現？', '應付帳款', '呆帳', '應收帳款', '暫付款', 2],
+      ['unit13', '餐廳財務規劃，不包括以下哪一項？', '資金的配置運用', '資金來源', '個人借款', '資金的籌措', 2],
+      ['unit13', 'W 公司於股東大會上，財務部門主要呈現之報表，以下何者為是？', '資產負債表、損益表、所有者權益變動表', '資產負債表、損益表、往來帳分析表', '資產負債表、損益表、現金流量表', '資產負債表、損益表、期間費用明細表', 2],
+      ['unit13', '旅館設備數量種類項多，財務帳上應逐項列出，並應如何處理？', '應做應付帳款', '應做應收帳款', '應做攤提折舊', '應做現金支出', 2],
+      ['unit13', '以下哪項是飯店財務的特性？', '交易複雜性', '有呆帳風險', '帳務種類多', '以上皆是', 3],
+      ['unit13', '房客來店住宿 2 夜，需開統編，總額為 12,810 元，試問住宿 1 晚房費扣除稅額為多少元？', '6,200 元', '6,085 元', '6,000 元', '6,100 元', 3],
+      ['unit13', '小華住宿飯店後，沒付款就離開，飯店追轉追不到，則最後這筆帳款會列為以下哪項？', '掛帳', '呆帳', '餐飲收入', '客房收入', 1],
+
+      // ==================== 單元十四：總務管理實務 (18題) ====================
+      ['unit14', '一般來說，飯店的總資產管理大多由以下哪個部門負責？', '餐飲部', '客房部', '總務部', '公關部', 2],
+      ['unit14', '總務單位負責的工作，以下哪類型工作大多不屬於總務部門負責？', '後勤補給', '設施管理', '支援協助', '公關宣傳', 3],
+      ['unit14', '驗收人員驗收物料時之驗收紀錄，需要包含下列哪項？', '供應商名稱', '物料數量價格', '驗收後物料去向', '以上皆是', 3],
+      ['unit14', '飯店總務部門的工作職掌，通常不包括以下哪項？', '辦理 C/I 手續', '提供顧客餐飲服務', '協助住客了解飯店設施', '以上皆是', 3],
+      ['unit14', '總務部門負責財產管理的話，通常以下哪項工作也屬其業務範疇？', '財產登錄', '資產盤點', '資產處理', '以上皆是', 3],
+      ['unit14', '總務部門，一般來說大多負責飯店的那一類工作？', '前場工作', '項目推廣', '後場工作', '財務規劃', 2],
+      ['unit14', '下列哪一項不是一個適任的驗收人員應具備的條件？', '瞭解驗收的流程與步驟的人', '對數字敏感度高，不拘小節的人', '能詳細查核對訂貨單與送入進貨內容、價格', '知道如何判定鑑賞物件好壞與完整與否的人', 1],
+      ['unit14', '以下有哪個單位常會歸納進總務部門當中？', '採購', '倉儲', '資訊', '以上皆是', 3],
+      ['unit14', '總務部門在其主掌的業務當中，以下哪個部門是與其作業相關的部門？', '餐飲部', '客務部', '房務部', '以上皆是', 3],
+      ['unit14', '總務部門的工作，通常比較適合的同仁個性為以下哪款？', '憨厚老實', '天花亂墜', '隨便吹牛', '喜歡說大話', 0],
+      ['unit14', '某大飯店客房使用卡片感應式門鎖，當有客人到櫃台反應門卡無法開門時，需檢查那個項目，下列何者為非？', '檢查門卡是否損壞，房卡內設定使用日期時間是否正確', '檢查客人身份及房號是否符合', '檢查客房門鎖電池電量及門鎖時間', '檢查客人是否已結清房帳', 3],
+      ['unit14', '小方去飯店面試，他的個性比較喜歡跟人群相處，樂觀/活潑，請問他比較不適合哪個單位的工作？', '客房部', '餐飲部', '總務部', '活動部', 2],
+      ['unit14', '一般來說，總務部門的工作職責包括以下哪項工作？', '停車場管理', '支援設備維修', '人力配置規劃', '飯店行銷', 0],
+      ['unit14', '當你在大廳櫃台幫客人結帳時，突然你所操作的電腦系統發生當機無反應，下列處理方式何者為非？', '先用其他可結帳電腦幫客人處理', '馬上通知系統維護人員立即處理', '系統無法立即恢復時，以人工作業先為客人處理，待系統正常後再補入資料', '請客人稍候，待向直屬主管請示該如何處理', 3],
+      ['unit14', '房務主管請小美先盤點部門內庫存客用毛巾數量，於是小美把房務庫房內的清點完後，再盤點房間內的毛巾數量，兩者加總後於數字上呈，但主管告訴他數字不對，請問小美錯在哪裡？', '沒有計算重量', '沒有計算遺失的數量', '沒有計算別的單位借用的數量以及已送至洗衣房的數量', '沒有計算損耗的數量', 2],
+      ['unit14', '小玄在部門內兼任倉庫管理員，公司總盤點前夕，小玄預先盤點雜貨倉後發現少了 10 個杯子，小玄應該怎麼做？', '為個人業績，先自行補貨，獲得績效', '先從其他單位調貨，待盤點完後再歸還', '更改清冊，待盤點後，以遺失卡報廢', '呈報主管追查，待盤點後，依追查結果調整為遺失或補列', 3],
+      ['unit14', '若飯店沒有單獨設立人事部門，通常會將此項業務歸類到以下哪個部門負責？', '餐飲部', '客房部', '總務部', '財務部', 2],
+      ['unit14', '客人在餐廳消費結帳後，發現發票上輸入的統一編號有誤，餐廳出納人員表達歉意後，請問在出納流程作業上應先做何動作？', '退回客人全額消費款項，並在餐廳系統作免費招待處理，不可再向客人收費', '向客人取回錯誤發票作廢後，重新開立正確發票', '請主管出面致歉，並當面贈送小禮物', '把發票上錯誤的統一編號畫 X，並在空白處填明正確統一編號', 1],
+
+      // ==================== 單元十五：接待禮儀實務 (18題) ====================
+      ['unit15', '當為貴賓做飯店導覽時，需說明上方水晶燈價值，這時你必須？', '使用指揮棒指著', '使用光束手電筒指著', '手指併攏，不超過頭頂部高度指著', '站在椅子上，用手指指著', 2],
+      ['unit15', '正與客人講電話時正巧前方又有客人上前詢問時，該如何處理？', '專心講完電話讓前方客人等候', '以眼神先向前方客人致意，再向正在通話的客人說明稍後回覆', '用手捂住話筒，然後問前方客人有什麼事', '大動作揮手，請同事協助前方客人', 1],
+      ['unit15', '當您要帶領客人前往客房時，應該走在客人的何方？', '左前方', '右前方', '左後方', '右後方', 0],
+      ['unit15', '在大廳迎接貴賓的到來，你必須如何鞠躬表示歡迎？', '先注視，再鞠躬歡迎', '先鞠躬，再注視', '鞠躬直到客人離開後再抬頭', '鞠躬那時同時注視', 0],
+      ['unit15', '前往車站接送抵達的客人，你必須如何？', '準備飯店的全名迎接牌', '穿著規定的制服', '比客人早到', '以上皆是', 3],
+      ['unit15', '營業現場顧客接待，應注意的禮儀，以下何者為是？', '應先自我介紹', '不可讓顧客感覺慌亂', '隨時微笑', '以上皆是', 3],
+      ['unit15', '如果在地位、年齡、資歷相當者，應如何接待？', '省掉這些繁瑣事', '相互敬禮', '先找他人再說，事後敬禮', '任何一方敬禮就好，不必回禮', 1],
+      ['unit15', '營業接待的禮儀，應注意者包括以下哪項？', '不應在餐廳修指甲', '不在營業現場打呵欠', '員工不應該在營業現場吃東西', '以上皆是', 3],
+      ['unit15', '接駁車後座載著兩位客人抵達飯店門口，這時應該先為哪一位開車門？', '駕駛座右後', '駕駛座後', '駕駛', '站著注視等客人自己開', 0],
+      ['unit15', '對於顧客的反應，同仁應該如何回應較佳？', '耐心聆聽', '不耐煩', '無視反應', '給白眼', 0],
+      ['unit15', '當總經理與張姓夫妻至西餐廳喝飲料時，服務人員須先為誰送上飲料？', '總經理', '張先生', '三位同時上', '張太太', 3],
+      ['unit15', '親臉頰禮儀何種順序為宜？', '男士應該先擁抱女士親臉頰，女士才能回應擁抱親臉頰', '男士不可主動擁抱女士親臉頰，須待女士主動表示後才回應', '已婚者應先主動，未婚者才回應', '未婚者應先主動，已婚者才回應', 1],
+      ['unit15', '交換名片時，自己的名片方向應？', '讀取方向朝對方', '讀取方向朝自己', '拿背面交給對方', '隨意丟桌上', 0],
+      ['unit15', '迎賓接待帶領顧客時，應留意事項以下何者為是？', '應在顧客左前方', '隨時留意顧客是否跟上', '提前詢問顧客希望的座位要求', '以上皆是', 3],
+      ['unit15', '引導客人進入客房時，你必須作何動作？', '介紹房間冷暖氣開關、電視操作等設備', '介紹逃生門及方向', '自我介紹並祝福有個愉快假期', '以上皆是', 3],
+      ['unit15', '入住時帶客人前往客房入住，遇搭乘電梯時，服務人員應該作何動作？', '先讓客人進入，服務員再進入', '服務員先進再讓客人進入', '先讓客人搭乘至入住樓層，服務員則搭下一部電梯', '告知客人哪個樓層自行上去', 0],
+      ['unit15', '在顧客前面，以下何者為不可出現的行為？', '以外號相稱', '直呼主管姓名', '隨意打諢', '以上皆是', 3],
+      ['unit15', '與顧客談話時，應注意事項？', '注意站姿', '不可臥坐', '隨時保持專業形象', '以上皆是', 3],
+
+      // ==================== 單元十六：電話禮儀實務 (18題) ====================
+      ['unit16', '若電話中，新顧客至櫃檯詢問，同仁不應該有以下何者行為？', '無視於其存在', '微笑', '點頭示意', '儘速處理完成，接待顧客', 0],
+      ['unit16', '協助轉接電話時，應注意的事項？', '確認對方應轉接的單位', '確認對方轉接意願', '立刻協助轉接', '以上皆是', 3],
+      ['unit16', '撥打電話找不到要找的人時，以下之應答何者為是？', '麻煩您可否幫我留言？', '有急事需要請 XX 先生回電，是否可請您代為轉達？', '煩請您代為轉達有急事找，或是我幾點方便再打電話過來？', '以上皆是', 3],
+      ['unit16', '當顧客來電需轉接時，應特別注意？', '告知顧客將被轉接的單位名稱', '轉接是否迅速', '轉接是否正確', '轉接分機是否迅速正確並主動告知顧客單位名稱', 3],
+      ['unit16', '員工接聽電話時應主動表明哪些項目，並禮貌詢問客人所需服務為何？', '服務單位', '姓名', '以上皆是', '問好即可', 2],
+      ['unit16', '與客人交談完畢結束通話之注意事項，下述何者正確？', '直接掛斷電話', '等確認對方掛斷電話後再掛上電話', '自己需陳述的內容說完之後，即可掛斷電話', '應比對方早掛斷電話，以免對方尷尬不好意思掛斷電話', 1],
+      ['unit16', '接聽電話時，透過有效的提問，可以達到什麼效果？', '幫助顧客找到答案', '瞭解客戶真正的需求和想法', '讓憤怒的顧客逐漸變的理智', '以上皆是', 3],
+      ['unit16', '員工於電話中確認客人的姓名之後，接下來於對話中需注意的項目為何？', '談話中適當的稱呼客人姓名或頭銜', '稱呼客人的性別即可', '稱呼客人的房號即可', '無須特別稱呼', 0],
+      ['unit16', '如果去電顧客，顧客不在，有約定再次來電的時間時，應如何處理？', '應依照遵守時間去電', '看自己何時有時間再打電話', '照三餐打電話', '隨時想到隨時撥電話過去', 0],
+      ['unit16', '接聽電話的禮儀當中，用語應待如何才是對的？', '溫和', '熱誠', '清晰', '以上皆是', 3],
+      ['unit16', '接到來電時之應答，下列何者為是？', '喂，找誰？有什麼事嗎？', '喂，您好！請問有什麼事嗎？', '您好，請問有什麼可以為您服務的嗎？', 'XXX 飯店，您好！敝姓陳，很高興為您服務！', 3],
+      ['unit16', '接聽電話時，以下哪些是不可以做的事？', '邊講電話邊吃東西', '回話粗魯', '不耐煩', '以上皆是', 3],
+      ['unit16', '依據交通部觀光局星級評鑑標準，旅客來電應於鈴響幾聲內接起，才能達到交通部觀光局星級評鑑旅館業服務品質評鑑標準？', '1 聲', '2 聲', '3 聲', '4 聲', 2],
+      ['unit16', '當與對方的談話很長時，我們必須適時回應，建議使用下述何項語句較洽當？', '「繼續」、「然後呢」', '「是」、「是的」、「好的」', '「嗯」、「喔」、「唉」', '「對厚」、「是厚」、「真的厚」', 1],
+      ['unit16', '同事不在協助代接聽電話時，請問需注意的項目為何？', '避免接聽，以免逾矩', '不須特別解釋，直接請對方晚點再撥', '主動詢問對方是否需協助留言，並表示會盡快轉達', '詢問對方是否有急事，如果不急，請對方晚點再撥', 2],
+      ['unit16', '當客人來電交待事情，員工應注意使用下述那一項技巧？', '不多做解釋', '安靜聆聽不回應', '用心筆記不回應', '複述客人交待事項之內容，確認其完整性', 3],
+      ['unit16', '接聽電話時，除了說話速度適中，亦要注意？', '少說話', '口齒清晰', '少發問', '保持淡定', 1],
+      ['unit16', '員工轉接電話時的正確度，主要取決於？', '查詢單位分機的能力', '人員對館內各單位業務及分機的熟悉度', '人員與客人對話的時間長短', '人員表達能力', 1],
+
+      // ==================== 單元十七：客訴與危機處理實務 (18題) ====================
+      ['unit17', '續住的客人在房間內，疑似遺失了一杯沒喝完的珍珠奶茶，該如何處理？', '應可先從房務同仁清理續住房間的程序上先行了解狀況，再做後續處理', '不用理會客人反應', '馬上賠償客人一杯珍珠奶茶', '總經理帶著打掃該續住房間的服務員親自道歉', 0],
+      ['unit17', '電話預約用餐的顧客到餐廳後，領檯人員發現沒有顧客的訂位紀錄，此時該如何做最合宜？', '告訴顧客找不到訂位紀錄', '立刻跟主管打小報告', '立刻確認是否可安排用餐桌席', '問顧客是不是記錯日期', 2],
+      ['unit17', '以下何者是指服務廠商面對服務失誤或是顧客的抱怨，而所採取的一種回應，以降低顧客的不滿與對廠商商譽的損害？', '服務彌補', '補償保證', '補償策略', '以上皆是', 0],
+      ['unit17', '在餐廳用餐的客人向服務人員反應說肚子不舒服，以下何者處理方式較適合？', '詢問是否陪同至附近醫院就醫', '立即提供藥物給客人', '立即詢問客人今天吃了哪些食物', '立刻給予折扣', 0],
+      ['unit17', '房務人員整理遷出的客房時，看到已經 check out 的房客忘記帶走的小點心，以下何者正確？', '跟同事一起分享小點心', '拿回庫房，下班帶回家吃', '填寫房客遺留物單，代為保管', '繼續放在客房', 2],
+      ['unit17', '下列何種服務行為可獲得顧客滿意？', '有條件接受顧客更換購買的東西', '對顧客有差別待遇', '自我為中心的服務行為', '體貼與關懷顧客的服務', 3],
+      ['unit17', '處理客訴時，遇到較難溝通的顧客時，以下何者不正確？', '重視客訴人的感受', '先試著緩和客人的情緒', '忽視客人的問題', '協助解決客人的問題', 2],
+      ['unit17', '一位媽媽帶著小孩在大廳，小孩手上飲料不小心灑在衣服上，下列何者處理方式正確？', '提供給媽媽優待卷', '在旁邊看', '主動扶起小孩，並協助清潔衣服', '問媽媽需不需要幫忙', 2],
+      ['unit17', '以下何種服務可能會產生顧客抱怨？', '信守承諾', '誠心對待顧客', '自我為中心的服務行為', '體貼與關懷顧客的服務', 2],
+      ['unit17', '何者精神符合先免於服務失誤，在一開始就把事情做對？', '魚骨圖', '全面品管', '柏拉圖法則', '因果圖', 1],
+      ['unit17', '處理客訴抱怨的方式何種為誤？', '協助顧客解決問題', '責怪顧客的不對', '適時回報給主管', '寫下筆記以示尊重', 1],
+      ['unit17', '傳統飯店店的危機包含？', '新業態的飯店出現', '人員訓練不足', '缺乏顧客關係管理', '以上皆是', 3],
+      ['unit17', '餐廳在食品添加物規定，以下哪一個情形不得使用或添加？', '僅過期一天', '符合標準', '合法', '殘留農藥在安全容許量內', 0],
+      ['unit17', '消費者的基本權利為何？', '了解的權利', '安全的權利', '求償的權利', '以上皆是', 3],
+      ['unit17', '在與顧客互動的時候，若感覺對方防備心較重的話該如何應對？下列何者為非？', '營造輕鬆的談話氣氛', '以優越的說服力來解除顧客疑惑', '以忍耐、寬容的胸懷應對', '察言觀色、探尋顧客的心意，再進一步說明', 1],
+      ['unit17', '下列有關顧客服務的說明，何者不正確？', '顧客服務是一種服務策略', '連鎖飯店應該比單體飯店更重視服務', '體貼的服務可以贏得顧客的心', '顧客服務是滿足個別顧客需求為最後目的', 1],
+      ['unit17', '防止搶劫的突發事件，其安全管理處理原則不正確？', '多人當班可以確保人身安全', '平時最好零用金管理', '鉅款放入保險櫃，損失有限', '碰到搶劫保持合作，以確保安危', 0],
+      ['unit17', '下列哪一種方式無法了解顧客對於飯店的服務品質的預期期待？', '對顧客進行問卷調查', '收集客戶所有抱怨的資訊', '櫃檯人員回報所有有關顧客的資訊', '飯店訂房數量資訊', 3],
+
+      // ==================== 單元十八：優質服務實務 (18題) ====================
+      ['unit18', '隸屬中餐廳的您走在大廳時，迎面而來的顧客看著手錶急忙詢問西餐廳的位置，此時您該如何做？', '以五指併攏正確指引方向並口頭說明', '引領客人前往西餐廳', '請客人詢問大廳值班人員', '聯絡西餐廳的服務人員來帶客人', 1],
+      ['unit18', '企業唯一重要的事，就是為顧客創造高的附加價值，而價值是來自於顧客本身的獨特需求，要用顧客的話言來描述，從哪一方向去行銷？', '材質', '品牌', '人心', '資訊', 2],
+      ['unit18', '服務具有四個主要的特性，以下哪一個不是服務的特性？', '無形性', '不可分割性', '同質性', '易逝性', 2],
+      ['unit18', '傾聽顧客，用腦也要用心做客服。為顧客多做一點，增加什麼的價值？', '產品', '企業', '品質', '服務', 3],
+      ['unit18', '服務保證可以挽留不滿意的顧客，可以減低顧客的風險，也可以建立市場占有率和什麼？', '顧客期望度', '顧客消費力', '顧客忠誠度', '顧客滿意度', 3],
+      ['unit18', '沒有顧客，其他都免談。所以，彼得．杜拉克說：「企業存在的目的是為了什麼？」', '創造顧客，滿足消費', '創造顧客，滿足業績', '創造顧客，滿足顧客', '創造產品，滿足顧客', 2],
+      ['unit18', '飯店的核心服務為？', '代客停車服務', '客房服務', '住宿服務品質', '餐飲服務', 2],
+      ['unit18', '服務人員與顧客的服務接觸點稱為？', '關鍵時刻', '服務時刻', '客訴時刻', '品質時刻', 0],
+      ['unit18', '溝通法則，來自於身體語言（body language）的比例？', '55 %', '38 %', '7 %', '1 %', 0],
+      ['unit18', '六標準差的品質要求認為，組織差勁的服務代表驚人的什麼？', '利潤', '效益', '支出', '抱怨', 2],
+      ['unit18', '以下何者是服務不能被儲存、轉售或者退回的特性？', '異質性', '同質性', '易逝性', '無形性', 2],
+      ['unit18', '從顧客的觀點看服務，是根據：可接觸到的 tangible、可信的 reliability、回應 responsiveness、保證 assurance、同理心 empathy 這 5 大範圍做依據，請問客人要求一份專屬於自己口味特製餐點，該做還是不該做屬於？', '可接觸到的', '可信的', '保證', '同理心', 1],
+      ['unit18', '從顧客的觀點看服務，是根據：可接觸到的 tangible、可信的 reliability、回應 responsiveness、保證 assurance、同理心 empathy 這 5 大範圍做依據，請問房內空調是否正常運轉屬於？', '可接觸到的', '可信的', '保證', '同理心', 1],
+      ['unit18', '抱怨是機會不是麻煩，您知道有多少百分比不滿意的顧客從不抱怨給您聽，他們會告訴別人，而且直接把生意轉給別人？', '66 %', '38 %', '96 %', '75 %', 3],
+      ['unit18', '顧客接受服務前，通常會有期望服務，等消費後產生認知服務，當認知大於期望時，即為顧客滿意，而影響顧客之期望服務因素共有口碑、個別需求、過去經驗、外部溝通等四項，下列顧客對期望服務的描述與配對，何者正確？', '我以前來的時候都有送下午茶：外部溝通', '你們的 DM 上說不用排隊：個別需求', '我喜歡看海的 VIEW：過去經驗', '我喜歡部落客阿 Q 推薦的那道菜：口碑', 3],
+      ['unit18', '在餐廳服務時，看到顧客有同行的小孩入座時，以下何者不適合？', '詢問是否需要兒童餐具', '等客人告知所需服務', '詢問是否需要兒童座椅', '安排角落的位置', 1],
+      ['unit18', '小王擔任某商務旅館行李員，他努力的記下每個常客的姓名、長相，並在每次服務客人時加上 XXX 先生（小姐、女士）的稱謂及問候語，得到客人一致讚賞，主管知道後認為這才是優質服務並予以加薪，請問小王的作法符合哪一項提高顧客滿意的服務理念原則？', '把握首次接觸機會', '找出顧客的需要', '熱誠真摯的服務態度', '以客為尊', 3],
+      ['unit18', '以下哪一項能讓企業具有競爭優勢？（如某知名披薩店之所以能占據可觀的披薩市場，正因為他們對顧客提出 30 分鐘保證送達，不然降價。）', '服務保證', '產品保證', '速度保證', '品質保證', 0],
+
+      // ==================== 單元十九：職業倫理實務 (18題) ====================
+      ['unit19', '古時有訓「敬人者，人恆敬之」，如何實際施行於生活中？', '不用特別理會', '謹記在心', '隨便聽聽就好', '不適用於日常生活方式', 1],
+      ['unit19', '哪一項不是通常所考慮的企業倫理議題？', '賄賂', '內線交易', '會計詐欺', '欺騙性廣告', 0],
+      ['unit19', '小明離職將公司重要客戶資料帶走到另一家競爭對手裡，通常一般公司為了避免這樣狀況產生，或在新入一到職簽訂？', '競業條款', '保密條款', '基本資料', '本票', 0],
+      ['unit19', '某飯店業務銷售飯店商品，該業務員在原本破舊的房間利用相片方式拍攝改造，再以剛裝潢的方式銷售給不知情顧客，此為顧客倫理中的哪一個議題？', '企業積極態度議題', '消費者權責議題', '資訊不對稱議題', '以上皆非', 1],
+      ['unit19', '當公司的員工隨時任意私自接受客戶大禮物時，這表示公司管理具有何項風險產生？', '不服從權威的風險', '具有不正常的職場倫理風險', '公司體恤員工的良好德政', '給員工的獎賞', 1],
+      ['unit19', '一位成功的櫃檯服務人員，應具備？', '不准顧客退房', '認真學習，對於業務十分熟悉', '無法控制情緒', '唯唯諾諾', 1],
+      ['unit19', '不管顧客消費額的高低，都應該？', '馬上給臉色看', '只服務高消費客戶', '看都不看低消費的人', '一律給予相同的尊重與服務', 3],
+      ['unit19', '工作職場上的合作與競爭關係下列解釋何者較合宜？', '不要與任何人合作', '既有合作，也有競爭', '別人的失敗就是我的勝利', '競爭與合作都不重要', 1],
+      ['unit19', '企業職場倫理的最後一道防線是？', '法律', '直屬長官', '警察局', '董事長', 0],
+      ['unit19', '相信哪一種價值取向，會導致負面的倫理決定？', '人總是快樂的', '人是自私的', '理想主義', '倫理與現實不能同時存在', 1],
+      ['unit19', '何為學者提出服務人生觀：人人當以服務為目的，而不以奪取為目的？', '孫中山先生', '蔣經國先生', '胡適先生', '李遠哲先生', 0],
+      ['unit19', '從事商業交易工作時，有一些重要的元素，例如同理心，信任，誠實無欺，公正等這些元素稱之為？', '功利主義理論', '道德哲學理論', '完美主義理論', '美德品行', 3],
+      ['unit19', '面對公司同仁的缺點？', '大聲咆哮', '怒目相對', '用筆記下來', '試著從他人的立場去考量事情發生原由', 3],
+      ['unit19', '職場倫理的重點在於？', '反省', '實踐', '能力', '知識', 1],
+      ['unit19', '上司對於員工的指點與建議，何者不適合？', '不可話帶威脅', '就事論事', '當眾羞辱', '以上皆是', 2],
+      ['unit19', '因業務需要，而分析顧客的個人資料時，應該抱持何種態度較合適？', '因顧客與自己存在親戚關係，審查過程可以盡量寬鬆', '顧客與本身有過節，從嚴處理', '怕顧客麻煩，自己可以代替其填全部資料', '以上皆非', 3],
+      ['unit19', '客戶任何資料，在未獲客戶本人同意及授權前，資訊持有人不得將當事人所提供之資料轉用於其他目的之用途？', '隱私權', '存取權', '財產權', '生存權', 0],
+      ['unit19', '一個公司的規定是不處罰接受客戶回扣的員工，這表示？', '一種鼓勵倫理行為的環境', '不能建立防止非倫理行為的限制', '不能建立防止偷倫理行為的限制', '一種鼓勵非倫理行為的環境', 1],
+
+      // ==================== 單元二十：旅館永續發展實務 (16題) ====================
+      ['unit20', '政府推動旅館必須規劃環保房型，房內「四小瓶」改為可重複用的大瓶、「六小品」不得主動陳列。以下何者不是規範中的六小品項目？', '牙刷', '刮鬍刀', '梳子', '面膜', 3],
+      ['unit20', 'ESG 指標重視「環境保護」，以下何者不屬其中？', '股東權利', '減少碳排放', '環境永續', '汙染處理', 0],
+      ['unit20', '隨著環保意識抬頭，ESG 指標逐漸受到許多企業的重視。ESG 指的是？', 'Energy, Security, Green Power', 'Ecosystem, Sustainability, Government', 'Environment, Social, Governance', '以上皆非', 2],
+      ['unit20', '政府推動氣候變遷因應及強化跨域治理，明確劃分部會權責。其中，「能源使用效率提升及能源節約事項」，由哪一部會主辦？', '經濟部', '環境部', '科技部', '內政部', 0],
+      ['unit20', '以下何者屬「溫室氣體」？', '二氧化碳（CO2）', '甲烷（CH4）', '全氟碳化物（PFCs）', '以上皆是', 3],
+      ['unit20', '星級旅館評鑑等級基本條件中，提供三餐之餐飲服務，設有二間以上裝潢、設備品質特優之各式高級餐廳，且有一間以上餐廳實施食品安全管制系統（HACCP），係哪一個星級旅館的基本條件？', '五星級', '四星級', '三星級', '以上皆是', 0],
+      ['unit20', '以下何者屬於旅宿業重視 ESG 的作為？', '實踐友善環境', '利用太陽能板發電', '內裝選用無毒材質', '以上皆是', 3],
+      ['unit20', '全球因應氣候危機，各國政府相繼推行減碳立法，並提出於何年達到淨零碳排？', '2020', '2030', '2040', '2050', 3],
+      ['unit20', '以下何者不是個人減少碳足跡的作法？', '減少食物浪費', '以開車取代步行', '使用節能設備', '回收物品再利用', 1],
+      ['unit20', 'ESG 指標重視「公司治理」，以下何者不屬其中？', '商業倫理', '資訊透明', '內部控管', '社區計畫', 3],
+      ['unit20', '旅館的節能減碳措施為何？', '能源節約', '省水', '廢棄物管理', '以上皆是', 3],
+      ['unit20', '旅館評鑑作業要點中提到，星級旅館須符合 6S 管理，下列何者不是 6S 管理的基本條件？', '整理', '安全', '清潔', '服務', 3],
+      ['unit20', '哪一項不在星級旅館評鑑基準表的評鑑分項目？', '建築外觀與空間設計', '整體環境及景觀', '坐落商圈環境', '公共區域', 2],
+      ['unit20', '旅館進行星級評鑑，下列何者敘述為非？', '可做市場區隔', '可發展品牌特色', '可提高價位', '可因應不同客層需求', 2],
+      ['unit20', '旅館進行星級評鑑的目的，下列何者敘述為非？', '提升旅館服務品質', '發展品牌與特色', '調漲房價', '與國際接軌', 2],
+      ['unit20', '申請旅館星級評鑑必須檢附哪些文件？', '投保責任保險單', '觀光旅館業營業執照影本', '星級旅館評鑑申請書', '以上皆是', 3]
+    ];
+
+    // 將原始陣列轉換為結構化題庫物件
+    const UNIT_MAP = Object.fromEntries(UNITS_META.map(u => [u.key, `${u.code}：${u.title}`]));
+    const unitCounters = {};
+    const QUESTION_BANK = RAW_DATA.map(row => {
+      const [unitKey, q, o0, o1, o2, o3, ansIdx] = row;
+      unitCounters[unitKey] = (unitCounters[unitKey] || 0) + 1;
+      const numStr = String(unitCounters[unitKey]).padStart(2, '0');
+      const unitPrefix = unitKey.replace('unit', 'U');
+      const options = [o0, o1, o2, o3];
+      return {
+        id: `${unitPrefix}-${numStr}`,
+        unit: unitKey,
+        unitName: UNIT_MAP[unitKey] || unitKey,
+        q,
+        options,
+        answer: options[ansIdx]
+      };
+    });
+
+    // ==================== 遊戲全域狀態 ====================
+    const STORAGE_KEY_BEST = 'chm_quiz_best_score_v5';
+    const STORAGE_KEY_WRONG = 'chm_quiz_wrong_ids_v5';
+    const TIME_LIMIT_SEC = 20;
+
+    let currentMode = 'quick20';
+    let quizQueue = [];
+    let currentIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let combo = 0;
+    let maxCombo = 0;
+    let isAnswered = false;
+    let sessionWrongItems = [];
+    let currentShuffledOptions = [];
+    let sessionStartTime = 0;
+
+    // 計時器與音效設定
+    let timerEnabled = true;
+    let soundEnabled = true;
+    let timeLeft = TIME_LIMIT_SEC;
+    let timerInterval = null;
+    let audioCtx = null;
+
+    // ==================== Fisher-Yates 洗牌演算法 ====================
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // ==================== Web Audio API 合成音效 ====================
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.setValueAtTime(659.25, now + 0.08);
+          osc.frequency.setValueAtTime(783.99, now + 0.16);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.28);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.33);
+        } else if (type === 'finish') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.setValueAtTime(554.37, now + 0.1);
+          osc.frequency.setValueAtTime(659.25, now + 0.2);
+          osc.frequency.setValueAtTime(880, now + 0.3);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.56);
+        }
+      } catch (e) {
+        // 忽略不支援音訊的環境
+      }
+    }
+
+    // ==================== LocalStorage 錯題本與最高分 ====================
+    function getWrongIds() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY_WRONG) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveWrongIds(ids) {
+      try {
+        localStorage.setItem(STORAGE_KEY_WRONG, JSON.stringify([...new Set(ids)]));
+      } catch (e) {}
+    }
+
+    function addWrongId(id) {
+      const ids = getWrongIds();
+      if (!ids.includes(id)) {
+        ids.push(id);
+        saveWrongIds(ids);
+      }
+    }
+
+    function removeWrongId(id) {
+      const ids = getWrongIds().filter(item => item !== id);
+      saveWrongIds(ids);
+    }
+
+    function getBestScore() {
+      return parseInt(localStorage.getItem(STORAGE_KEY_BEST) || '0', 10);
+    }
+
+    function updateBestScore(newScore) {
+      const best = getBestScore();
+      if (newScore > best) {
+        localStorage.setItem(STORAGE_KEY_BEST, String(newScore));
+      }
+    }
+
+    // ==================== 初始化主選單網格與數據 ====================
+    function renderUnitGrid() {
+      const container = document.getElementById('unitGridContainer');
+      container.innerHTML = '';
+
+      UNITS_META.forEach(u => {
+        const count = QUESTION_BANK.filter(item => item.unit === u.key).length;
+        const isLast = u.key === 'unit20';
+        const btn = document.createElement('button');
+        btn.onclick = () => startGame(u.key);
+        btn.className = `p-3.5 rounded-xl bg-slate-800/85 border ${
+          isLast ? 'border-emerald-500/40 hover:border-emerald-400' : 'border-slate-700 hover:border-amber-400/75'
+        } hover:bg-slate-800 transition text-left flex flex-col justify-between group`;
+
+        btn.innerHTML = `
+          <div>
+            <div class="text-[11px] font-bold ${isLast ? 'text-emerald-400' : 'text-amber-400'}">${u.code}</div>
+            <div class="font-bold text-sm text-white mt-0.5 group-hover:text-amber-200 transition">${u.title}</div>
+          </div>
+          <div class="text-xs text-slate-400 mt-2.5 pt-2 border-t border-slate-700/60 flex items-center justify-between">
+            <span>共 ${count} 題</span>
+            <span class="${isLast ? 'text-emerald-300' : 'text-amber-300'} font-medium">開始 →</span>
+          </div>
+        `;
+        container.appendChild(btn);
+      });
+    }
+
+    function refreshMenuStats() {
+      const best = getBestScore();
+      const wrongIds = getWrongIds();
+      document.getElementById('bestScoreDisplay').textContent = best.toLocaleString();
+      document.getElementById('wrongCountDisplay').innerHTML = `${wrongIds.length} <span class="text-xs font-normal text-slate-400">題</span>`;
+      document.getElementById('wrongBtnCount').textContent = wrongIds.length;
+
+      const wrongCardBtn = document.getElementById('practiceWrongCardBtn');
+      wrongCardBtn.disabled = wrongIds.length === 0;
+    }
+
+    // ==================== 頂部設定控制 ====================
+    function toggleTimerSetting() {
+      timerEnabled = !timerEnabled;
+      document.getElementById('timerIcon').textContent = timerEnabled ? '⏱️' : '♾️';
+      document.getElementById('timerLabel').textContent = timerEnabled ? `限時 ${TIME_LIMIT_SEC}s` : '不限時';
+      if (!document.getElementById('quizScreen').classList.contains('hidden') && !isAnswered) {
+        if (timerEnabled) {
+          startQuestionTimer();
+        } else {
+          stopQuestionTimer();
+          document.getElementById('timerBarWrapper').classList.add('opacity-30');
+          document.getElementById('timerText').textContent = '無時間限制';
+        }
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('soundIcon').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    // ==================== 畫面切換 ====================
+    function showScreen(screenId) {
+      ['menuScreen', 'quizScreen', 'resultScreen'].forEach(id => {
+        const el = document.getElementById(id);
+        if (id === screenId) {
+          el.classList.remove('hidden');
+          el.classList.remove('screen-enter');
+          void el.offsetWidth;
+          el.classList.add('screen-enter');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+    }
+
+    // ==================== 開始遊戲 ====================
+    function startGame(mode) {
+      currentMode = mode;
+      let pool = [];
+
+      if (mode === 'all') {
+        pool = [...QUESTION_BANK];
+      } else if (mode === 'quick20') {
+        pool = shuffleArray(QUESTION_BANK).slice(0, 20);
+      } else if (mode === 'wrong') {
+        const wrongIds = getWrongIds();
+        pool = QUESTION_BANK.filter(item => wrongIds.includes(item.id));
+        if (pool.length === 0) return;
+      } else {
+        pool = QUESTION_BANK.filter(item => item.unit === mode);
+      }
+
+      // 徹底打亂題目順序（Fisher-Yates 洗牌）
+      quizQueue = shuffleArray(pool);
+
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+      combo = 0;
+      maxCombo = 0;
+      sessionWrongItems = [];
+      sessionStartTime = Date.now();
+
+      updateHeaderScore();
+      showScreen('quizScreen');
+      renderQuestion();
+    }
+
+    function restartCurrentMode() {
+      startGame(currentMode);
+    }
+
+    // ==================== 渲染單題（並打亂四個選項順序） ====================
+    function renderQuestion() {
+      isAnswered = false;
+      const item = quizQueue[currentIndex];
+      const total = quizQueue.length;
+
+      // 更新進度與標籤
+      document.getElementById('unitBadge').textContent = item.unitName;
+      document.getElementById('currentQNum').textContent = currentIndex + 1;
+      document.getElementById('totalQNum').textContent = total;
+      document.getElementById('originalIdLabel').textContent = `題庫編號 ${item.id}`;
+      document.getElementById('questionText').textContent = item.q;
+
+      const pct = Math.max(3, Math.round(((currentIndex + 1) / total) * 100));
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      // 隱藏回饋區
+      document.getElementById('feedbackBox').classList.add('hidden');
+      document.getElementById('nextBtnText').textContent = (currentIndex === total - 1) ? '查看結算成績' : '下一題';
+
+      // 徹底打亂四個選項的顯示順序（Fisher-Yates 洗牌）
+      currentShuffledOptions = shuffleArray(item.options);
+      const labels = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      currentShuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.onclick = () => selectOption(idx);
+        btn.className = 'option-btn w-full text-left p-4 rounded-2xl border border-slate-700/90 bg-slate-800/75 text-slate-100 flex items-center gap-3.5 focus:outline-none';
+        btn.innerHTML = `
+          <span class="opt-label w-8 h-8 rounded-xl bg-slate-900/90 border border-slate-700 text-amber-300 font-black text-sm flex items-center justify-center shrink-0">
+            ${labels[idx]}
+          </span>
+          <span class="opt-text text-sm sm:text-base font-medium leading-snug flex-1">${escapeHtml(optText)}</span>
+          <span class="opt-status text-lg shrink-0"></span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // 啟動或重設計時器
+      if (timerEnabled) {
+        document.getElementById('timerBarWrapper').classList.remove('opacity-30');
+        startQuestionTimer();
+      } else {
+        stopQuestionTimer();
+        document.getElementById('timerBarWrapper').classList.add('opacity-30');
+        document.getElementById('timerText').textContent = '無時間限制';
+        document.getElementById('timerBar').style.width = '100%';
+      }
+    }
+
+    // ==================== 計時器邏輯 ====================
+    function startQuestionTimer() {
+      stopQuestionTimer();
+      timeLeft = TIME_LIMIT_SEC;
+      updateTimerUI();
+
+      timerInterval = setInterval(() => {
+        timeLeft = Math.max(0, +(timeLeft - 0.1).toFixed(1));
+        updateTimerUI();
+
+        if (timeLeft <= 0) {
+          stopQuestionTimer();
+          handleTimeOut();
+        }
+      }, 100);
+    }
+
+    function stopQuestionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const pct = (timeLeft / TIME_LIMIT_SEC) * 100;
+      const bar = document.getElementById('timerBar');
+      const text = document.getElementById('timerText');
+      bar.style.width = `${pct}%`;
+      text.textContent = `${timeLeft.toFixed(1)}s`;
+
+      if (timeLeft <= 5) {
+        text.classList.add('text-rose-400');
+        text.classList.remove('text-amber-300');
+      } else {
+        text.classList.remove('text-rose-400');
+        text.classList.add('text-amber-300');
+      }
+    }
+
+    function handleTimeOut() {
+      if (isAnswered) return;
+      selectOption(-1); // -1 代表超時未答
+    }
+
+    // ==================== 作答判定邏輯 ====================
+    function selectOption(chosenIdx) {
+      if (isAnswered) return;
+      isAnswered = true;
+      stopQuestionTimer();
+
+      const item = quizQueue[currentIndex];
+      const correctText = item.answer;
+      const chosenText = chosenIdx >= 0 ? currentShuffledOptions[chosenIdx] : null;
+      const isCorrect = (chosenText === correctText);
+
+      const buttons = document.querySelectorAll('#optionsContainer .option-btn');
+      const labels = ['A', 'B', 'C', 'D'];
+      let correctLabel = '';
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        const optText = currentShuffledOptions[idx];
+        const statusSpan = btn.querySelector('.opt-status');
+        const labelSpan = btn.querySelector('.opt-label');
+
+        if (optText === correctText) {
+          correctLabel = labels[idx];
+          btn.classList.add('animate-correct');
+          labelSpan.classList.remove('text-amber-300', 'bg-slate-900/90');
+          labelSpan.classList.add('bg-emerald-500', 'text-slate-950', 'border-emerald-400');
+          statusSpan.textContent = '✅';
+        } else if (idx === chosenIdx && !isCorrect) {
+          btn.classList.add('animate-wrong');
+          labelSpan.classList.remove('text-amber-300', 'bg-slate-900/90');
+          labelSpan.classList.add('bg-rose-500', 'text-white', 'border-rose-400');
+          statusSpan.textContent = '❌';
+        } else {
+          btn.classList.add('opacity-55');
+        }
+      });
+
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackDetail = document.getElementById('feedbackDetail');
+
+      if (isCorrect) {
+        playTone('correct');
+        correctCount++;
+        combo++;
+        if (combo > maxCombo) maxCombo = combo;
+
+        // 計分：基礎 100 分 + 連擊加成 + 速度獎勵
+        const comboBonus = Math.min(50, (combo - 1) * 10);
+        const speedBonus = timerEnabled ? Math.round(timeLeft * 2) : 10;
+        const gained = 100 + comboBonus + speedBonus;
+        score += gained;
+
+        // 答對後自動從錯題本移除
+        removeWrongId(item.id);
+
+        feedbackTitle.className = 'font-black text-base flex items-center gap-2 text-emerald-400';
+        feedbackTitle.innerHTML = `<span>🎉 回答正確！</span> <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">+${gained} 分</span>`;
+        feedbackDetail.textContent = combo >= 2
+          ? `太神啦！已達成 ${combo} 連擊！正確答案為（${correctLabel}）${correctText}`
+          : `精準命中！正確答案為（${correctLabel}）${correctText}`;
+      } else {
+        playTone('wrong');
+        combo = 0;
+
+        // 自動記錄至錯題本
+        addWrongId(item.id);
+        sessionWrongItems.push({
+          id: item.id,
+          unitName: item.unitName,
+          q: item.q,
+          yourAnswer: chosenText ? chosenText : '（超時未作答）',
+          correctAnswer: correctText
+        });
+
+        feedbackTitle.className = 'font-black text-base flex items-center gap-2 text-rose-400';
+        feedbackTitle.innerHTML = chosenIdx === -1
+          ? '<span>⏰ 作答時間到！</span>'
+          : '<span>💡 答錯了，記住這題關鍵！</span>';
+        feedbackDetail.innerHTML = `正確答案為：<span class="text-emerald-300 font-bold">（${correctLabel}）${escapeHtml(correctText)}</span>`;
+      }
+
+      updateHeaderScore();
+      feedbackBox.classList.remove('hidden');
+    }
+
+    function updateHeaderScore() {
+      document.getElementById('scoreDisplay').textContent = score.toLocaleString();
+      const comboBadge = document.getElementById('comboBadge');
+      if (combo >= 2) {
+        comboBadge.classList.remove('hidden', 'combo-pop');
+        void comboBadge.offsetWidth;
+        comboBadge.classList.add('combo-pop');
+        document.getElementById('comboCount').textContent = combo;
+      } else {
+        comboBadge.classList.add('hidden');
+      }
+    }
+
+    // ==================== 下一題或結算 ====================
+    function nextQuestion() {
+      if (currentIndex < quizQueue.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        finishGame();
+      }
+    }
+
+    function finishGame() {
+      stopQuestionTimer();
+      playTone('finish');
+      updateBestScore(score);
+
+      const total = quizQueue.length;
+      const accuracy = Math.round((correctCount / total) * 100);
+      const elapsedSec = Math.max(1, Math.round((Date.now() - sessionStartTime) / 1000));
+      const timeStr = elapsedSec >= 60
+        ? `${Math.floor(elapsedSec / 60)}分${elapsedSec % 60}秒`
+        : `${elapsedSec}秒`;
+
+      document.getElementById('finalScore').textContent = score.toLocaleString();
+      document.getElementById('finalCorrect').textContent = `${correctCount} / ${total}`;
+      document.getElementById('finalAccuracy').textContent = `${accuracy}%`;
+      document.getElementById('finalMaxCombo').textContent = `${maxCombo} 連擊`;
+      document.getElementById('finalTimeSpent').textContent = timeStr;
+
+      const rankIcon = document.getElementById('resultRankIcon');
+      const headline = document.getElementById('resultHeadline');
+
+      if (accuracy === 100) {
+        rankIcon.textContent = '👑';
+        headline.textContent = '滿分制霸！CHM 認證金牌水準！';
+      } else if (accuracy >= 80) {
+        rankIcon.textContent = '🏆';
+        headline.textContent = '表現優異！穩穩邁向認證通關！';
+      } else if (accuracy >= 60) {
+        rankIcon.textContent = '🥈';
+        headline.textContent = '表現不錯！再複習錯題就能拿高分！';
+      } else {
+        rankIcon.textContent = '💪';
+        headline.textContent = '繼續加油！善用錯題本多刷幾輪！';
+      }
+
+      // 顯示本局答錯回顧
+      const reviewBox = document.getElementById('sessionWrongReview');
+      const reviewList = document.getElementById('sessionWrongList');
+      const retryWrongBtn = document.getElementById('resultRetryWrongBtn');
+
+      if (sessionWrongItems.length > 0) {
+        reviewBox.classList.remove('hidden');
+        retryWrongBtn.classList.remove('hidden');
+        reviewList.innerHTML = sessionWrongItems.map((w, idx) => `
+          <div class="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1.5">
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>${w.unitName}</span>
+              <span>#${w.id}</span>
+            </div>
+            <div class="font-bold text-white">${idx + 1}. ${escapeHtml(w.q)}</div>
+            <div class="text-rose-400 text-xs">你的選擇：${escapeHtml(w.yourAnswer)}</div>
+            <div class="text-emerald-400 text-xs font-bold">正確答案：${escapeHtml(w.correctAnswer)}</div>
+          </div>
+        `).join('');
+      } else {
+        reviewBox.classList.add('hidden');
+        if (getWrongIds().length > 0) {
+          retryWrongBtn.classList.remove('hidden');
+        } else {
+          retryWrongBtn.classList.add('hidden');
+        }
+      }
+
+      showScreen('resultScreen');
+    }
+
+    // ==================== 返回主選單與確認彈窗 ====================
+    function confirmQuit() {
+      stopQuestionTimer();
+      const modal = document.getElementById('customModal');
+      modal.classList.remove('hidden');
+      document.getElementById('modalConfirmBtn').onclick = () => {
+        closeModal();
+        returnToMenu();
+      };
+    }
+
+    function closeModal() {
+      document.getElementById('customModal').classList.add('hidden');
+      if (!document.getElementById('quizScreen').classList.contains('hidden') && !isAnswered && timerEnabled) {
+        startQuestionTimer();
+      }
+    }
+
+    function returnToMenu() {
+      stopQuestionTimer();
+      refreshMenuStats();
+      showScreen('menuScreen');
+    }
+
+    // ==================== 鍵盤快捷鍵支援 ====================
+    document.addEventListener('keydown', (e) => {
+      if (document.getElementById('quizScreen').classList.contains('hidden')) return;
+      if (!document.getElementById('customModal').classList.contains('hidden')) return;
+
+      const key = e.key.toUpperCase();
+      if (!isAnswered) {
+        if (key === '1' || key === 'A') selectOption(0);
+        else if (key === '2' || key === 'B') selectOption(1);
+        else if (key === '3' || key === 'C') selectOption(2);
+        else if (key === '4' || key === 'D') selectOption(3);
+      } else {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          nextQuestion();
+        }
+      }
+    });
+
+    // HTML 跳脫輔助函式
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== 頁面載入初始化 ====================
+    window.onload = function () {
+      renderUnitGrid();
+      refreshMenuStats();
+    };
+  </script>
+</body>
+</html>
