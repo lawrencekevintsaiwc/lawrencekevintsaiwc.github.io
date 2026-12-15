@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>黎明技術學院電機工程系(科)｜師資知識圖譜與 AI 體感招生體驗站</title>
-    <!-- 引入 Google Fonts: Noto Sans TC 與 Inter -->
+    <!-- 引入 Google Fonts: Noto Sans TC, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
     <!-- 引入 Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- 引入 D3.js v7 -->
@@ -27,15 +27,14 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
                     colors: {
-                        obsidian: '#0B0F19',
-                        glass: 'rgba(17, 24, 39, 0.72)',
-                        glassBorder: 'rgba(255, 255, 255, 0.08)',
-                        groupSmart: '#38BDF8',      // 智慧資訊課群 - 電光藍
-                        groupMecha: '#34D399',      // 機電整合與自動化課群 - 翡翠綠
-                        groupPower: '#FBBF24',      // 電力與再生能源課群 - 琥珀金
-                        rootGold: '#FDE68A',        // 系所核心 - 璀璨金白
+                        cosmos: '#040814',
+                        groupSmart: '#38BDF8',
+                        groupMecha: '#34D399',
+                        groupPower: '#FBBF24',
+                        rootGold: '#FDE68A',
                     }
                 }
             }
@@ -44,297 +43,370 @@
 
     <style>
         body {
-            background-color: #060B19;
+            background-color: #040814;
             color: #F8FAFC;
             overflow: hidden;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* 精緻捲軸樣式 */
-        ::-webkit-scrollbar {
-            width: 5px;
-            height: 5px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(15, 23, 42, 0.4);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.25);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(148, 163, 184, 0.45);
+        /* 精緻細捲軸 */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(15, 23, 42, 0.35); }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
+
+        /* 多層次宇宙藍黑與流動三色極光背景 */
+        .aurora-cosmos-bg {
+            background-color: #040814;
+            background-image:
+                radial-gradient(ellipse 55% 45% at 50% 12%, rgba(56, 189, 248, 0.13) 0%, transparent 70%),
+                radial-gradient(ellipse 48% 45% at 86% 76%, rgba(52, 211, 153, 0.11) 0%, transparent 70%),
+                radial-gradient(ellipse 48% 45% at 14% 78%, rgba(251, 191, 36, 0.11) 0%, transparent 70%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px;
         }
 
-        /* 背景科技網格與微光 */
-        .bg-grid-pattern {
-            background-color: #060B19;
-            background-image: 
-                radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.05) 0%, rgba(6, 11, 25, 0) 68%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.022) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
-            background-size: 100% 100%, 40px 40px, 40px 40px;
+        @keyframes auroraDrift {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+            50% { transform: translate3d(2%, -2%, 0) scale(1.06); opacity: 1; }
+        }
+        .aurora-orb {
+            animation: auroraDrift 14s ease-in-out infinite;
+            pointer-events: none;
         }
 
-        /* 玻璃擬態面板 */
-        .hud-panel {
-            background: rgba(10, 17, 34, 0.78);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+        /* Aurora Cyber-Glassmorphism 面板設計系統 */
+        .cyber-glass {
+            background: linear-gradient(155deg, rgba(14, 22, 42, 0.78) 0%, rgba(7, 12, 26, 0.88) 100%);
+            backdrop-filter: blur(28px) saturate(165%);
+            -webkit-backdrop-filter: blur(28px) saturate(165%);
             border: 1px solid rgba(255, 255, 255, 0.09);
-            box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.75);
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow:
+                0 25px 55px -12px rgba(0, 0, 0, 0.85),
+                inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
         }
 
-        /* 節點與連線動態過渡 */
-        .node-group {
-            cursor: pointer;
-            transition: opacity 0.25s ease;
-        }
-        .link-line {
-            transition: stroke-opacity 0.25s ease, stroke-width 0.25s ease;
+        .cyber-glass-subtle {
+            background: rgba(12, 19, 38, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.65);
         }
 
-        /* 呼吸光暈動畫 */
+        /* 知識圖譜節點與標籤高質感陰影 */
+        .node-group { cursor: pointer; transition: opacity 0.28s ease; }
+        .node-label {
+            transition: opacity 0.24s ease, font-size 0.2s ease;
+            pointer-events: none;
+            text-shadow: 0 2px 10px rgba(4, 8, 20, 0.98), 0 0 3px rgba(4, 8, 20, 1);
+        }
+        .link-line { transition: stroke-opacity 0.28s ease, stroke-width 0.28s ease; }
+
+        /* 呼吸光環與軌道旋轉動畫 */
         @keyframes pulseGlow {
-            0%, 100% { transform: scale(1); opacity: 0.45; }
-            50% { transform: scale(1.16); opacity: 0.18; }
+            0%, 100% { transform: scale(1); opacity: 0.42; }
+            50% { transform: scale(1.18); opacity: 0.14; }
         }
         .pulse-ring {
             transform-origin: center;
             transform-box: fill-box;
-            animation: pulseGlow 3.2s infinite ease-in-out;
+            animation: pulseGlow 3.6s infinite ease-in-out;
         }
 
-        /* 課群專屬 SVG 裝飾旋轉與閃爍動畫 */
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        @keyframes spinReverse {
-            from { transform: rotate(360deg); }
-            to { transform: rotate(0deg); }
-        }
+        @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spinReverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
         @keyframes arcFlicker {
-            0%, 100% { opacity: 0.9; }
-            25% { opacity: 0.35; }
-            50% { opacity: 1; }
-            75% { opacity: 0.55; }
+            0%, 100% { opacity: 0.92; }
+            30% { opacity: 0.35; }
+            60% { opacity: 1; }
         }
-        .spin-slow {
-            transform-origin: center;
-            transform-box: fill-box;
-            animation: spinSlow 14s linear infinite;
-        }
-        .spin-reverse {
-            transform-origin: center;
-            transform-box: fill-box;
-            animation: spinReverse 10s linear infinite;
-        }
-        .arc-flicker {
-            animation: arcFlicker 1.4s infinite ease-in-out;
-        }
+        .spin-slow { transform-origin: center; transform-box: fill-box; animation: spinSlow 18s linear infinite; }
+        .spin-reverse { transform-origin: center; transform-box: fill-box; animation: spinReverse 13s linear infinite; }
+        .arc-flicker { animation: arcFlicker 1.5s infinite ease-in-out; }
 
-        /* 遊戲科技掃描線 */
+        /* 實力詞彙解鎖彈跳與中央徽章動畫 */
+        @keyframes chipPop {
+            0% { transform: scale(0.7); opacity: 0.3; }
+            65% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .chip-unlocked { animation: chipPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes badgeToastAnim {
+            0% { transform: translate(-50%, 18px) scale(0.82); opacity: 0; }
+            16% { transform: translate(-50%, 0) scale(1.05); opacity: 1; }
+            84% { transform: translate(-50%, -4px) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -20px) scale(0.95); opacity: 0; }
+        }
+        .skill-toast-active { animation: badgeToastAnim 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
         @keyframes scanline {
             0% { transform: translateY(-100%); }
             100% { transform: translateY(100vh); }
         }
-        .hud-scanline {
-            animation: scanline 6s linear infinite;
-        }
+        .hud-scanline { animation: scanline 7s linear infinite; }
     </style>
 </head>
-<body class="h-screen w-screen relative bg-grid-pattern font-sans antialiased">
+<body class="h-screen w-screen relative aurora-cosmos-bg font-sans antialiased">
+
+    <!-- 流動極光氛圍光斑層 -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="aurora-orb absolute -top-24 left-1/3 w-[520px] h-[340px] rounded-full bg-sky-500/10 blur-[110px]"></div>
+        <div class="aurora-orb absolute bottom-0 right-10 w-[480px] h-[360px] rounded-full bg-emerald-500/10 blur-[110px]" style="animation-delay: -5s;"></div>
+        <div class="aurora-orb absolute bottom-10 left-10 w-[460px] h-[340px] rounded-full bg-amber-400/10 blur-[110px]" style="animation-delay: -9s;"></div>
+    </div>
 
     <!-- ========================================================= -->
-    <!-- 頂部全域導航分頁列 (Top Navigation Tabs)                    -->
+    <!-- 頂部懸浮膠囊導航列 (Floating Pill Navigation Bar)            -->
     <!-- ========================================================= -->
-    <nav class="fixed top-3 left-1/2 -translate-x-1/2 z-40 hud-panel rounded-2xl p-1.5 flex items-center gap-1.5 shadow-2xl max-w-[96vw]">
-        <button id="tab-btn-graph" class="tab-switch-btn active flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-500/25 to-emerald-500/20 text-white border border-sky-400/50 shadow-[0_0_15px_rgba(56,189,248,0.25)] transition-all">
-            <i data-lucide="network" class="w-4 h-4 text-sky-400 shrink-0"></i>
-            <span class="whitespace-nowrap">🌐 系所師資知識圖譜</span>
+    <nav class="fixed top-3.5 left-1/2 -translate-x-1/2 z-40 cyber-glass rounded-full p-1.5 flex items-center gap-1.5 max-w-[96vw]">
+        <button id="tab-btn-graph" class="tab-switch-btn active flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold bg-gradient-to-r from-sky-500/30 via-cyan-500/20 to-emerald-500/25 text-white border border-sky-300/45 shadow-[0_0_22px_rgba(56,189,248,0.28)] transition-all duration-300">
+            <span class="w-2 h-2 rounded-full bg-sky-400 shadow-[0_0_8px_#38BDF8] animate-pulse"></span>
+            <i data-lucide="network" class="w-4 h-4 text-sky-300 shrink-0"></i>
+            <span class="whitespace-nowrap tracking-wide">系所師資與實力圖譜</span>
         </button>
-        <button id="tab-btn-game" class="tab-switch-btn flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition-all">
-            <i data-lucide="gamepad-2" class="w-4 h-4 text-amber-400 shrink-0"></i>
-            <span class="whitespace-nowrap">🎮 AI 體感招生挑戰賽</span>
-            <span class="hidden md:inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-mono bg-amber-400/20 text-amber-300 border border-amber-400/30">MediaPipe</span>
+        <button id="tab-btn-game" class="tab-switch-btn flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/5 border border-transparent transition-all duration-300">
+            <i data-lucide="gamepad-2" class="w-4 h-4 text-amber-300 shrink-0"></i>
+            <span class="whitespace-nowrap tracking-wide">AI 體感招生挑戰賽</span>
+            <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-amber-400/20 text-amber-200 border border-amber-300/35">MediaPipe 33D</span>
         </button>
     </nav>
 
     <!-- ========================================================= -->
-    <!-- 分頁一：系所師資與研究專長知識圖譜                          -->
+    <!-- 分頁一：美學級「師資結構與跨域實力知識圖譜」                  -->
     <!-- ========================================================= -->
     <main id="view-graph" class="absolute inset-0 w-full h-full transition-opacity duration-300">
-        <!-- 底層專業工程動畫 Canvas（神經網路、齒輪PCB、三相交流電與粒子能量流） -->
+        <!-- 底層專業工程動態 Canvas（神經矩陣、齒輪PCB、三相交流電與粒子能量流） -->
         <canvas id="domain-fx-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
         <!-- 主知識圖譜互動 SVG 容器 -->
         <div id="graph-container" class="absolute inset-0 w-full h-full z-10"></div>
 
-        <!-- 左側：玻璃擬態控制面板 -->
-        <aside id="control-panel" class="hud-panel fixed top-16 sm:top-3 left-3 right-3 sm:right-auto sm:w-80 md:w-[330px] rounded-2xl p-4 z-20 transition-all duration-300 max-h-[84vh] flex flex-col">
-            <!-- 標題區 -->
-            <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/10">
+        <!-- 左側：Aurora Cyber-Glass 控制與語意模糊搜尋面板 -->
+        <aside id="control-panel" class="cyber-glass fixed top-20 left-3 right-3 sm:right-auto sm:left-4 sm:w-80 md:w-[345px] rounded-3xl p-4 sm:p-5 z-20 transition-all duration-300 max-h-[calc(100vh-6.2rem)] flex flex-col">
+            <!-- 系所品牌識別標題區 -->
+            <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-white/10">
                 <div>
-                    <div class="flex items-center gap-1.5 text-[11px] font-medium tracking-wider text-sky-400 uppercase">
-                        <span class="w-2 h-2 rounded-full bg-amber-300 animate-pulse"></span>
-                        LEE-MING INSTITUTE OF TECHNOLOGY
+                    <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-sky-400/10 border border-sky-400/25 text-[10px] font-mono font-bold tracking-wider text-sky-300 uppercase">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-300 animate-ping"></span>
+                        LEE-MING TECH · EE DEPT
                     </div>
-                    <h1 class="text-base sm:text-lg font-bold text-white tracking-tight mt-0.5">
+                    <h1 class="text-base sm:text-lg font-black text-white tracking-tight mt-1.5">
                         黎明技術學院電機工程系(科)
                     </h1>
-                    <p class="text-xs text-slate-400">師資結構與跨域研究專長知識圖譜</p>
+                    <p class="text-[11px] text-slate-400 mt-0.5">師資結構 × 跨域研究專長 × 產業實力圖譜</p>
                 </div>
-                <button id="toggle-controls-btn" class="sm:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300" title="收合/展開面板">
+                <button id="toggle-controls-btn" class="sm:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10" title="收合/展開面板">
                     <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
                 </button>
             </div>
 
-            <!-- 面板主體（搜尋、課群過濾、圖層開關、統計） -->
-            <div id="controls-body" class="mt-3 space-y-3 overflow-y-auto pr-0.5 text-xs">
-                <!-- 關鍵字搜尋 -->
-                <div class="relative">
-                    <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                    <input id="search-input" type="text" placeholder="搜尋教師姓名或研究專長（如 AI、控制）..."
-                        class="w-full pl-8 pr-8 py-2 rounded-xl bg-slate-900/80 border border-white/10 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400/60 transition">
-                    <button id="clear-search-btn" class="hidden text-slate-400 hover:text-white absolute right-2.5 top-1/2 -translate-y-1/2" title="清除搜尋">
-                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
-                    </button>
+            <!-- 面板可捲動主體 -->
+            <div id="controls-body" class="mt-3.5 space-y-3.5 overflow-y-auto pr-0.5 text-xs">
+                <!-- 語意模糊搜尋框 + 熱門實力快選 -->
+                <div class="space-y-2">
+                    <div class="relative group">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-sky-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="search-input" type="text" placeholder="模糊比對實力詞（如 AI、晶片、綠能、機器人）..."
+                            class="w-full pl-9 pr-8 py-2.5 rounded-2xl bg-slate-950/75 border border-white/12 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-400/70 focus:ring-2 focus:ring-sky-400/20 transition">
+                        <button id="clear-search-btn" class="hidden text-slate-400 hover:text-white absolute right-3 top-1/2 -translate-y-1/2" title="清除搜尋">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- 熱門實力關鍵字快選膠囊 -->
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <span class="text-[10px] font-medium text-slate-400">熱搜實力：</span>
+                        <button data-quick-query="AI" class="quick-search-chip px-2 py-0.5 rounded-lg bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/30 text-[10px] font-semibold text-sky-200 transition">AI視覺</button>
+                        <button data-quick-query="晶片" class="quick-search-chip px-2 py-0.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/30 text-[10px] font-semibold text-emerald-200 transition">晶片/IC</button>
+                        <button data-quick-query="綠能" class="quick-search-chip px-2 py-0.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/30 text-[10px] font-semibold text-amber-200 transition">綠能電力</button>
+                        <button data-quick-query="機器人" class="quick-search-chip px-2 py-0.5 rounded-lg bg-purple-500/15 hover:bg-purple-500/30 border border-purple-400/30 text-[10px] font-semibold text-purple-200 transition">機器人</button>
+                        <button data-quick-query="半導體" class="quick-search-chip px-2 py-0.5 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/30 text-[10px] font-semibold text-rose-200 transition">半導體</button>
+                    </div>
+
+                    <!-- 模糊比對即時命中結果膠囊列 -->
+                    <div id="fuzzy-match-panel" class="hidden p-2.5 rounded-2xl bg-sky-950/45 border border-sky-400/30 space-y-1.5">
+                        <div class="flex items-center justify-between text-[10px] text-sky-300 font-semibold">
+                            <span id="fuzzy-match-summary">語意比對命中 0 項</span>
+                            <span class="font-mono text-sky-400/80">FUZZY AI</span>
+                        </div>
+                        <div id="fuzzy-match-chips" class="flex flex-wrap gap-1 max-h-20 overflow-y-auto"></div>
+                    </div>
                 </div>
 
-                <!-- 三大課群過濾 -->
+                <!-- 三大核心課群過濾卡片 -->
                 <div>
-                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-1.5">
-                        <span>核心課群篩選</span>
-                        <button id="select-all-groups" class="text-sky-400 hover:text-sky-300 transition">全選課群</button>
+                    <div class="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-2">
+                        <span>三大教學與研發課群</span>
+                        <button id="select-all-groups" class="text-sky-400 hover:text-sky-300 transition">全部顯示</button>
                     </div>
                     <div class="space-y-1.5">
-                        <button data-group="智慧資訊課群" class="group-filter-btn active opacity-100 w-full flex items-center justify-between px-3 py-2 rounded-xl bg-sky-500/10 border border-sky-400/30 text-sky-200 transition">
-                            <span class="flex items-center gap-2 font-medium">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+                        <button data-group="智慧資訊課群" class="group-filter-btn active opacity-100 w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-sky-500/15 to-transparent border border-sky-400/35 hover:border-sky-300/60 text-sky-100 transition">
+                            <span class="flex items-center gap-2.5 font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_10px_#38BDF8]"></span>
                                 智慧資訊課群
                             </span>
-                            <span class="text-[10px] font-mono text-sky-300">7位</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-sky-400/15 text-sky-300">7 位師資</span>
                         </button>
-                        <button data-group="機電整合與自動化課群" class="group-filter-btn active opacity-100 w-full flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-500/10 border border-emerald-400/30 text-emerald-200 transition">
-                            <span class="flex items-center gap-2 font-medium">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#34D399]"></span>
+                        <button data-group="機電整合與自動化課群" class="group-filter-btn active opacity-100 w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-500/15 to-transparent border border-emerald-400/35 hover:border-emerald-300/60 text-emerald-100 transition">
+                            <span class="flex items-center gap-2.5 font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#34D399] shadow-[0_0_10px_#34D399]"></span>
                                 機電整合與自動化課群
                             </span>
-                            <span class="text-[10px] font-mono text-emerald-300">7位</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-emerald-400/15 text-emerald-300">7 位師資</span>
                         </button>
-                        <button data-group="電力與再生能源課群" class="group-filter-btn active opacity-100 w-full flex items-center justify-between px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-400/30 text-amber-200 transition">
-                            <span class="flex items-center gap-2 font-medium">
-                                <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24]"></span>
+                        <button data-group="電力與再生能源課群" class="group-filter-btn active opacity-100 w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500/15 to-transparent border border-amber-400/35 hover:border-amber-300/60 text-amber-100 transition">
+                            <span class="flex items-center gap-2.5 font-semibold">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#FBBF24] shadow-[0_0_10px_#FBBF24]"></span>
                                 電力與再生能源課群
                             </span>
-                            <span class="text-[10px] font-mono text-amber-300">6位</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-400/15 text-amber-300">6 位師資</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 圖層與視覺開關 -->
-                <div class="space-y-2 pt-2 border-t border-white/10">
-                    <label class="flex items-center justify-between cursor-pointer py-0.5">
-                        <span class="text-slate-300">顯示研究專長節點</span>
+                <!-- 精緻化圖層控制開關 -->
+                <div class="space-y-2 pt-2.5 border-t border-white/10">
+                    <label class="flex items-center justify-between cursor-pointer py-0.5 hover:text-white text-slate-300 transition">
+                        <span>顯示研究專長節點</span>
                         <input id="toggle-specialties" type="checkbox" checked class="accent-sky-400 w-4 h-4 rounded">
                     </label>
-                    <label class="flex items-center justify-between cursor-pointer py-0.5">
-                        <span class="text-slate-300">突顯跨域／共同研究專長</span>
+                    <label class="flex items-center justify-between cursor-pointer py-0.5 hover:text-white text-slate-300 transition">
+                        <span>展開全部專長文字標籤</span>
+                        <input id="toggle-all-labels" type="checkbox" class="accent-sky-400 w-4 h-4 rounded">
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer py-0.5 hover:text-white text-slate-300 transition">
+                        <span class="flex items-center gap-1.5">
+                            語意相似橋接光束
+                            <span class="px-1.5 py-0.2 rounded-md text-[9px] font-mono bg-cyan-400/15 text-cyan-300 border border-cyan-400/30">Fuzzy</span>
+                        </span>
+                        <input id="toggle-fuzzy-links" type="checkbox" checked class="accent-cyan-400 w-4 h-4 rounded">
+                    </label>
+                    <label class="flex items-center justify-between cursor-pointer py-0.5 hover:text-white text-slate-300 transition">
+                        <span>突顯跨域共研橋接節點</span>
                         <input id="toggle-bridges" type="checkbox" class="accent-rose-400 w-4 h-4 rounded">
                     </label>
-                    <label class="flex items-center justify-between cursor-pointer py-0.5">
-                        <span class="text-slate-300">課群專業動態特效</span>
+                    <label class="flex items-center justify-between cursor-pointer py-0.5 hover:text-white text-slate-300 transition">
+                        <span>課群工程極光動態特效</span>
                         <input id="toggle-domain-fx" type="checkbox" checked class="accent-emerald-400 w-4 h-4 rounded">
                     </label>
                 </div>
 
-                <!-- 視角與重設操作列 -->
+                <!-- 視角與重設按鈕 -->
                 <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button id="fit-screen-btn" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-medium transition">
+                    <button id="fit-screen-btn" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold transition">
                         <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-sky-400"></i>
                         適應視窗
                     </button>
-                    <button id="reset-layout-btn" class="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-medium transition">
+                    <button id="reset-layout-btn" class="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 font-semibold transition">
                         <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-amber-300"></i>
                         重設圖譜
                     </button>
                 </div>
 
-                <!-- 統計摘要 -->
-                <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-white/10 text-center">
-                    <div class="p-2 rounded-xl bg-white/5">
+                <!-- 統計數據格 -->
+                <div class="grid grid-cols-3 gap-2 pt-2.5 border-t border-white/10 text-center">
+                    <div class="p-2 rounded-2xl bg-white/[0.04] border border-white/5">
                         <div class="text-[10px] text-slate-400">專任師資</div>
-                        <div class="text-sm font-bold font-mono text-white">20</div>
+                        <div class="text-sm font-extrabold font-mono text-white mt-0.5">20</div>
                     </div>
-                    <div class="p-2 rounded-xl bg-white/5">
+                    <div class="p-2 rounded-2xl bg-white/[0.04] border border-white/5">
                         <div class="text-[10px] text-slate-400">研究專長</div>
-                        <div id="stat-specialties" class="text-sm font-bold font-mono text-sky-400">0</div>
+                        <div id="stat-specialties" class="text-sm font-extrabold font-mono text-sky-400 mt-0.5">0</div>
                     </div>
-                    <div class="p-2 rounded-xl bg-white/5">
-                        <div class="text-[10px] text-slate-400">共研節點</div>
-                        <div id="stat-bridges" class="text-sm font-bold font-mono text-rose-400">0</div>
+                    <div class="p-2 rounded-2xl bg-white/[0.04] border border-white/5">
+                        <div class="text-[10px] text-slate-400">語意橋接</div>
+                        <div id="stat-bridges" class="text-sm font-extrabold font-mono text-cyan-300 mt-0.5">0</div>
                     </div>
                 </div>
             </div>
         </aside>
 
-        <!-- 右側：詳細資訊檢視抽屜 (Inspector Drawer) -->
-        <aside id="inspector-panel" class="hud-panel fixed bottom-3 left-3 right-3 sm:left-auto sm:top-16 sm:bottom-3 sm:right-3 sm:w-80 md:w-96 rounded-2xl p-4 z-20 transition-all duration-300 translate-y-[120%] sm:translate-x-[115%] opacity-0 pointer-events-none flex flex-col max-h-[55vh] sm:max-h-[84vh]">
-            <div class="flex items-start justify-between gap-2 pb-3 border-b border-white/10">
+        <!-- 左下角：極簡圖例與操作提示膠囊 -->
+        <div class="hidden lg:flex fixed bottom-4 left-4 z-20 cyber-glass-subtle rounded-full px-4 py-2 items-center gap-4 text-[11px] text-slate-300">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_8px_#FB7185]"></span>跨課群共研</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-purple-400"></span>課群內共研</span>
+            <span class="flex items-center gap-1.5"><span class="w-4 border-t border-dashed border-cyan-400"></span>語意相似橋接</span>
+            <span class="text-slate-400 pl-3 border-l border-white/10">滾輪縮放 · 拖曳平移 · 點擊檢視硬核實力</span>
+        </div>
+
+        <!-- 右下角：快捷縮放 / 全覽浮動膠囊 -->
+        <div class="fixed bottom-4 right-4 z-20 cyber-glass-subtle rounded-full p-1 flex items-center gap-0.5">
+            <button id="zoom-in-btn" class="p-2 rounded-full hover:bg-white/10 text-slate-200 transition" title="放大圖譜">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+            </button>
+            <button id="zoom-out-btn" class="p-2 rounded-full hover:bg-white/10 text-slate-200 transition" title="縮小圖譜">
+                <i data-lucide="minus" class="w-4 h-4"></i>
+            </button>
+            <div class="w-px h-4 bg-white/15 mx-1"></div>
+            <button id="zoom-fit-quick-btn" class="px-3 py-1.5 rounded-full hover:bg-white/10 text-xs font-bold text-sky-300 transition" title="適應全覽視角">
+                全覽
+            </button>
+        </div>
+
+        <!-- 右側：詳細資訊與核心實力檢視抽屜 (Inspector Drawer) -->
+        <aside id="inspector-panel" class="cyber-glass fixed bottom-3 left-3 right-3 sm:left-auto sm:top-20 sm:bottom-16 sm:right-4 sm:w-80 md:w-[405px] rounded-3xl p-5 z-30 transition-all duration-300 translate-y-[120%] sm:translate-x-[115%] opacity-0 pointer-events-none flex flex-col max-h-[58vh] sm:max-h-[calc(100vh-9.5rem)]">
+            <div class="flex items-start justify-between gap-2 pb-3.5 border-b border-white/10">
                 <div id="inspector-header"></div>
-                <button id="close-inspector-btn" class="p-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 transition" title="關閉檢視">
+                <button id="close-inspector-btn" class="p-2 rounded-full bg-white/5 hover:bg-white/10 text-slate-300 transition" title="關閉檢視">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <div id="inspector-content" class="mt-3 space-y-3 overflow-y-auto pr-1 text-xs"></div>
+            <div id="inspector-content" class="mt-3.5 space-y-3.5 overflow-y-auto pr-1 text-xs"></div>
         </aside>
 
         <!-- 懸浮提示框 (Tooltip) -->
-        <div id="graph-tooltip" class="fixed pointer-events-none z-40 opacity-0 transition-opacity duration-150 bg-slate-900/95 border border-white/15 backdrop-blur-md px-3 py-2 rounded-xl shadow-xl text-xs max-w-xs"></div>
+        <div id="graph-tooltip" class="fixed pointer-events-none z-40 opacity-0 transition-opacity duration-150 cyber-glass px-3.5 py-2.5 rounded-2xl text-xs max-w-xs"></div>
     </main>
 
     <!-- ========================================================= -->
     <!-- 分頁二：MediaPipe AI 體感肢體互動小遊戲（招生體驗站）        -->
     <!-- ========================================================= -->
-    <section id="view-game" class="hidden absolute inset-0 w-full h-full z-20 bg-[#050914] overflow-hidden">
+    <section id="view-game" class="hidden absolute inset-0 w-full h-full z-20 bg-[#040814] overflow-hidden">
         <!-- 隱藏的原始 Webcam Video 串流來源 -->
         <video id="webcam-video" class="hidden" playsinline autoplay muted></video>
 
-        <!-- 全螢幕體感遊戲主畫布 (繪製鏡像視訊、33點發光骨架、掉落能量球、粒子特效) -->
-        <canvas id="game-canvas" class="absolute inset-0 w-full h-full block cursor-crosshair touch-none"></canvas>
+        <!-- 全螢幕體感遊戲主畫布 -->
+        <canvas id="game-canvas" class="absolute inset-0 w-full h-full block cursor-crosshair"></canvas>
 
         <!-- 科技掃描線裝飾 -->
-        <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-20">
-            <div class="w-full h-24 bg-gradient-to-b from-transparent via-sky-400/20 to-transparent hud-scanline"></div>
+        <div class="pointer-events-none absolute inset-0 overflow-hidden opacity-15">
+            <div class="w-full h-24 bg-gradient-to-b from-transparent via-sky-400/25 to-transparent hud-scanline"></div>
         </div>
 
         <!-- 遊戲頂部戰情 HUD 狀態列 -->
         <div id="game-hud-top" class="hidden fixed top-16 left-3 right-3 sm:left-6 sm:right-6 z-30 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
-            <!-- 左側：分數與連擊 -->
-            <div class="hud-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 sm:gap-4 pointer-events-auto">
+            <!-- 左側：分數、連擊與 FEVER 狂熱徽章 -->
+            <div id="hud-score-card" class="cyber-glass rounded-2xl px-4 py-2.5 flex items-center gap-3 sm:gap-4 pointer-events-auto transition-all duration-300">
                 <div>
                     <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">ENERGY SCORE</div>
                     <div id="game-score-display" class="text-xl sm:text-2xl font-black font-mono text-amber-300">0</div>
                 </div>
                 <div class="h-7 w-px bg-white/10"></div>
                 <div>
-                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">COMBO</div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        COMBO
+                        <span id="overdrive-badge" class="hidden px-1.5 py-0.2 rounded-full bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-[9px] font-black text-slate-950 animate-pulse">FEVER 2X</span>
+                    </div>
                     <div id="game-combo-display" class="text-lg sm:text-xl font-extrabold font-mono text-sky-400">0x</div>
                 </div>
-                <div class="hidden md:flex items-center gap-2 pl-2 border-l border-white/10 text-[11px] font-mono">
-                    <span class="px-2 py-0.5 rounded bg-sky-400/15 text-sky-300 border border-sky-400/30">AI:<strong id="hud-count-smart">0</strong></span>
-                    <span class="px-2 py-0.5 rounded bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">機電:<strong id="hud-count-mecha">0</strong></span>
-                    <span class="px-2 py-0.5 rounded bg-amber-400/15 text-amber-300 border border-amber-400/30">電力:<strong id="hud-count-power">0</strong></span>
+                <div class="hidden lg:flex items-center gap-2 pl-2 border-l border-white/10 text-[11px] font-mono">
+                    <span class="px-2 py-0.5 rounded-lg bg-sky-400/15 text-sky-300 border border-sky-400/30">AI:<strong id="hud-count-smart">0</strong></span>
+                    <span class="px-2 py-0.5 rounded-lg bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">機電:<strong id="hud-count-mecha">0</strong></span>
+                    <span class="px-2 py-0.5 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30">電力:<strong id="hud-count-power">0</strong></span>
                 </div>
             </div>
 
-            <!-- 中央：即時姿勢挑戰 (Pose Frenzy) 動態任務橫幅 -->
-            <div id="pose-frenzy-banner" class="hidden hud-panel rounded-2xl px-4 sm:px-5 py-2.5 border-2 border-amber-400/80 shadow-[0_0_30px_rgba(251,191,36,0.45)] flex items-center gap-3">
+            <!-- 中央：即時姿勢挑戰 (Pose Frenzy) 橫幅 -->
+            <div id="pose-frenzy-banner" class="hidden cyber-glass rounded-2xl px-4 sm:px-5 py-2.5 border-2 border-amber-400/80 shadow-[0_0_32px_rgba(251,191,36,0.45)] flex items-center gap-3">
                 <div id="pose-frenzy-icon" class="text-2xl">⚡</div>
                 <div>
-                    <div class="text-[10px] font-bold tracking-wider uppercase text-amber-300">POSE FRENZY · +300 分加倍指令</div>
+                    <div id="pose-frenzy-skill-tag" class="text-[10px] font-bold tracking-wider uppercase text-amber-300">POSE FRENZY · +300 分加倍指令</div>
                     <div id="pose-frenzy-title" class="text-sm sm:text-base font-black text-white">雙手高舉過頭充電！</div>
                 </div>
                 <div id="pose-frenzy-timer" class="ml-1 w-10 h-10 rounded-xl bg-amber-400/20 border border-amber-300 flex items-center justify-center font-mono font-black text-amber-300 text-base">
@@ -342,8 +414,8 @@
                 </div>
             </div>
 
-            <!-- 右側：剩餘時間、模式標籤、音效與結束按鈕 -->
-            <div class="hud-panel rounded-2xl px-4 py-2.5 flex items-center gap-3 pointer-events-auto">
+            <!-- 右側：剩餘時間、音效與結算按鈕 -->
+            <div class="cyber-glass rounded-2xl px-4 py-2.5 flex items-center gap-3 pointer-events-auto">
                 <div class="text-right">
                     <div class="text-[10px] font-mono uppercase tracking-wider text-slate-400">TIME LEFT</div>
                     <div id="game-timer-display" class="text-xl sm:text-2xl font-black font-mono text-white">60s</div>
@@ -351,45 +423,68 @@
                 <button id="game-mute-btn" class="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-200 transition" title="切換音效">
                     <i data-lucide="volume-2" class="w-4 h-4 text-sky-400"></i>
                 </button>
-                <button id="game-stop-btn" class="px-3 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-xs font-bold text-rose-200 transition">
+                <button id="game-stop-btn" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-xs font-bold text-rose-200 transition">
                     結算
                 </button>
             </div>
         </div>
 
-        <!-- 遊戲底部：即時 AI 姿勢偵測狀態 & 免鏡頭快捷姿勢動作列 -->
-        <div id="game-hud-bottom" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 w-[94vw] max-w-xl pointer-events-none">
-            <!-- 虛擬模式快捷姿勢觸發器（方便簡報或無鏡頭體驗時一鍵擺出指定動作） -->
-            <div id="virtual-pose-controls" class="hidden hud-panel rounded-2xl p-1.5 flex items-center gap-1.5 pointer-events-auto shadow-xl">
-                <button data-vpose="namaste" class="vpose-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-500/15 hover:bg-sky-500/30 border border-sky-400/40 text-sky-200 transition">
+        <!-- 中央炫光實力徽章彈出通知 (Skill Unlock Toast) -->
+        <div id="skill-unlock-toast" class="hidden fixed top-36 left-1/2 -translate-x-1/2 z-30 pointer-events-none">
+            <div id="skill-toast-card" class="cyber-glass px-5 py-2.5 rounded-2xl border-2 border-amber-300/80 shadow-[0_0_38px_rgba(251,191,36,0.48)] flex items-center gap-3">
+                <span class="text-xl">🏅</span>
+                <div>
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-amber-300">COMPETENCY UNLOCKED · 核心實力解鎖</div>
+                    <div id="skill-toast-text" class="text-sm sm:text-base font-black text-white">深度學習與電腦視覺</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 左下角：已收集產業實力詞彙庫 (Competency Chip Dock) -->
+        <div id="game-skill-dock" class="hidden fixed bottom-14 sm:bottom-4 left-3 sm:left-6 z-30 cyber-glass-subtle rounded-2xl p-3 max-w-[92vw] sm:max-w-sm pointer-events-none">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-[10px] font-bold tracking-wider uppercase text-sky-300 flex items-center gap-1.5">
+                    <i data-lucide="award" class="w-3.5 h-3.5 text-amber-300"></i>
+                    已解鎖電機核心實力詞彙
+                </span>
+                <span id="unlocked-skill-counter" class="text-[10px] font-mono text-slate-400">0/9</span>
+            </div>
+            <div id="unlocked-skills-list" class="flex flex-wrap gap-1.5 max-h-20 overflow-hidden">
+                <span class="text-[11px] text-slate-400 italic">攔截三大課群能量球以點亮工程師實力...</span>
+            </div>
+        </div>
+
+        <!-- 遊戲底部：即時姿勢辨識狀態提示與免鏡頭快捷姿勢觸發列 -->
+        <div id="game-hud-bottom" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-2 w-[94vw] max-w-xl pointer-events-none">
+            <div id="demo-pose-controls" class="hidden pointer-events-auto flex flex-wrap items-center justify-center gap-1.5 cyber-glass rounded-full p-1.5">
+                <button data-demo-pose="namaste" class="demo-pose-btn px-3.5 py-1.5 rounded-full bg-sky-500/20 hover:bg-sky-500/35 border border-sky-400/45 text-xs font-bold text-sky-200 transition">
                     🧠 胸前合十聚能
                 </button>
-                <button data-vpose="t_pose" class="vpose-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 transition">
-                    🤖 T字機械臂展開
+                <button data-demo-pose="t_pose" class="demo-pose-btn px-3.5 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/35 border border-emerald-400/45 text-xs font-bold text-emerald-200 transition">
+                    🤖 T 字機械臂
                 </button>
-                <button data-vpose="hands_up" class="vpose-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 transition">
+                <button data-demo-pose="hands_up" class="demo-pose-btn px-3.5 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/45 text-xs font-bold text-amber-200 transition">
                     ⚡ 雙手高舉充電
                 </button>
             </div>
 
-            <!-- 即時骨架追蹤狀態指示膠囊 -->
-            <div class="hud-panel rounded-full px-4 py-1.5 flex items-center gap-2 text-xs text-slate-200 border border-white/10">
-                <span id="tracking-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                <span id="live-pose-feedback" class="font-medium">AI 視覺追蹤中：揮動雙手攔截三大課群能量球！</span>
+            <div id="pose-live-status" class="cyber-glass-subtle px-4 py-1.5 rounded-full text-[11px] font-medium text-slate-300 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span id="pose-live-status-text">AI 骨架追蹤中：雙手靠近可釋放高壓等離子電弧橫掃能量球！</span>
             </div>
         </div>
 
         <!-- 遊戲啟動前：招生體感體驗站大廳覆蓋層 (Start Overlay) -->
-        <div id="game-start-overlay" class="fixed inset-0 pt-16 pb-4 px-4 z-30 flex items-center justify-center bg-slate-950/75 backdrop-blur-md overflow-y-auto">
-            <div class="hud-panel max-w-2xl w-full rounded-3xl p-5 sm:p-7 border border-sky-400/30 shadow-[0_0_50px_rgba(56,189,248,0.2)] space-y-5 my-auto">
+        <div id="game-start-overlay" class="fixed inset-0 pt-20 pb-4 px-4 z-30 flex items-center justify-center bg-slate-950/70 backdrop-blur-xl overflow-y-auto">
+            <div class="cyber-glass max-w-2xl w-full rounded-3xl p-6 sm:p-8 border border-sky-400/30 shadow-[0_0_65px_rgba(56,189,248,0.22)] space-y-5 my-auto">
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-400/15 text-sky-300 border border-sky-400/30">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-400/15 text-sky-300 border border-sky-400/35">
                         <i data-lucide="scan-face" class="w-3.5 h-3.5"></i>
-                        AI 電腦視覺 × 肢體骨架辨識體驗站
+                        AI 電腦視覺 × 33點肢體骨架辨識體驗站
                     </span>
-                    <span id="mediapipe-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-mono bg-slate-800 text-amber-300 border border-white/10">
+                    <span id="mediapipe-status-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono bg-slate-900/90 text-amber-300 border border-white/10">
                         <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-                        正在準備 MediaPipe AI 引擎...
+                        正在喚醒 MediaPipe AI 引擎...
                     </span>
                 </div>
 
@@ -401,43 +496,52 @@
                         </span>
                     </h2>
                     <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
-                        站在鏡頭前揮動雙手，體驗黎明電機系「AI 電腦視覺與智慧感測」技術！攔截三大課群能量核心、完成指定工程師體感姿勢，測出你的專屬電機潛能課群！
+                        站在鏡頭前揮動雙手，親身體驗黎明電機系「AI 電腦視覺與智慧感測」實戰技術！攔截三大課群能量核心、釋放雙手等離子電弧、解鎖產業硬核實力詞彙！
                     </p>
                 </div>
 
-                <!-- 三大課群體感任務說明卡 -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                    <div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-400/30">
+                <!-- 三大課群體感任務與對應實力詞彙說明卡 -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-b from-sky-500/15 to-transparent border border-sky-400/30">
                         <div class="flex items-center gap-2 text-xs font-bold text-sky-300">
                             <i data-lucide="cpu" class="w-4 h-4"></i>
                             智慧資訊課群
                         </div>
-                        <p class="text-[11px] text-slate-300 mt-1">接取藍色「AI 晶片核心」；姿勢指令：<strong class="text-white">雙手胸前合十聚能</strong></p>
+                        <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
+                            解鎖實力：<strong class="text-sky-200">深度學習、AI電腦視覺、IoT物聯網</strong><br>
+                            姿勢指令：<strong class="text-white">雙手胸前合十聚能</strong>
+                        </p>
                     </div>
-                    <div class="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-400/30">
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-b from-emerald-500/15 to-transparent border border-emerald-400/30">
                         <div class="flex items-center gap-2 text-xs font-bold text-emerald-300">
                             <i data-lucide="cog" class="w-4 h-4"></i>
                             機電整合課群
                         </div>
-                        <p class="text-[11px] text-slate-300 mt-1">接取綠色「精密伺服齒輪」；姿勢指令：<strong class="text-white">雙臂水平 T 字展開</strong></p>
+                        <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
+                            解鎖實力：<strong class="text-emerald-200">單晶片控制、PCB設計、半導體製程</strong><br>
+                            姿勢指令：<strong class="text-white">雙臂水平 T 字展開</strong>
+                        </p>
                     </div>
-                    <div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-b from-amber-500/15 to-transparent border border-amber-400/30">
                         <div class="flex items-center gap-2 text-xs font-bold text-amber-300">
                             <i data-lucide="zap" class="w-4 h-4"></i>
                             電力與再生能源
                         </div>
-                        <p class="text-[11px] text-slate-300 mt-1">接取金色「綠能太陽電池」；姿勢指令：<strong class="text-white">雙手高舉過頭充電</strong></p>
+                        <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
+                            解鎖實力：<strong class="text-amber-200">電力電子轉換、智慧電網、綠能節能</strong><br>
+                            姿勢指令：<strong class="text-white">雙手高舉過頭充電</strong>
+                        </p>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-400/30 text-xs text-rose-200">
-                    <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-400 shrink-0"></i>
-                    <span>注意閃避紅色「高壓突波干擾球」，碰觸會扣除能量並中斷連擊！</span>
+                <div class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl bg-amber-500/10 border border-amber-400/30 text-xs text-amber-200">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                    <span>街機必殺技：<strong>雙手靠近</strong>觸發高壓等離子電弧橫掃；連擊 ≥ 5 啟動 <strong>8 秒黃金 FEVER 狂熱模式</strong>；倒數 22 秒迎戰 <strong>BOSS 融合超導核心</strong>！</span>
                 </div>
 
                 <!-- 啟動按鈕組 -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <button id="start-camera-game-btn" class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-cyan-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-sm sm:text-base shadow-[0_0_25px_rgba(56,189,248,0.45)] transition transform active:scale-95">
+                    <button id="start-camera-game-btn" class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 via-cyan-300 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-sm sm:text-base shadow-[0_0_28px_rgba(56,189,248,0.45)] transition transform active:scale-95">
                         <i data-lucide="camera" class="w-5 h-5"></i>
                         開啟鏡頭 AI 體感挑戰
                     </button>
@@ -446,41 +550,50 @@
                         免鏡頭虛擬體感試玩
                     </button>
                 </div>
-                <p id="camera-error-msg" class="hidden text-center text-xs text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-xl py-2 px-3"></p>
+                <p id="camera-error-msg" class="hidden text-center text-xs text-amber-300 bg-amber-500/10 border border-amber-400/30 rounded-2xl py-2.5 px-3.5"></p>
             </div>
         </div>
 
-        <!-- 遊戲結束：未來工程師體感戰績卡與課群推薦彈窗 (Result Modal) -->
-        <div id="game-result-overlay" class="hidden fixed inset-0 pt-16 pb-4 px-4 z-40 flex items-center justify-center bg-slate-950/80 backdrop-blur-lg overflow-y-auto">
-            <div class="hud-panel max-w-2xl w-full rounded-3xl p-5 sm:p-7 border border-amber-400/40 shadow-[0_0_60px_rgba(251,191,36,0.25)] space-y-5 my-auto">
-                <div class="flex items-center justify-between border-b border-white/10 pb-3">
+        <!-- 遊戲結束：未來工程師實力認證戰績卡 (Result Modal) -->
+        <div id="game-result-overlay" class="hidden fixed inset-0 pt-20 pb-4 px-4 z-40 flex items-center justify-center bg-slate-950/80 backdrop-blur-xl overflow-y-auto">
+            <div class="cyber-glass max-w-2xl w-full rounded-3xl p-6 sm:p-7 border border-amber-400/40 shadow-[0_0_65px_rgba(251,191,36,0.28)] space-y-4 my-auto">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">
                     <div>
-                        <div class="text-[11px] font-mono tracking-wider text-amber-300 uppercase">LIT EE ADMISSIONS ASSESSMENT REPORT</div>
-                        <h3 class="text-xl sm:text-2xl font-black text-white mt-0.5">黎明電機｜未來工程師體感戰績卡</h3>
+                        <div class="text-[11px] font-mono tracking-wider text-amber-300 uppercase">LIT EE ADMISSIONS COMPETENCY REPORT</div>
+                        <h3 class="text-xl sm:text-2xl font-black text-white mt-0.5">黎明電機｜未來工程師實力認證卡</h3>
                     </div>
-                    <div id="result-rank-badge" class="px-3.5 py-1.5 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-slate-950 font-black text-sm sm:text-base shadow-lg">
+                    <div id="result-rank-badge" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-300 to-orange-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg">
                         S 級首席工程師
                     </div>
                 </div>
 
                 <!-- 戰績數據格 -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                    <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
                         <div class="text-[11px] text-slate-400">總能量得分</div>
                         <div id="res-total-score" class="text-xl sm:text-2xl font-black font-mono text-amber-300 mt-0.5">0</div>
                     </div>
-                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                    <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
                         <div class="text-[11px] text-slate-400">最高連擊 Combo</div>
                         <div id="res-max-combo" class="text-xl sm:text-2xl font-black font-mono text-sky-400 mt-0.5">0x</div>
                     </div>
-                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
+                    <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
                         <div class="text-[11px] text-slate-400">姿勢挑戰達成</div>
                         <div id="res-pose-success" class="text-xl sm:text-2xl font-black font-mono text-emerald-400 mt-0.5">0 次</div>
                     </div>
-                    <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-center">
-                        <div class="text-[11px] text-slate-400">三課群能量分佈</div>
-                        <div id="res-breakdown" class="text-xs font-mono text-slate-200 mt-1.5">AI:0 / 機電:0 / 電力:0</div>
+                    <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-center">
+                        <div class="text-[11px] text-slate-400">解鎖核心實力</div>
+                        <div id="res-skill-count" class="text-xl sm:text-2xl font-black font-mono text-purple-300 mt-0.5">0 項</div>
                     </div>
+                </div>
+
+                <!-- 已認證獲得之產業實力詞彙牆 -->
+                <div class="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10">
+                    <div class="text-[11px] font-bold text-amber-300 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                        <span>本局體感解鎖之電機核心實力詞彙：</span>
+                    </div>
+                    <div id="res-unlocked-skills" class="flex flex-wrap gap-1.5"></div>
                 </div>
 
                 <!-- 專屬適性課群推薦卡片 -->
@@ -499,7 +612,7 @@
 
                 <!-- 招生導流行動按鈕 -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    <button id="res-goto-graph-btn" class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-sm shadow-lg transition">
+                    <button id="res-goto-graph-btn" class="flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-sm shadow-lg transition">
                         <i data-lucide="network" class="w-4 h-4"></i>
                         前往知識圖譜查看推薦師資
                     </button>
@@ -513,19 +626,20 @@
     </section>
 
     <script>
-        // 初始化 Lucide 圖示
         lucide.createIcons();
 
         // ==========================================
-        // 1. 原始結構化資料定義與清洗 (移除雜訊字詞如「了解更多」)
+        // 1. 原始結構化資料、硬核實力詞彙字典與語意同義詞庫
         // ==========================================
         const RAW_DATA = [
             {
                 group: "智慧資訊課群",
                 color: "#38BDF8",
-                badgeBg: "rgba(56, 189, 248, 0.15)",
+                badgeBg: "rgba(56, 189, 248, 0.16)",
                 borderColor: "rgba(56, 189, 248, 0.45)",
                 description: "聚焦人工智慧、大數據分析、電腦視覺、物聯網與企業智慧資訊系統開發，培養數位轉型與軟體系統整合人才。",
+                coreCompetencies: ["AI 人工智慧建模", "深度學習與電腦視覺", "IoT 物聯網雲端架構", "大數據視覺化分析", "全端資訊系統開發", "資安與資料庫設計"],
+                careerRoles: ["AI 演算法工程師", "電腦視覺研發工程師", "物聯網系統整合師", "全端軟體工程師"],
                 faculty: [
                     { name: "羅裕群", specialties: ["決策分析", "智慧財產權", "程式語言", "作業研究", "企業資源規劃(ERP)"] },
                     { name: "陳冠諭", specialties: ["進階影像處理設計", "電腦視覺", "嵌入式系統(DSP)", "深度學習", "程式設計", "電力與弱電設計", "網頁設計", "網路理論"] },
@@ -539,9 +653,11 @@
             {
                 group: "機電整合與自動化課群",
                 color: "#34D399",
-                badgeBg: "rgba(52, 211, 153, 0.15)",
+                badgeBg: "rgba(52, 211, 153, 0.16)",
                 borderColor: "rgba(52, 211, 153, 0.45)",
                 description: "涵蓋嵌入式微電腦控制、晶片與PCB硬體設計、智慧感測、自動化系統整合與半導體製程測試技術。",
+                coreCompetencies: ["單晶片嵌入式韌體", "FPGA/CPLD 數位IC設計", "高速 PCB 電路板佈局", "智慧感測與自動控制", "機電系統整合實務", "半導體製程與電性測試"],
+                careerRoles: ["韌體/嵌入式工程師", "硬體 PCB 研發工程師", "自動化控制工程師", "半導體製程測試工程師"],
                 faculty: [
                     { name: "張勝男", specialties: ["電腦輔助設計CAD", "單晶片微電腦控制", "數位系統設計CPLD", "儀表電子"] },
                     { name: "廖寶華", specialties: ["數位系統控制", "單晶片控制", "類比積體電路"] },
@@ -555,9 +671,11 @@
             {
                 group: "電力與再生能源課群",
                 color: "#FBBF24",
-                badgeBg: "rgba(251, 191, 36, 0.15)",
+                badgeBg: "rgba(251, 191, 36, 0.16)",
                 borderColor: "rgba(251, 191, 36, 0.45)",
                 description: "專注電力電子轉換、電力系統控制、智慧節能工程、冷凍空調與機電能源管理實務。",
+                coreCompetencies: ["高效率電力電子轉換", "智慧電網與能源管理", "工業機電與室內配線", "綠能節能工程設計", "冷凍空調系統整合", "國家級電機技能檢定"],
+                careerRoles: ["電力電子研發工程師", "能源管理與ESG節能師", "機電水電空調工程師", "機器人驅動控制工程師"],
                 faculty: [
                     { name: "陳宏良", specialties: ["電力電子轉換技術", "機器人控制", "室內配線", "PCBA製程技術"] },
                     { name: "張世鈺", specialties: ["電力控制", "智慧控制"] },
@@ -569,25 +687,106 @@
             }
         ];
 
+        // 實力關鍵字同義詞與概念聯想字典 (用於多層次模糊比對)
+        const SEMANTIC_SYNONYMS = {
+            "ai": ["人工智慧", "深度學習", "電腦視覺", "影像處理", "大數據", "智慧", "機器人", "智能控制"],
+            "視覺": ["電腦視覺", "影像處理", "進階影像處理設計", "數位影像", "影音處理", "光電"],
+            "晶片": ["單晶片", "積體電路", "cpld", "嵌入式", "dsp", "半導體", "pcb", "pcba"],
+            "ic": ["積體電路", "單晶片", "cpld", "半導體", "嵌入式"],
+            "嵌入式": ["單晶片", "dsp", "微電腦", "系統整合", "pcb"],
+            "綠能": ["再生能源", "節能", "能源管理", "永續", "電力電子", "電力系統"],
+            "能源": ["再生能源", "節能", "能源管理", "電力電子", "電力系統", "永續"],
+            "電力": ["電力電子", "電力系統", "電力控制", "弱電", "室內配線", "水電", "能源"],
+            "機器人": ["機器人控制", "機電整合", "智能控制", "控制系統", "導航", "人機互動", "智慧感測"],
+            "自動化": ["機電整合", "智能控制", "控制系統", "智慧控制", "單晶片", "系統整合"],
+            "半導體": ["半導體製程", "半導體電性測試", "積體電路", "cpld", "pcba"],
+            "軟體": ["程式", "網頁", "網站", "資料庫", "資訊系統", "erp", "dashboard", "資訊安全"],
+            "iot": ["物聯網", "無線網路", "智慧感測", "智慧資訊", "嵌入式"],
+            "物聯網": ["物聯網", "無線網路", "智慧感測", "智慧資訊", "嵌入式"],
+            "水電": ["水電空調", "室內配線", "冷凍空調", "技能檢定", "電力與弱電"],
+            "空調": ["冷凍空調", "水電空調", "超低溫", "節能"]
+        };
+
+        // 單一專長對應硬核實力描述表
+        const SPECIALTY_SKILL_DETAILS = {
+            "人工智慧": { badge: "AI 核心演算法實力", desc: "具備機器學習模型訓練、智慧決策與跨領域 AI 應用部署能力。" },
+            "深度學習": { badge: "神經網路架構實力", desc: "精通卷積神經網路 (CNN) 與智慧辨識模型調校，接軌 AI 視覺產業。" },
+            "電腦視覺": { badge: "AI 機器視覺辨識力", desc: "掌握即時物件偵測、姿態辨識與工業光學瑕疵檢測核心技術。" },
+            "物聯網": { badge: "AIoT 智慧聯網實力", desc: "整合感測器節點、無線通訊協定與雲端數據儀表板監控。" },
+            "單晶片微電腦控制": { badge: "MCU 韌體開發實力", desc: "熟練微控制器暫存器架構、中斷控制與感測驅動程式撰寫。" },
+            "單晶片控制": { badge: "嵌入式韌體控制力", desc: "具備硬體介面溝通與即時控制迴路設計之產業搶手技能。" },
+            "嵌入式系統設計": { badge: "軟硬體系統整合力", desc: "結合嵌入式處理器與周邊驅動，打造高可靠度智慧裝置。" },
+            "PCB設計與實務": { badge: "高速電路板佈局實力", desc: "從原理圖繪製、多層板 Layout 到訊號完整性驗證的完整硬體設計力。" },
+            "半導體製程整合": { badge: "晶圓製程工程實力", desc: "掌握半導體前段/後段製程邏輯與良率分析，直通台灣護國神山產業鏈。" },
+            "半導體電性測試": { badge: "IC 測試驗證實力", desc: "精準量測元件電性參數與可靠度驗證，確保晶片品質。" },
+            "電力電子轉換技術": { badge: "高功率電能轉換實力", desc: "設計高效率 DC-DC / AC-DC 電源轉換器，應用於電動車與綠能逆變器。" },
+            "能源管理": { badge: "智慧電網與儲能管理力", desc: "透過數據監控與負載調度實現企業節能減碳與 ESG 永續目標。" },
+            "機器人控制": { badge: "智慧機器人運動控制力", desc: "融合伺服馬達驅動、感測回饋與自動化路徑規劃技術。" },
+            "智慧控制": { badge: "自適應智慧控制實力", desc: "結合現代控制理論與智慧演算法，提升機電與能源系統穩定度。" },
+            "水電空調": { badge: "機電工程實務與證照力", desc: "紮實掌握建築水電與空調系統規劃，具備國家級乙/丙級技術士檢定實力。" }
+        };
+
         // ==========================================
-        // 2. 建構知識圖譜節點與邊 (含跨域專長語意橋接)
+        // 2. 多層次模糊比對演算法 (Fuzzy Matching Engine)
+        // ==========================================
+        function normalizeText(str) {
+            return (str || "").toLowerCase().replace(/[\s\(\)（）\-_\/、，,]/g, "");
+        }
+
+        function isSubsequence(query, target) {
+            let qi = 0;
+            for (let ti = 0; ti < target.length && qi < query.length; ti++) {
+                if (query[qi] === target[ti]) qi++;
+            }
+            return qi === query.length;
+        }
+
+        function computeFuzzyScore(rawQuery, targetText) {
+            const q = normalizeText(rawQuery);
+            const t = normalizeText(targetText);
+            if (!q || !t) return 0;
+
+            if (t === q) return 100;
+            if (t.includes(q)) return 88;
+
+            for (const [key, synonyms] of Object.entries(SEMANTIC_SYNONYMS)) {
+                if (q.includes(key) || key.includes(q)) {
+                    for (const syn of synonyms) {
+                        if (t.includes(normalizeText(syn))) return 76;
+                    }
+                }
+            }
+
+            if (q.length >= 2) {
+                let charHits = 0;
+                for (const ch of q) {
+                    if (t.includes(ch)) charHits++;
+                }
+                const ratio = charHits / q.length;
+                if (ratio >= 0.75) return Math.round(55 + ratio * 15);
+            }
+
+            if (q.length >= 2 && isSubsequence(q, t)) return 52;
+            return 0;
+        }
+
+        // ==========================================
+        // 3. 建構知識圖譜節點與邊 (含語意相似專長橋接線)
         // ==========================================
         function buildKnowledgeGraphData() {
             const nodes = [];
             const links = [];
 
-            // 核心根節點
             const rootId = "ROOT";
             nodes.push({
                 id: rootId,
                 label: "黎明技術學院\n電機工程系(科)",
                 shortLabel: "黎明電機系(科)",
                 type: "root",
-                radius: 36,
+                radius: 40,
                 color: "#FDE68A"
             });
 
-            // 專長對應表：合併完全相同之專長
             const specialtyMap = new Map();
 
             RAW_DATA.forEach((grp) => {
@@ -601,11 +800,12 @@
                     badgeBg: grp.badgeBg,
                     borderColor: grp.borderColor,
                     description: grp.description,
+                    coreCompetencies: grp.coreCompetencies,
+                    careerRoles: grp.careerRoles,
                     facultyCount: grp.faculty.length,
-                    radius: 24
+                    radius: 26
                 });
 
-                // 核心 -> 課群
                 links.push({
                     source: rootId,
                     target: groupId,
@@ -615,7 +815,6 @@
 
                 grp.faculty.forEach((teacher) => {
                     const teacherId = `FACULTY_${teacher.name}`;
-                    // 清除可能殘留的雜訊字詞
                     const cleanSpecs = teacher.specialties
                         .map(s => s.replace(/了解更多/g, "").trim())
                         .filter(Boolean);
@@ -629,10 +828,9 @@
                         badgeBg: grp.badgeBg,
                         borderColor: grp.borderColor,
                         specialties: cleanSpecs,
-                        radius: 15
+                        radius: 16
                     });
 
-                    // 課群 -> 教師
                     links.push({
                         source: groupId,
                         target: teacherId,
@@ -640,7 +838,6 @@
                         color: grp.color
                     });
 
-                    // 教師 -> 研究專長 (同名專長自動合併為單一節點)
                     cleanSpecs.forEach((spec) => {
                         if (!specialtyMap.has(spec)) {
                             specialtyMap.set(spec, {
@@ -648,7 +845,8 @@
                                 label: spec,
                                 type: "specialty",
                                 teachers: [],
-                                groups: new Set()
+                                groups: new Set(),
+                                similarSpecs: []
                             });
                         }
                         const specObj = specialtyMap.get(spec);
@@ -665,17 +863,18 @@
                 });
             });
 
-            // 處理研究專長節點屬性 (判斷是否為多人共用 / 跨課群橋接節點)
             let bridgeCount = 0;
-            specialtyMap.forEach((specObj) => {
+            const allSpecList = Array.from(specialtyMap.values());
+
+            allSpecList.forEach((specObj) => {
                 const isShared = specObj.teachers.length > 1;
                 const isCrossGroup = specObj.groups.size > 1;
                 if (isShared) bridgeCount++;
 
                 const primaryColor = isCrossGroup
-                    ? "#FB7185" // 跨課群共研：玫瑰紅光暈
+                    ? "#FB7185"
                     : isShared
-                        ? "#C084FC" // 同課群共研：紫羅蘭光暈
+                        ? "#C084FC"
                         : specObj.teachers[0].color;
 
                 nodes.push({
@@ -684,18 +883,53 @@
                     type: "specialty",
                     teachers: specObj.teachers,
                     groups: Array.from(specObj.groups),
+                    similarSpecs: specObj.similarSpecs,
                     isShared,
                     isCrossGroup,
                     color: primaryColor,
-                    radius: isCrossGroup ? 11.5 : isShared ? 9.5 : 6.5
+                    radius: isCrossGroup ? 12 : isShared ? 10 : 7
                 });
             });
 
-            // 更新底部統計數字（加入安全檢查避免元素尚未掛載時拋錯）
+            // 自動偵測高度語意相似的專長節點，建立「語意模糊關聯虛線」
+            const SEMANTIC_CLUSTERS = [
+                ["人工智慧", "深度學習"],
+                ["電腦視覺", "進階影像處理設計", "數位影像與視訊處理", "影像處理"],
+                ["單晶片微電腦控制", "單晶片控制", "嵌入式系統設計", "嵌入式系統(DSP)"],
+                ["PCB設計與實務", "PCBA製程技術"],
+                ["半導體製程整合", "半導體電性測試", "類比積體電路", "數位系統設計CPLD"],
+                ["電力系統", "電力控制", "電力電子轉換技術", "電力與弱電設計"],
+                ["能源管理", "能源管理與節能設計", "智慧感測與能源管理", "節能工程", "節能與永續環境"],
+                ["水電空調", "水電空調系統整合", "冷凍空調", "室內配線"],
+                ["程式語言", "程式設計", "網站設計", "網頁設計"],
+                ["企業資訊系統開發", "資訊系統開發", "資料庫系統", "資料庫系統設計"]
+            ];
+
+            let semanticLinkCount = 0;
+            SEMANTIC_CLUSTERS.forEach(cluster => {
+                for (let i = 0; i < cluster.length; i++) {
+                    for (let j = i + 1; j < cluster.length; j++) {
+                        const s1 = specialtyMap.get(cluster[i]);
+                        const s2 = specialtyMap.get(cluster[j]);
+                        if (s1 && s2) {
+                            s1.similarSpecs.push(s2.label);
+                            s2.similarSpecs.push(s1.label);
+                            links.push({
+                                source: s1.id,
+                                target: s2.id,
+                                type: "fuzzy-semantic",
+                                color: "#22D3EE"
+                            });
+                            semanticLinkCount++;
+                        }
+                    }
+                }
+            });
+
             const statSpecialtiesEl = document.getElementById("stat-specialties");
             const statBridgesEl = document.getElementById("stat-bridges");
             if (statSpecialtiesEl) statSpecialtiesEl.textContent = specialtyMap.size;
-            if (statBridgesEl) statBridgesEl.textContent = bridgeCount;
+            if (statBridgesEl) statBridgesEl.textContent = bridgeCount + semanticLinkCount;
 
             return { nodes, links };
         }
@@ -703,7 +937,7 @@
         const graphData = buildKnowledgeGraphData();
 
         // ==========================================
-        // 3. D3.js 力導向知識圖譜渲染與互動引擎
+        // 4. D3.js 力導向知識圖譜渲染與零擁擠舒展排版引擎
         // ==========================================
         const container = document.getElementById("graph-container");
         let width = container.clientWidth;
@@ -715,27 +949,25 @@
             .attr("height", "100%")
             .attr("viewBox", [0, 0, width, height]);
 
-        // 定義發光濾鏡 (Glow Filter)
         const defs = svg.append("defs");
         const glowFilter = defs.append("filter")
             .attr("id", "neon-glow")
-            .attr("x", "-50%")
-            .attr("y", "-50%")
-            .attr("width", "200%")
-            .attr("height", "200%");
+            .attr("x", "-60%")
+            .attr("y", "-60%")
+            .attr("width", "220%")
+            .attr("height", "220%");
         glowFilter.append("feGaussianBlur")
-            .attr("stdDeviation", "3.5")
+            .attr("stdDeviation", "4.2")
             .attr("result", "coloredBlur");
         const feMerge = glowFilter.append("feMerge");
         feMerge.append("feMergeNode").attr("in", "coloredBlur");
         feMerge.append("feMergeNode").attr("in", "SourceGraphic");
 
-        // 可縮放平移的主圖層
         const zoomLayer = svg.append("g").attr("class", "zoom-layer");
         let currentTransform = d3.zoomIdentity;
 
         const zoomBehavior = d3.zoom()
-            .scaleExtent([0.25, 3.2])
+            .scaleExtent([0.22, 3.2])
             .on("zoom", (event) => {
                 currentTransform = event.transform;
                 zoomLayer.attr("transform", event.transform);
@@ -743,7 +975,6 @@
 
         svg.call(zoomBehavior);
 
-        // 點擊背景空白處清除選取與取消檢視器
         svg.on("click", (event) => {
             if (event.target.tagName === "svg") {
                 selectedNodeId = null;
@@ -752,13 +983,13 @@
             }
         });
 
-        // 初始位置設定 (讓三大課群呈三角放射狀分佈)
-        const centerX = width / 2 + (width > 768 ? 90 : 0);
-        const centerY = height / 2 - 15;
+        // 大尺度黃金比例三角舒展座標，讓節點與文字互不遮擋
+        const centerX = width / 2 + (width > 1024 ? 115 : width > 768 ? 75 : 0);
+        const centerY = height / 2 + 12;
         const groupAngles = {
-            "智慧資訊課群": -Math.PI / 2,          // 上方
-            "機電整合與自動化課群": Math.PI / 6,   // 右下
-            "電力與再生能源課群": (5 * Math.PI) / 6 // 左下
+            "智慧資訊課群": -Math.PI / 2,          // 正上方
+            "機電整合與自動化課群": Math.PI / 6,   // 右下方
+            "電力與再生能源課群": (5 * Math.PI) / 6 // 左下方
         };
 
         graphData.nodes.forEach((n) => {
@@ -767,47 +998,54 @@
                 n.fy = centerY;
             } else if (n.type === "group") {
                 const angle = groupAngles[n.groupName] || 0;
-                n.x = centerX + Math.cos(angle) * 165;
-                n.y = centerY + Math.sin(angle) * 165;
+                n.x = centerX + Math.cos(angle) * 245;
+                n.y = centerY + Math.sin(angle) * 245;
             } else if (n.groupName) {
                 const angle = groupAngles[n.groupName] || 0;
-                n.x = centerX + Math.cos(angle) * 260 + (Math.random() - 0.5) * 60;
-                n.y = centerY + Math.sin(angle) * 260 + (Math.random() - 0.5) * 60;
+                const spread = (Math.random() - 0.5) * 0.95;
+                n.x = centerX + Math.cos(angle + spread) * 410;
+                n.y = centerY + Math.sin(angle + spread) * 410;
             }
         });
 
-        // 建立力導向模擬
         const simulation = d3.forceSimulation(graphData.nodes)
             .force("link", d3.forceLink(graphData.links)
                 .id(d => d.id)
                 .distance(d => {
-                    if (d.type === "root-group") return 165;
-                    if (d.type === "group-faculty") return 115;
-                    return 68;
+                    if (d.type === "root-group") return 245;
+                    if (d.type === "group-faculty") return 175;
+                    if (d.type === "fuzzy-semantic") return 150;
+                    return 115;
                 })
                 .strength(d => {
-                    if (d.type === "root-group") return 0.9;
-                    if (d.type === "group-faculty") return 0.65;
-                    return 0.38;
+                    if (d.type === "root-group") return 0.95;
+                    if (d.type === "group-faculty") return 0.72;
+                    if (d.type === "fuzzy-semantic") return 0.05;
+                    return 0.42;
                 })
             )
             .force("charge", d3.forceManyBody().strength(d => {
-                if (d.type === "root") return -900;
-                if (d.type === "group") return -550;
-                if (d.type === "faculty") return -240;
-                return -85;
+                if (d.type === "root") return -1450;
+                if (d.type === "group") return -920;
+                if (d.type === "faculty") return -430;
+                return -170;
             }))
-            .force("collide", d3.forceCollide().radius(d => d.radius + 14).iterations(2))
+            .force("collide", d3.forceCollide().radius(d => {
+                if (d.type === "root") return d.radius + 38;
+                if (d.type === "group") return d.radius + 48;
+                if (d.type === "faculty") return d.radius + 34;
+                return d.radius + 25;
+            }).iterations(3))
             .force("radial", d3.forceRadial(
                 d => {
                     if (d.type === "root") return 0;
-                    if (d.type === "group") return 165;
-                    if (d.type === "faculty") return 275;
-                    return d.isCrossGroup ? 210 : 365;
+                    if (d.type === "group") return 245;
+                    if (d.type === "faculty") return 415;
+                    return d.isCrossGroup ? 305 : 545;
                 },
                 centerX,
                 centerY
-            ).strength(d => d.type === "specialty" && d.isCrossGroup ? 0.35 : 0.14));
+            ).strength(d => d.type === "specialty" && d.isCrossGroup ? 0.38 : 0.22));
 
         // 繪製連線
         const linkElements = zoomLayer.append("g")
@@ -818,14 +1056,17 @@
             .append("line")
             .attr("class", "link-line")
             .attr("stroke", d => d.color)
+            .attr("stroke-dasharray", d => d.type === "fuzzy-semantic" ? "4 5" : null)
             .attr("stroke-width", d => {
-                if (d.type === "root-group") return 2.8;
-                if (d.type === "group-faculty") return 1.6;
+                if (d.type === "root-group") return 3;
+                if (d.type === "group-faculty") return 1.7;
+                if (d.type === "fuzzy-semantic") return 1.25;
                 return 1;
             })
             .attr("stroke-opacity", d => {
-                if (d.type === "root-group") return 0.55;
-                if (d.type === "group-faculty") return 0.38;
+                if (d.type === "root-group") return 0.6;
+                if (d.type === "group-faculty") return 0.4;
+                if (d.type === "fuzzy-semantic") return 0.26;
                 return 0.22;
             });
 
@@ -843,38 +1084,45 @@
                 .on("end", dragEnded)
             );
 
-        // 節點外圍光環 (針對 Root、課群、跨域共研節點)
+        // 節點外圍光環
         nodeElements.filter(d => d.type === "root" || d.type === "group" || d.isShared)
             .append("circle")
             .attr("class", d => d.type === "root" || d.isCrossGroup ? "pulse-ring" : "")
-            .attr("r", d => d.radius + (d.type === "root" ? 10 : 5))
+            .attr("r", d => d.radius + (d.type === "root" ? 13 : 6))
             .attr("fill", d => d.color)
             .attr("opacity", 0.22);
 
-        // ==========================================
-        // 3.5 三大課群節點專屬 SVG 工程動態外環
-        // ==========================================
-        // (A) 智慧資訊課群：AI 雷達掃描扇形 + 旋轉數據虛線環
+        // 核心根節點雙層星軌徽章外環
+        const rootNodeG = nodeElements.filter(d => d.type === "root");
+        rootNodeG.append("circle")
+            .attr("class", "spin-slow")
+            .attr("r", 49)
+            .attr("fill", "none")
+            .attr("stroke", "#FDE68A")
+            .attr("stroke-width", 1.2)
+            .attr("stroke-dasharray", "6 6 18 6")
+            .attr("opacity", 0.65);
+
+        // 三大課群節點專屬 SVG 工程動態外環
         const smartGroupNode = nodeElements.filter(d => d.id === "GROUP_智慧資訊課群");
         const smartRadarG = smartGroupNode.append("g").attr("class", "spin-slow domain-svg-fx");
         smartRadarG.append("circle")
-            .attr("r", 34)
+            .attr("r", 37)
             .attr("fill", "none")
             .attr("stroke", "#38BDF8")
-            .attr("stroke-width", 1.2)
+            .attr("stroke-width", 1.3)
             .attr("stroke-dasharray", "4 4 12 4")
-            .attr("opacity", 0.75);
+            .attr("opacity", 0.78);
         smartRadarG.append("path")
-            .attr("d", "M 0 0 L 34 0 A 34 34 0 0 1 24 24 Z")
-            .attr("fill", "rgba(56, 189, 248, 0.22)");
+            .attr("d", "M 0 0 L 37 0 A 37 37 0 0 1 26 26 Z")
+            .attr("fill", "rgba(56, 189, 248, 0.24)");
 
-        // (B) 機電整合與自動化課群：精密齒輪齒牙環 + 伺服刻度盤
         const mechaGroupNode = nodeElements.filter(d => d.id === "GROUP_機電整合與自動化課群");
         const mechaGearG = mechaGroupNode.append("g").attr("class", "spin-slow domain-svg-fx");
         let gearPath = "";
         const teeth = 12;
-        const rInner = 29;
-        const rOuter = 35;
+        const rInner = 31;
+        const rOuter = 38;
         for (let i = 0; i < teeth; i++) {
             const a1 = (i / teeth) * Math.PI * 2;
             const a2 = ((i + 0.35) / teeth) * Math.PI * 2;
@@ -890,36 +1138,27 @@
             .attr("d", gearPath)
             .attr("fill", "none")
             .attr("stroke", "#34D399")
-            .attr("stroke-width", 1.4)
-            .attr("opacity", 0.8);
-        mechaGroupNode.append("circle")
-            .attr("class", "spin-reverse domain-svg-fx")
-            .attr("r", 39)
-            .attr("fill", "none")
-            .attr("stroke", "#34D399")
-            .attr("stroke-width", 1)
-            .attr("stroke-dasharray", "2 6")
-            .attr("opacity", 0.55);
+            .attr("stroke-width", 1.5)
+            .attr("opacity", 0.82);
 
-        // (C) 電力與再生能源課群：高壓電弧放電折線環 + 渦輪能量外圈
         const powerGroupNode = nodeElements.filter(d => d.id === "GROUP_電力與再生能源課群");
         const powerArcG = powerGroupNode.append("g").attr("class", "spin-reverse arc-flicker domain-svg-fx");
         powerArcG.append("circle")
-            .attr("r", 33)
+            .attr("r", 36)
             .attr("fill", "none")
             .attr("stroke", "#FBBF24")
-            .attr("stroke-width", 1.3)
+            .attr("stroke-width", 1.4)
             .attr("stroke-dasharray", "8 5 2 5")
-            .attr("opacity", 0.85);
+            .attr("opacity", 0.88);
         [0, 120, 240].forEach(deg => {
             const rad = (deg * Math.PI) / 180;
-            const bx = Math.cos(rad) * 35;
-            const by = Math.sin(rad) * 35;
+            const bx = Math.cos(rad) * 38;
+            const by = Math.sin(rad) * 38;
             powerArcG.append("path")
                 .attr("d", `M ${bx - 3} ${by - 5} L ${bx + 2} ${by - 1} L ${bx - 1} ${by + 1} L ${bx + 4} ${by + 5}`)
                 .attr("fill", "none")
                 .attr("stroke", "#FDE68A")
-                .attr("stroke-width", 1.5);
+                .attr("stroke-width", 1.6);
         });
 
         // 節點主圓形
@@ -927,52 +1166,55 @@
             .attr("class", "main-circle")
             .attr("r", d => d.radius)
             .attr("fill", d => {
-                if (d.type === "root") return "#1E293B";
-                if (d.type === "group") return "#0F172A";
-                if (d.type === "faculty") return "#1E293B";
+                if (d.type === "root") return "#131C33";
+                if (d.type === "group") return "#0B1224";
+                if (d.type === "faculty") return "#162038";
                 return d.color;
             })
             .attr("stroke", d => d.color)
             .attr("stroke-width", d => {
-                if (d.type === "root") return 3.5;
-                if (d.type === "group") return 2.8;
-                if (d.type === "faculty") return 2.2;
-                return d.isShared ? 2 : 1;
+                if (d.type === "root") return 3.8;
+                if (d.type === "group") return 3;
+                if (d.type === "faculty") return 2.3;
+                return d.isShared ? 2.2 : 1.1;
             })
             .attr("filter", d => (d.type === "root" || d.type === "group" || d.isCrossGroup) ? "url(#neon-glow)" : null);
 
-        // 教師節點內部小圓點裝飾
+        // 教師節點中心核心點
         nodeElements.filter(d => d.type === "faculty")
             .append("circle")
-            .attr("r", 4.5)
+            .attr("r", 4.8)
             .attr("fill", d => d.color);
 
-        // 節點文字標籤
+        // 節點文字標籤（智慧分層顯示，避免畫面文字雜亂）
         nodeElements.append("text")
             .attr("class", "node-label")
             .attr("dy", d => {
                 if (d.type === "root") return 4;
-                if (d.type === "group") return d.radius + 16;
-                if (d.type === "faculty") return d.radius + 14;
-                return d.radius + 11;
+                if (d.type === "group") return d.radius + 18;
+                if (d.type === "faculty") return d.radius + 15;
+                return d.radius + 12;
             })
             .attr("text-anchor", "middle")
             .attr("fill", d => {
                 if (d.type === "root") return "#FDE68A";
                 if (d.type === "group") return "#FFFFFF";
                 if (d.type === "faculty") return "#F1F5F9";
-                return d.isShared ? "#F8FAFC" : "#94A3B8";
+                return d.isShared ? "#F8FAFC" : "#CBD5E1";
             })
             .attr("font-size", d => {
-                if (d.type === "root") return "11px";
-                if (d.type === "group") return "13px";
-                if (d.type === "faculty") return "11.5px";
+                if (d.type === "root") return "11.5px";
+                if (d.type === "group") return "13.5px";
+                if (d.type === "faculty") return "12px";
                 return d.isShared ? "10.5px" : "9.5px";
             })
-            .attr("font-weight", d => (d.type === "root" || d.type === "group" || d.type === "faculty" || d.isShared) ? "600" : "400")
+            .attr("font-weight", d => (d.type === "root" || d.type === "group" || d.type === "faculty" || d.isShared) ? "700" : "500")
+            .style("opacity", d => {
+                if (d.type === "specialty" && !d.isShared) return 0;
+                return 1;
+            })
             .text(d => d.type === "root" ? d.shortLabel : d.label);
 
-        // 模擬每幀更新座標
         simulation.on("tick", () => {
             linkElements
                 .attr("x1", d => d.source.x)
@@ -984,7 +1226,6 @@
                 .attr("transform", d => `translate(${d.x},${d.y})`);
         });
 
-        // 拖曳處理
         function dragStarted(event, d) {
             if (!event.active) simulation.alphaTarget(0.3).restart();
             d.fx = d.x;
@@ -1003,18 +1244,19 @@
         }
 
         // ==========================================
-        // 4. 互動高亮、懸浮提示與狀態管理
+        // 5. 多層次語意模糊搜尋與互動高亮引擎
         // ==========================================
         let selectedNodeId = null;
         const activeGroups = new Set(["智慧資訊課群", "機電整合與自動化課群", "電力與再生能源課群"]);
         let showSpecialties = true;
+        let showAllLabels = false;
+        let showFuzzyLinks = true;
         let showDomainFx = true;
         let highlightBridgesOnly = false;
         let searchQuery = "";
 
         const tooltip = document.getElementById("graph-tooltip");
 
-        // 建立鄰接表以便快速查詢關聯節點
         const adjacencyMap = new Map();
         graphData.nodes.forEach(n => adjacencyMap.set(n.id, new Set([n.id])));
         graphData.links.forEach(l => {
@@ -1027,23 +1269,24 @@
         nodeElements
             .on("mouseenter", (event, d) => {
                 let subInfo = "";
-                if (d.type === "root") subInfo = "3 大課群 · 20 位專任師資";
-                else if (d.type === "group") subInfo = `包含 ${d.facultyCount} 位教師 · 點擊檢視課群詳情`;
+                if (d.type === "root") subInfo = "3 大核心課群 · 20 位專任師資";
+                else if (d.type === "group") subInfo = `包含 ${d.facultyCount} 位教師 · 點擊檢視課群硬核實力`;
                 else if (d.type === "faculty") subInfo = `${d.groupName} · ${d.specialties.length} 項研究專長`;
                 else if (d.type === "specialty") {
-                    subInfo = d.isCrossGroup
-                        ? `跨域共研專長 (${d.teachers.length} 位教師)`
-                        : d.isShared
-                            ? `共同研究專長 (${d.teachers.length} 位教師)`
-                            : `指導教師：${d.teachers[0].name}`;
+                    const skillInfo = SPECIALTY_SKILL_DETAILS[d.label];
+                    subInfo = skillInfo
+                        ? `🏅 ${skillInfo.badge} (${d.teachers.length}位師資)`
+                        : d.isCrossGroup
+                            ? `跨域共研專長 (${d.teachers.length} 位教師)`
+                            : `指導教師：${d.teachers.map(t => t.name).join("、")}`;
                 }
 
                 tooltip.innerHTML = `
-                    <div class="font-semibold text-white flex items-center gap-1.5">
+                    <div class="font-bold text-white flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full" style="background:${d.color}"></span>
                         ${d.label.replace("\n", "")}
                     </div>
-                    <div class="text-slate-400 text-[11px] mt-0.5">${subInfo}</div>
+                    <div class="text-slate-300 text-[11px] mt-1">${subInfo}</div>
                 `;
                 tooltip.style.opacity = "1";
 
@@ -1052,8 +1295,8 @@
                 }
             })
             .on("mousemove", (event) => {
-                tooltip.style.left = `${Math.min(event.clientX + 14, window.innerWidth - 220)}px`;
-                tooltip.style.top = `${Math.min(event.clientY + 14, window.innerHeight - 70)}px`;
+                tooltip.style.left = `${Math.min(event.clientX + 14, window.innerWidth - 230)}px`;
+                tooltip.style.top = `${Math.min(event.clientY + 14, window.innerHeight - 75)}px`;
             })
             .on("mouseleave", () => {
                 tooltip.style.opacity = "0";
@@ -1076,12 +1319,19 @@
                 return connected.has(d.id) ? 1 : 0.14;
             });
 
+            nodeElements.selectAll(".node-label").style("opacity", d => {
+                if (connected.has(d.id)) return 1;
+                if (d.type === "specialty" && !d.isShared && !showAllLabels) return 0;
+                return 0.25;
+            });
+
             linkElements
                 .attr("stroke-opacity", l => {
+                    if (l.type === "fuzzy-semantic" && !showFuzzyLinks) return 0;
                     const s = l.source.id;
                     const t = l.target.id;
                     if (!isNodeVisibleByFilter(l.source) || !isNodeVisibleByFilter(l.target)) return 0.02;
-                    return (s === targetId || t === targetId) ? 0.9 : 0.05;
+                    return (s === targetId || t === targetId) ? 0.92 : 0.05;
                 })
                 .attr("stroke-width", l => {
                     const s = l.source.id;
@@ -1109,17 +1359,48 @@
         }
 
         function applyVisibilityAndFilters() {
-            const q = searchQuery.trim().toLowerCase();
+            const q = searchQuery.trim();
+            const fuzzyPanel = document.getElementById("fuzzy-match-panel");
+            const fuzzyChips = document.getElementById("fuzzy-match-chips");
+            const fuzzySummary = document.getElementById("fuzzy-match-summary");
 
             let searchMatchedIds = null;
             if (q.length > 0) {
                 searchMatchedIds = new Set();
+                const scoredNodes = [];
+
                 graphData.nodes.forEach(n => {
-                    if (n.label.toLowerCase().includes(q) || (n.groupName && n.groupName.toLowerCase().includes(q))) {
+                    if (n.type === "root") return;
+                    let bestScore = computeFuzzyScore(q, n.label);
+                    if (n.groupName) {
+                        bestScore = Math.max(bestScore, computeFuzzyScore(q, n.groupName) * 0.85);
+                    }
+                    if (n.specialties) {
+                        n.specialties.forEach(sp => {
+                            bestScore = Math.max(bestScore, computeFuzzyScore(q, sp) * 0.92);
+                        });
+                    }
+                    if (bestScore >= 52) {
+                        scoredNodes.push({ node: n, score: Math.round(bestScore) });
                         searchMatchedIds.add(n.id);
                         (adjacencyMap.get(n.id) || []).forEach(adjId => searchMatchedIds.add(adjId));
                     }
                 });
+
+                scoredNodes.sort((a, b) => b.score - a.score);
+                if (fuzzyPanel && fuzzyChips && fuzzySummary) {
+                    fuzzyPanel.classList.remove("hidden");
+                    fuzzySummary.textContent = `模糊比對命中 ${scoredNodes.length} 個關聯節點`;
+                    fuzzyChips.innerHTML = scoredNodes.slice(0, 12).map(item => `
+                        <button onclick="focusNodeById('${item.node.id}')" class="px-2 py-0.5 rounded-lg bg-white/10 hover:bg-sky-500/30 border border-white/15 text-[10px] text-white flex items-center gap-1 transition">
+                            <span class="w-1.5 h-1.5 rounded-full" style="background:${item.node.color}"></span>
+                            <span>${item.node.label}</span>
+                            <span class="font-mono text-[9px] text-sky-300">${item.score}%</span>
+                        </button>
+                    `).join("") || `<span class="text-[10px] text-slate-400">無直接相符詞彙，請嘗試「AI」、「晶片」或「綠能」</span>`;
+                }
+            } else if (fuzzyPanel) {
+                fuzzyPanel.classList.add("hidden");
             }
 
             nodeElements.style("display", d => {
@@ -1132,7 +1413,7 @@
                 }
                 if (highlightBridgesOnly) {
                     if (d.type === "root" || d.type === "group") return 0.55;
-                    if (d.type === "specialty" && d.isShared) return 1;
+                    if (d.type === "specialty" && (d.isShared || (d.similarSpecs && d.similarSpecs.length > 0))) return 1;
                     if (d.type === "faculty") {
                         const hasShared = Array.from(adjacencyMap.get(d.id)).some(adjId => {
                             const adjNode = graphData.nodes.find(x => x.id === adjId);
@@ -1145,31 +1426,41 @@
                 return 1;
             });
 
+            nodeElements.selectAll(".node-label").style("opacity", d => {
+                if (searchMatchedIds && searchMatchedIds.has(d.id)) return 1;
+                if (d.type === "specialty" && !d.isShared && !showAllLabels) return 0;
+                return 1;
+            });
+
             linkElements.style("display", l => {
                 if ((l.source.type === "specialty" || l.target.type === "specialty") && !showSpecialties) return "none";
+                if (l.type === "fuzzy-semantic" && !showFuzzyLinks) return "none";
                 return "block";
             }).attr("stroke-opacity", l => {
                 if (!isNodeVisibleByFilter(l.source) || !isNodeVisibleByFilter(l.target)) return 0.04;
                 if (searchMatchedIds) {
-                    return (searchMatchedIds.has(l.source.id) && searchMatchedIds.has(l.target.id)) ? 0.75 : 0.04;
+                    return (searchMatchedIds.has(l.source.id) && searchMatchedIds.has(l.target.id)) ? 0.8 : 0.04;
                 }
                 if (highlightBridgesOnly) {
                     const isBridgeEdge = (l.target.type === "specialty" && l.target.isShared) ||
-                                         (l.source.type === "specialty" && l.source.isShared);
-                    return isBridgeEdge ? 0.75 : 0.06;
+                                         (l.source.type === "specialty" && l.source.isShared) ||
+                                         l.type === "fuzzy-semantic";
+                    return isBridgeEdge ? 0.78 : 0.06;
                 }
-                if (l.type === "root-group") return 0.55;
-                if (l.type === "group-faculty") return 0.38;
+                if (l.type === "root-group") return 0.6;
+                if (l.type === "group-faculty") return 0.4;
+                if (l.type === "fuzzy-semantic") return 0.26;
                 return 0.22;
             }).attr("stroke-width", l => {
-                if (l.type === "root-group") return 2.8;
-                if (l.type === "group-faculty") return 1.6;
+                if (l.type === "root-group") return 3;
+                if (l.type === "group-faculty") return 1.7;
+                if (l.type === "fuzzy-semantic") return 1.25;
                 return 1;
             });
         }
 
         // ==========================================
-        // 5. 右側詳細資訊檢視器 (Inspector)
+        // 6. 右側詳細資訊與硬核實力檢視抽屜 (Inspector)
         // ==========================================
         const inspectorPanel = document.getElementById("inspector-panel");
         const inspectorHeader = document.getElementById("inspector-header");
@@ -1180,24 +1471,29 @@
 
             if (node.type === "root") {
                 inspectorHeader.innerHTML = `
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-400/15 text-amber-300 border border-amber-400/30">
-                        系所總覽
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35">
+                        系所核心競爭力總覽
                     </span>
-                    <h2 class="text-lg font-bold text-white mt-1">黎明技術學院電機工程系(科)</h2>
+                    <h2 class="text-lg font-black text-white mt-1.5">黎明技術學院電機工程系(科)</h2>
                 `;
                 inspectorContent.innerHTML = `
                     <p class="text-slate-300 text-xs leading-relaxed">
-                        本系整合「智慧資訊」、「機電整合與自動化」及「電力與再生能源」三大核心教學與研發課群，培育具備跨領域實務整合能力之現代電機工程人才。
+                        本系緊扣台灣科技產業脈動，建構「智慧資訊」、「機電整合與自動化」及「電力與再生能源」三大實戰課群，培養具備軟硬整合、AI 應用與綠能系統實務之頂尖電機工程師。
                     </p>
                     <div class="space-y-2">
-                        <div class="text-xs font-semibold text-slate-400">三大核心課群 (點擊跳轉)</div>
+                        <div class="text-xs font-bold text-slate-300">三大核心課群實力地圖 (點擊探索)</div>
                         ${RAW_DATA.map(g => `
-                            <button onclick="focusNodeById('GROUP_${g.group}')" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition text-left">
-                                <span class="flex items-center gap-2 text-xs font-medium text-white">
-                                    <span class="w-2.5 h-2.5 rounded-full" style="background:${g.color}"></span>
-                                    ${g.group}
-                                </span>
-                                <span class="text-[11px] text-slate-400">${g.faculty.length} 位教師 →</span>
+                            <button onclick="focusNodeById('GROUP_${g.group}')" class="w-full p-3 rounded-2xl bg-white/[0.04] hover:bg-white/10 border border-white/10 transition text-left space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <span class="flex items-center gap-2 text-xs font-bold text-white">
+                                        <span class="w-2.5 h-2.5 rounded-full" style="background:${g.color}"></span>
+                                        ${g.group}
+                                    </span>
+                                    <span class="text-[11px] font-mono text-slate-400">${g.faculty.length} 位教師 →</span>
+                                </div>
+                                <div class="flex flex-wrap gap-1">
+                                    ${g.coreCompetencies.slice(0, 3).map(c => `<span class="px-2 py-0.5 rounded-md text-[10px] bg-slate-950/75 text-slate-300 border border-white/5">${c}</span>`).join("")}
+                                </div>
                             </button>
                         `).join("")}
                     </div>
@@ -1211,29 +1507,47 @@
                 const sortedTags = Object.entries(tagCounts).sort((a, b) => b[1] - a[1]);
 
                 inspectorHeader.innerHTML = `
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium" style="background:${node.badgeBg}; color:${node.color}; border: 1px solid ${node.borderColor}">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold" style="background:${node.badgeBg}; color:${node.color}; border: 1px solid ${node.borderColor}">
                         ${node.groupName === "智慧資訊課群" ? "AI神經矩陣 · 核心課群" : node.groupName === "機電整合與自動化課群" ? "齒輪PCB脈衝 · 核心課群" : "三相電弧風能 · 核心課群"}
                     </span>
-                    <h2 class="text-lg font-bold text-white mt-1">${node.groupName}</h2>
+                    <h2 class="text-lg font-black text-white mt-1.5">${node.groupName}</h2>
                 `;
                 inspectorContent.innerHTML = `
                     <p class="text-slate-300 text-xs leading-relaxed">${node.description}</p>
+
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-br from-white/[0.06] to-transparent border border-white/10 space-y-2">
+                        <div class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
+                            <span>🏅 學生畢業具備之硬核產業實力</span>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            ${groupObj.coreCompetencies.map(skill => `
+                                <span class="px-2.5 py-1 rounded-xl text-[11px] font-semibold bg-slate-950/85 border text-white" style="border-color:${node.borderColor}; color:${node.color}">
+                                    ✦ ${skill}
+                                </span>
+                            `).join("")}
+                        </div>
+                        <div class="pt-1.5 border-t border-white/10 text-[11px] text-slate-300">
+                            <span class="text-slate-400 font-semibold">對應黃金職缺：</span>${groupObj.careerRoles.join("、")}
+                        </div>
+                    </div>
+
                     <div>
-                        <div class="text-xs font-semibold text-slate-400 mb-2">課群師資陣容 (${groupObj.faculty.length} 位)</div>
+                        <div class="text-xs font-bold text-slate-300 mb-2">課群師資陣容 (${groupObj.faculty.length} 位)</div>
                         <div class="grid grid-cols-2 gap-1.5">
                             ${groupObj.faculty.map(f => `
                                 <button onclick="focusNodeById('FACULTY_${f.name}')" class="flex items-center justify-between px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-slate-200 transition">
-                                    <span class="font-medium">${f.name}</span>
-                                    <span class="text-[10px] text-slate-400">${f.specialties.length}項</span>
+                                    <span class="font-semibold">${f.name}</span>
+                                    <span class="text-[10px] font-mono text-slate-400">${f.specialties.length}項</span>
                                 </button>
                             `).join("")}
                         </div>
                     </div>
+
                     <div>
-                        <div class="text-xs font-semibold text-slate-400 mb-2">關鍵研究領域標籤</div>
+                        <div class="text-xs font-bold text-slate-300 mb-2">研究專長圖譜標籤</div>
                         <div class="flex flex-wrap gap-1.5">
                             ${sortedTags.map(([tag, count]) => `
-                                <button onclick="focusNodeById('SPEC_${tag}')" class="px-2.5 py-1 rounded-lg bg-slate-800/90 hover:bg-slate-700 border border-white/10 text-[11px] text-slate-200 transition">
+                                <button onclick="focusNodeById('SPEC_${tag}')" class="px-2.5 py-1 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-white/10 text-[11px] text-slate-200 transition">
                                     ${tag} ${count > 1 ? `<span class="text-sky-400 font-mono">×${count}</span>` : ""}
                                 </button>
                             `).join("")}
@@ -1257,21 +1571,21 @@
                 });
 
                 inspectorHeader.innerHTML = `
-                    <button onclick="focusNodeById('GROUP_${node.groupName}')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium hover:opacity-85 transition" style="background:${node.badgeBg}; color:${node.color}; border: 1px solid ${node.borderColor}">
+                    <button onclick="focusNodeById('GROUP_${node.groupName}')" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold hover:opacity-85 transition" style="background:${node.badgeBg}; color:${node.color}; border: 1px solid ${node.borderColor}">
                         ${node.groupName}
                     </button>
-                    <h2 class="text-xl font-bold text-white mt-1">${node.label} <span class="text-xs font-normal text-slate-400">老師</span></h2>
+                    <h2 class="text-xl font-black text-white mt-1.5">${node.label} <span class="text-xs font-normal text-slate-400">專任教授</span></h2>
                 `;
 
                 inspectorContent.innerHTML = `
                     <div>
-                        <div class="text-xs font-semibold text-slate-400 mb-2">研究專長領域 (${node.specialties.length} 項)</div>
+                        <div class="text-xs font-bold text-slate-300 mb-2">專精研究與技術實力 (${node.specialties.length} 項)</div>
                         <div class="flex flex-wrap gap-1.5">
                             ${node.specialties.map(spec => {
                                 const specNode = graphData.nodes.find(n => n.id === `SPEC_${spec}`);
                                 const isShared = specNode && specNode.isShared;
                                 return `
-                                    <button onclick="focusNodeById('SPEC_${spec}')" class="px-2.5 py-1.5 rounded-xl text-xs font-medium border transition flex items-center gap-1.5 ${
+                                    <button onclick="focusNodeById('SPEC_${spec}')" class="px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${
                                         isShared 
                                         ? "bg-rose-500/15 border-rose-400/40 text-rose-200 hover:bg-rose-500/25" 
                                         : "bg-white/5 border-white/10 text-slate-200 hover:bg-white/10"
@@ -1285,13 +1599,13 @@
                     </div>
 
                     ${relatedTeachers.size > 0 ? `
-                        <div class="pt-2 border-t border-white/10">
-                            <div class="text-xs font-semibold text-slate-400 mb-2">跨域研究關聯教師</div>
+                        <div class="pt-2.5 border-t border-white/10">
+                            <div class="text-xs font-bold text-slate-300 mb-2">跨域研究關聯師資</div>
                             <div class="space-y-1.5">
                                 ${Array.from(relatedTeachers.values()).map(rt => `
-                                    <button onclick="focusNodeById('FACULTY_${rt.name}')" class="w-full p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-left transition">
+                                    <button onclick="focusNodeById('FACULTY_${rt.name}')" class="w-full p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/10 border border-white/10 text-left transition">
                                         <div class="flex items-center justify-between">
-                                            <span class="text-xs font-semibold text-white flex items-center gap-1.5">
+                                            <span class="text-xs font-bold text-white flex items-center gap-1.5">
                                                 <span class="w-2 h-2 rounded-full" style="background:${rt.color}"></span>
                                                 ${rt.name} 老師
                                             </span>
@@ -1305,34 +1619,43 @@
                             </div>
                         </div>
                     ` : `
-                        <div class="p-3 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-400">
-                            此教師目前擁有獨立且具高度專業分工之研究領域。
+                        <div class="p-3 rounded-2xl bg-white/[0.04] border border-white/10 text-xs text-slate-400">
+                            此教師聚焦於高度專業分工之核心技術領域，可點擊上方課群檢視完整產業實力地圖。
                         </div>
                     `}
                 `;
             } else if (node.type === "specialty") {
+                const skillDetail = SPECIALTY_SKILL_DETAILS[node.label] || {
+                    badge: "電機核心專業實力",
+                    desc: `掌握「${node.label}」理論基礎與實務操作，具備對應科技產業之專案開發與問題解決能力。`
+                };
+
                 inspectorHeader.innerHTML = `
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium ${
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
                         node.isCrossGroup 
                         ? "bg-rose-500/20 text-rose-300 border border-rose-400/40" 
                         : node.isShared 
                             ? "bg-purple-500/20 text-purple-300 border border-purple-400/40"
-                            : "bg-sky-500/15 text-sky-300 border border-sky-400/30"
+                            : "bg-sky-500/15 text-sky-300 border border-sky-400/35"
                     }">
-                        ${node.isCrossGroup ? "跨課群共研橋接專長" : node.isShared ? "課群內共同研究專長" : "專業研究領域"}
+                        🏅 ${skillDetail.badge}
                     </span>
-                    <h2 class="text-lg font-bold text-white mt-1">${node.label}</h2>
+                    <h2 class="text-lg font-black text-white mt-1.5">${node.label}</h2>
                 `;
                 inspectorContent.innerHTML = `
+                    <div class="p-3.5 rounded-2xl bg-gradient-to-r from-sky-500/10 to-emerald-500/10 border border-sky-400/25 text-xs text-slate-200 leading-relaxed">
+                        <div class="font-bold text-sky-300 mb-1">💡 產業實戰力解析：</div>
+                        ${skillDetail.desc}
+                    </div>
                     <div class="text-xs text-slate-400">
-                        涵蓋課群：<span class="text-slate-200 font-medium">${node.groups.join("、")}</span>
+                        所屬教學課群：<span class="text-slate-200 font-semibold">${node.groups.join("、")}</span>
                     </div>
                     <div>
-                        <div class="text-xs font-semibold text-slate-400 mb-2">專精此領域之師資 (${node.teachers.length} 位)</div>
+                        <div class="text-xs font-bold text-slate-300 mb-2">指導此實力領域之師資 (${node.teachers.length} 位)</div>
                         <div class="space-y-1.5">
                             ${node.teachers.map(t => `
-                                <button onclick="focusNodeById('FACULTY_${t.name}')" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition">
-                                    <span class="flex items-center gap-2 text-xs font-semibold text-white">
+                                <button onclick="focusNodeById('FACULTY_${t.name}')" class="w-full flex items-center justify-between p-2.5 rounded-2xl bg-white/[0.04] hover:bg-white/10 border border-white/10 transition">
+                                    <span class="flex items-center gap-2 text-xs font-bold text-white">
                                         <span class="w-2.5 h-2.5 rounded-full" style="background:${t.color}"></span>
                                         ${t.name} 老師
                                     </span>
@@ -1341,6 +1664,18 @@
                             `).join("")}
                         </div>
                     </div>
+                    ${node.similarSpecs && node.similarSpecs.length > 0 ? `
+                        <div class="pt-2.5 border-t border-white/10">
+                            <div class="text-xs font-bold text-cyan-300 mb-1.5">🔗 語意模糊相似專長橋接</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${node.similarSpecs.map(sim => `
+                                    <button onclick="focusNodeById('SPEC_${sim}')" class="px-2.5 py-1 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-400/35 text-[11px] text-cyan-200 transition">
+                                        ${sim}
+                                    </button>
+                                `).join("")}
+                            </div>
+                        </div>
+                    ` : ""}
                 `;
             }
         }
@@ -1349,7 +1684,6 @@
             inspectorPanel.classList.add("translate-y-[120%]", "sm:translate-x-[115%]", "opacity-0", "pointer-events-none");
         }
 
-        // 全域輔助函式：從 Inspector 卡片點擊其他節點並自動聚焦
         window.focusNodeById = function(nodeId) {
             const targetNode = graphData.nodes.find(n => n.id === nodeId);
             if (!targetNode) return;
@@ -1368,7 +1702,7 @@
             highlightConnected(targetNode.id);
             openInspector(targetNode);
 
-            const scale = 1.15;
+            const scale = 1.12;
             const tx = width / 2 - targetNode.x * scale;
             const ty = height / 2 - targetNode.y * scale;
             svg.transition().duration(600).call(
@@ -1378,7 +1712,7 @@
         };
 
         // ==========================================
-        // 6. 控制面板事件綁定
+        // 7. 控制面板與快捷縮放事件綁定
         // ==========================================
         document.getElementById("close-inspector-btn").addEventListener("click", () => {
             selectedNodeId = null;
@@ -1386,26 +1720,27 @@
             resetHighlight();
         });
 
-        // 搜尋功能
         const searchInput = document.getElementById("search-input");
         const clearSearchBtn = document.getElementById("clear-search-btn");
 
-        searchInput.addEventListener("input", (e) => {
-            searchQuery = e.target.value;
+        function executeSearch(val) {
+            searchQuery = val;
+            searchInput.value = val;
             clearSearchBtn.classList.toggle("hidden", searchQuery.length === 0);
             selectedNodeId = null;
             closeInspector();
             applyVisibilityAndFilters();
+        }
+
+        searchInput.addEventListener("input", (e) => executeSearch(e.target.value));
+        clearSearchBtn.addEventListener("click", () => executeSearch(""));
+
+        document.querySelectorAll(".quick-search-chip").forEach(btn => {
+            btn.addEventListener("click", () => {
+                executeSearch(btn.getAttribute("data-quick-query"));
+            });
         });
 
-        clearSearchBtn.addEventListener("click", () => {
-            searchQuery = "";
-            searchInput.value = "";
-            clearSearchBtn.classList.add("hidden");
-            applyVisibilityAndFilters();
-        });
-
-        // 課群篩選按鈕
         function syncGroupFilterButtons() {
             document.querySelectorAll(".group-filter-btn").forEach(btn => {
                 const grp = btn.getAttribute("data-group");
@@ -1453,6 +1788,16 @@
             applyVisibilityAndFilters();
         });
 
+        document.getElementById("toggle-all-labels").addEventListener("change", (e) => {
+            showAllLabels = e.target.checked;
+            applyVisibilityAndFilters();
+        });
+
+        document.getElementById("toggle-fuzzy-links").addEventListener("change", (e) => {
+            showFuzzyLinks = e.target.checked;
+            applyVisibilityAndFilters();
+        });
+
         document.getElementById("toggle-bridges").addEventListener("change", (e) => {
             highlightBridgesOnly = e.target.checked;
             if (highlightBridgesOnly && !showSpecialties) {
@@ -1465,20 +1810,36 @@
         });
 
         document.getElementById("fit-screen-btn").addEventListener("click", () => {
+            const fitScale = width < 640 ? 0.45 : width < 1024 ? 0.62 : 0.72;
+            const fitOffsetX = width > 1024 ? 65 : 0;
             svg.transition().duration(600).call(
                 zoomBehavior.transform,
-                d3.zoomIdentity.translate(0, 0).scale(width < 640 ? 0.65 : 0.92)
+                d3.zoomIdentity.translate(width * (1 - fitScale) * 0.5 + fitOffsetX, height * (1 - fitScale) * 0.5).scale(fitScale)
             );
         });
 
+        document.getElementById("zoom-in-btn").addEventListener("click", () => {
+            svg.transition().duration(300).call(zoomBehavior.scaleBy, 1.25);
+        });
+
+        document.getElementById("zoom-out-btn").addEventListener("click", () => {
+            svg.transition().duration(300).call(zoomBehavior.scaleBy, 0.8);
+        });
+
+        document.getElementById("zoom-fit-quick-btn").addEventListener("click", () => {
+            document.getElementById("fit-screen-btn").click();
+        });
+
         document.getElementById("reset-layout-btn").addEventListener("click", () => {
-            searchQuery = "";
-            searchInput.value = "";
-            clearSearchBtn.classList.add("hidden");
+            executeSearch("");
             highlightBridgesOnly = false;
             document.getElementById("toggle-bridges").checked = false;
             showSpecialties = true;
             document.getElementById("toggle-specialties").checked = true;
+            showAllLabels = false;
+            document.getElementById("toggle-all-labels").checked = false;
+            showFuzzyLinks = true;
+            document.getElementById("toggle-fuzzy-links").checked = true;
             activeGroups.add("智慧資訊課群");
             activeGroups.add("機電整合與自動化課群");
             activeGroups.add("電力與再生能源課群");
@@ -1488,10 +1849,7 @@
             applyVisibilityAndFilters();
 
             simulation.alpha(0.75).restart();
-            svg.transition().duration(600).call(
-                zoomBehavior.transform,
-                d3.zoomIdentity.translate(0, 0).scale(width < 640 ? 0.65 : 0.92)
-            );
+            document.getElementById("fit-screen-btn").click();
         });
 
         const toggleControlsBtn = document.getElementById("toggle-controls-btn");
@@ -1507,14 +1865,15 @@
             resizeFxCanvas();
         });
 
-        if (width < 640) {
-            svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(width * 0.16, height * 0.18).scale(0.62));
-        } else {
-            svg.call(zoomBehavior.transform, d3.zoomIdentity.translate(width * 0.04, height * 0.04).scale(0.92));
-        }
+        const initScale = width < 640 ? 0.45 : width < 1024 ? 0.62 : 0.72;
+        const initOffsetX = width > 1024 ? 65 : 0;
+        svg.call(
+            zoomBehavior.transform,
+            d3.zoomIdentity.translate(width * (1 - initScale) * 0.5 + initOffsetX, height * (1 - initScale) * 0.5).scale(initScale)
+        );
 
         // ==========================================
-        // 7. 三大課群專屬「代表專業」Canvas 動態視覺引擎
+        // 8. 三大課群專屬「代表專業」Canvas 動態視覺引擎
         // ==========================================
         const fxCanvas = document.getElementById("domain-fx-canvas");
         const fxCtx = fxCanvas.getContext("2d");
@@ -1529,21 +1888,19 @@
 
         const neuralNodes = Array.from({ length: 16 }, (_, i) => {
             const angle = (i / 16) * Math.PI * 2 + (i % 3) * 0.3;
-            const dist = 55 + (i % 4) * 42;
+            const dist = 65 + (i % 4) * 48;
             return {
                 ox: Math.cos(angle) * dist,
                 oy: Math.sin(angle) * dist,
-                phase: i * 0.7,
-                digit: i % 2 === 0 ? "1" : "0"
+                phase: i * 0.7
             };
         });
 
         const pcbTraces = [
-            [{ x: -40, y: -30 }, { x: -95, y: -30 }, { x: -125, y: -60 }, { x: -175, y: -60 }],
-            [{ x: 40, y: -25 }, { x: 90, y: -25 }, { x: 120, y: -55 }, { x: 170, y: -55 }],
-            [{ x: 45, y: 35 }, { x: 105, y: 35 }, { x: 135, y: 65 }, { x: 185, y: 65 }],
-            [{ x: -35, y: 45 }, { x: -85, y: 45 }, { x: -115, y: 75 }, { x: -165, y: 75 }],
-            [{ x: 0, y: 48 }, { x: 0, y: 105 }, { x: 35, y: 140 }, { x: 35, y: 180 }]
+            [{ x: -45, y: -35 }, { x: -105, y: -35 }, { x: -138, y: -68 }, { x: -195, y: -68 }],
+            [{ x: 45, y: -30 }, { x: 100, y: -30 }, { x: 135, y: -65 }, { x: 190, y: -65 }],
+            [{ x: 50, y: 40 }, { x: 115, y: 40 }, { x: 148, y: 72 }, { x: 205, y: 72 }],
+            [{ x: -40, y: 50 }, { x: -95, y: 50 }, { x: -128, y: 82 }, { x: -185, y: 82 }]
         ];
 
         function drawGear(ctx, cx, cy, outerR, innerR, teeth, angle, color, alpha) {
@@ -1567,7 +1924,6 @@
             ctx.globalAlpha = alpha;
             ctx.lineWidth = 1.4;
             ctx.stroke();
-
             ctx.beginPath();
             ctx.arc(0, 0, innerR * 0.45, 0, Math.PI * 2);
             ctx.stroke();
@@ -1622,28 +1978,25 @@
             if (smartNode && activeGroups.has("智慧資訊課群") && smartNode.x != null) {
                 const sx = smartNode.x;
                 const sy = smartNode.y;
-
-                const grad = fxCtx.createRadialGradient(sx, sy, 10, sx, sy, 230);
-                grad.addColorStop(0, "rgba(56, 189, 248, 0.13)");
+                const grad = fxCtx.createRadialGradient(sx, sy, 10, sx, sy, 260);
+                grad.addColorStop(0, "rgba(56, 189, 248, 0.14)");
                 grad.addColorStop(1, "rgba(56, 189, 248, 0)");
                 fxCtx.fillStyle = grad;
                 fxCtx.beginPath();
-                fxCtx.arc(sx, sy, 230, 0, Math.PI * 2);
+                fxCtx.arc(sx, sy, 260, 0, Math.PI * 2);
                 fxCtx.fill();
 
                 fxCtx.lineWidth = 1;
                 for (let i = 0; i < neuralNodes.length; i++) {
                     const n1 = neuralNodes[i];
-                    const x1 = sx + n1.ox + Math.cos(t + n1.phase) * 6;
-                    const y1 = sy + n1.oy + Math.sin(t + n1.phase) * 6;
+                    const x1 = sx + n1.ox + Math.cos(t + n1.phase) * 7;
+                    const y1 = sy + n1.oy + Math.sin(t + n1.phase) * 7;
 
                     for (let j = i + 1; j < neuralNodes.length; j++) {
                         const n2 = neuralNodes[j];
-                        const x2 = sx + n2.ox + Math.cos(t + n2.phase) * 6;
-                        const y2 = sy + n2.oy + Math.sin(t + n2.phase) * 6;
-                        const dist = Math.hypot(x2 - x1, y2 - y1);
-
-                        if (dist < 115) {
+                        const x2 = sx + n2.ox + Math.cos(t + n2.phase) * 7;
+                        const y2 = sy + n2.oy + Math.sin(t + n2.phase) * 7;
+                        if (Math.hypot(x2 - x1, y2 - y1) < 130) {
                             const pulse = (Math.sin(t * 2.5 + i + j) + 1) * 0.5;
                             fxCtx.strokeStyle = `rgba(56, 189, 248, ${0.08 + pulse * 0.18})`;
                             fxCtx.beginPath();
@@ -1655,31 +2008,24 @@
 
                     fxCtx.fillStyle = "rgba(125, 211, 252, 0.45)";
                     fxCtx.beginPath();
-                    fxCtx.arc(x1, y1, 2.2, 0, Math.PI * 2);
+                    fxCtx.arc(x1, y1, 2.3, 0, Math.PI * 2);
                     fxCtx.fill();
-
-                    fxCtx.font = "9px monospace";
-                    fxCtx.fillStyle = `rgba(56, 189, 248, ${0.22 + ((Math.sin(t * 3 + i) + 1) * 0.15)})`;
-                    const floatY = ((t * 18 + i * 15) % 36) - 18;
-                    fxCtx.fillText((Math.floor(t * 2 + i) % 2).toString(), x1 + 5, y1 - floatY);
                 }
             }
 
             if (mechaNode && activeGroups.has("機電整合與自動化課群") && mechaNode.x != null) {
                 const mx = mechaNode.x;
                 const my = mechaNode.y;
-
-                const grad = fxCtx.createRadialGradient(mx, my, 10, mx, my, 230);
-                grad.addColorStop(0, "rgba(52, 211, 153, 0.12)");
+                const grad = fxCtx.createRadialGradient(mx, my, 10, mx, my, 260);
+                grad.addColorStop(0, "rgba(52, 211, 153, 0.13)");
                 grad.addColorStop(1, "rgba(52, 211, 153, 0)");
                 fxCtx.fillStyle = grad;
                 fxCtx.beginPath();
-                fxCtx.arc(mx, my, 230, 0, Math.PI * 2);
+                fxCtx.arc(mx, my, 260, 0, Math.PI * 2);
                 fxCtx.fill();
 
-                drawGear(fxCtx, mx + 88, my - 58, 34, 27, 12, t * 0.9, "#34D399", 0.34);
-                drawGear(fxCtx, mx + 138, my - 22, 24, 18, 9, -t * 1.2 + 0.2, "#6EE7B7", 0.32);
-                drawGear(fxCtx, mx - 85, my + 62, 30, 23, 10, -t * 0.85, "#34D399", 0.28);
+                drawGear(fxCtx, mx + 98, my - 65, 36, 28, 12, t * 0.9, "#34D399", 0.34);
+                drawGear(fxCtx, mx + 152, my - 25, 25, 19, 9, -t * 1.2 + 0.2, "#6EE7B7", 0.32);
 
                 pcbTraces.forEach((trace, idx) => {
                     fxCtx.beginPath();
@@ -1691,12 +2037,6 @@
                     fxCtx.lineWidth = 1.4;
                     fxCtx.stroke();
 
-                    const endPt = trace[trace.length - 1];
-                    fxCtx.beginPath();
-                    fxCtx.arc(mx + endPt.x, my + endPt.y, 3.2, 0, Math.PI * 2);
-                    fxCtx.strokeStyle = "rgba(52, 211, 153, 0.5)";
-                    fxCtx.stroke();
-
                     const progress = (t * 0.65 + idx * 0.22) % 1;
                     const segCount = trace.length - 1;
                     const segFloat = progress * segCount;
@@ -1704,12 +2044,9 @@
                     const segT = segFloat - segIdx;
                     const pA = trace[segIdx];
                     const pB = trace[segIdx + 1];
-                    const px = mx + pA.x + (pB.x - pA.x) * segT;
-                    const py = my + pA.y + (pB.y - pA.y) * segT;
-
                     fxCtx.fillStyle = "#A7F3D0";
                     fxCtx.beginPath();
-                    fxCtx.arc(px, py, 2.5, 0, Math.PI * 2);
+                    fxCtx.arc(mx + pA.x + (pB.x - pA.x) * segT, my + pA.y + (pB.y - pA.y) * segT, 2.5, 0, Math.PI * 2);
                     fxCtx.fill();
                 });
             }
@@ -1717,62 +2054,41 @@
             if (powerNode && activeGroups.has("電力與再生能源課群") && powerNode.x != null) {
                 const px = powerNode.x;
                 const py = powerNode.y;
-
-                const grad = fxCtx.createRadialGradient(px, py, 10, px, py, 235);
+                const grad = fxCtx.createRadialGradient(px, py, 10, px, py, 260);
                 grad.addColorStop(0, "rgba(251, 191, 36, 0.14)");
                 grad.addColorStop(1, "rgba(251, 191, 36, 0)");
                 fxCtx.fillStyle = grad;
                 fxCtx.beginPath();
-                fxCtx.arc(px, py, 235, 0, Math.PI * 2);
+                fxCtx.arc(px, py, 260, 0, Math.PI * 2);
                 fxCtx.fill();
 
-                const waveWidth = 240;
-                const phaseColors = [
-                    "rgba(251, 191, 36, 0.34)",
-                    "rgba(245, 158, 11, 0.26)",
-                    "rgba(253, 230, 138, 0.22)"
-                ];
+                const waveWidth = 260;
                 [0, (2 * Math.PI) / 3, (4 * Math.PI) / 3].forEach((phaseShift, pIdx) => {
                     fxCtx.beginPath();
                     for (let dx = -waveWidth / 2; dx <= waveWidth / 2; dx += 5) {
                         const envelope = Math.cos((dx / waveWidth) * Math.PI);
-                        const wy = py + 72 + Math.sin(dx * 0.045 - t * 3.8 + phaseShift) * 20 * envelope;
+                        const wy = py + 82 + Math.sin(dx * 0.045 - t * 3.8 + phaseShift) * 20 * envelope;
                         if (dx === -waveWidth / 2) fxCtx.moveTo(px + dx, wy);
                         else fxCtx.lineTo(px + dx, wy);
                     }
-                    fxCtx.strokeStyle = phaseColors[pIdx];
+                    fxCtx.strokeStyle = pIdx === 0 ? "rgba(251, 191, 36, 0.34)" : "rgba(253, 230, 138, 0.22)";
                     fxCtx.lineWidth = 1.5;
                     fxCtx.stroke();
                 });
 
-                drawWindTurbine(fxCtx, px - 105, py - 45, 34, t * 1.7, 0.36);
-                drawWindTurbine(fxCtx, px - 145, py - 20, 24, t * 2.1 + 1, 0.26);
-
-                if (Math.sin(t * 9) > 0.35) {
-                    fxCtx.beginPath();
-                    let arcX = px + 32;
-                    let arcY = py - 15;
-                    fxCtx.moveTo(arcX, arcY);
-                    for (let step = 0; step < 5; step++) {
-                        arcX += 14 + Math.random() * 6;
-                        arcY += (Math.random() - 0.5) * 22;
-                        fxCtx.lineTo(arcX, arcY);
-                    }
-                    fxCtx.strokeStyle = "rgba(253, 224, 71, 0.55)";
-                    fxCtx.lineWidth = 1.3;
-                    fxCtx.stroke();
-                }
+                drawWindTurbine(fxCtx, px - 115, py - 50, 36, t * 1.7, 0.36);
             }
 
             graphData.links.forEach((l, idx) => {
                 if (!l.source.x || !l.target.x) return;
                 if (!isNodeVisibleByFilter(l.source) || !isNodeVisibleByFilter(l.target)) return;
                 if ((l.source.type === "specialty" || l.target.type === "specialty") && !showSpecialties) return;
+                if (l.type === "fuzzy-semantic" && !showFuzzyLinks) return;
 
                 const isMajorLink = l.type === "root-group" || l.type === "group-faculty";
                 if (!isMajorLink && idx % 3 !== 0) return;
 
-                const speed = l.type === "root-group" ? 0.55 : 0.42;
+                const speed = l.type === "root-group" ? 0.52 : 0.4;
                 const progress = (t * speed + idx * 0.17) % 1;
                 const px = l.source.x + (l.target.x - l.source.x) * progress;
                 const py = l.source.y + (l.target.y - l.source.y) * progress;
@@ -1780,7 +2096,7 @@
                 fxCtx.fillStyle = l.color;
                 fxCtx.globalAlpha = isMajorLink ? 0.85 : 0.45;
                 fxCtx.beginPath();
-                fxCtx.arc(px, py, isMajorLink ? 2.4 : 1.6, 0, Math.PI * 2);
+                fxCtx.arc(px, py, isMajorLink ? 2.5 : 1.6, 0, Math.PI * 2);
                 fxCtx.fill();
             });
 
@@ -1790,7 +2106,7 @@
         requestAnimationFrame(renderDomainAnimations);
 
         // ==========================================
-        // 8. 雙分頁切換控制與 Web Audio API 科技音效引擎
+        // 9. 雙分頁切換控制與 Web Audio API 科技音效引擎
         // ==========================================
         let currentActiveTab = "graph";
         const tabBtnGraph = document.getElementById("tab-btn-graph");
@@ -1804,10 +2120,10 @@
                 viewGraph.classList.remove("hidden");
                 viewGame.classList.add("hidden");
 
-                tabBtnGraph.classList.add("bg-gradient-to-r", "from-sky-500/25", "to-emerald-500/20", "text-white", "border-sky-400/50", "shadow-[0_0_15px_rgba(56,189,248,0.25)]");
+                tabBtnGraph.classList.add("bg-gradient-to-r", "from-sky-500/30", "via-cyan-500/20", "to-emerald-500/25", "text-white", "border-sky-300/45", "shadow-[0_0_22px_rgba(56,189,248,0.28)]");
                 tabBtnGraph.classList.remove("text-slate-300", "border-transparent");
 
-                tabBtnGame.classList.remove("bg-gradient-to-r", "from-amber-500/25", "to-rose-500/20", "text-white", "border-amber-400/50", "shadow-[0_0_15px_rgba(251,191,36,0.25)]");
+                tabBtnGame.classList.remove("bg-gradient-to-r", "from-amber-500/30", "via-orange-500/20", "to-rose-500/25", "text-white", "border-amber-300/45", "shadow-[0_0_22px_rgba(251,191,36,0.28)]");
                 tabBtnGame.classList.add("text-slate-300", "border-transparent");
 
                 stopGameAndReleaseCamera();
@@ -1815,10 +2131,10 @@
                 viewGraph.classList.add("hidden");
                 viewGame.classList.remove("hidden");
 
-                tabBtnGame.classList.add("bg-gradient-to-r", "from-amber-500/25", "to-rose-500/20", "text-white", "border-amber-400/50", "shadow-[0_0_15px_rgba(251,191,36,0.25)]");
+                tabBtnGame.classList.add("bg-gradient-to-r", "from-amber-500/30", "via-orange-500/20", "to-rose-500/25", "text-white", "border-amber-300/45", "shadow-[0_0_22px_rgba(251,191,36,0.28)]");
                 tabBtnGame.classList.remove("text-slate-300", "border-transparent");
 
-                tabBtnGraph.classList.remove("bg-gradient-to-r", "from-sky-500/25", "to-emerald-500/20", "text-white", "border-sky-400/50", "shadow-[0_0_15px_rgba(56,189,248,0.25)]");
+                tabBtnGraph.classList.remove("bg-gradient-to-r", "from-sky-500/30", "via-cyan-500/20", "to-emerald-500/25", "text-white", "border-sky-300/45", "shadow-[0_0_22px_rgba(56,189,248,0.28)]");
                 tabBtnGraph.classList.add("text-slate-300", "border-transparent");
 
                 resizeGameCanvas();
@@ -1829,7 +2145,6 @@
         tabBtnGraph.addEventListener("click", () => switchTab("graph"));
         tabBtnGame.addEventListener("click", () => switchTab("game"));
 
-        // Web Audio API 合成科技感音效
         let isMuted = false;
         let audioCtx = null;
 
@@ -1856,32 +2171,45 @@
 
             if (type === "catch") {
                 osc.type = "sine";
-                osc.frequency.setValueAtTime(580, now);
-                osc.frequency.exponentialRampToValueAtTime(1180, now + 0.14);
+                osc.frequency.setValueAtTime(620, now);
+                osc.frequency.exponentialRampToValueAtTime(1280, now + 0.14);
                 gain.gain.setValueAtTime(0.16, now);
                 gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
                 osc.start(now);
                 osc.stop(now + 0.16);
+            } else if (type === "overdrive") {
+                [440, 554.37, 659.25, 880, 1108.73].forEach((freq, idx) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.type = "sawtooth";
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.frequency.setValueAtTime(freq, now + idx * 0.04);
+                    g.gain.setValueAtTime(0.09, now + idx * 0.04);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.04 + 0.28);
+                    o.start(now + idx * 0.04);
+                    o.stop(now + idx * 0.04 + 0.3);
+                });
             } else if (type === "hazard") {
                 osc.type = "sawtooth";
                 osc.frequency.setValueAtTime(190, now);
-                osc.frequency.linearRampToValueAtTime(85, now + 0.25);
-                gain.gain.setValueAtTime(0.2, now);
-                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+                osc.frequency.linearRampToValueAtTime(80, now + 0.26);
+                gain.gain.setValueAtTime(0.22, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
                 osc.start(now);
-                osc.stop(now + 0.26);
+                osc.stop(now + 0.27);
             } else if (type === "pose_success") {
-                [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, idx) => {
                     const o = audioCtx.createOscillator();
                     const g = audioCtx.createGain();
                     o.type = "triangle";
                     o.connect(g);
                     g.connect(audioCtx.destination);
-                    o.frequency.setValueAtTime(freq, now + idx * 0.05);
-                    g.gain.setValueAtTime(0.14, now + idx * 0.05);
-                    g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.35);
-                    o.start(now + idx * 0.05);
-                    o.stop(now + idx * 0.05 + 0.36);
+                    o.frequency.setValueAtTime(freq, now + idx * 0.045);
+                    g.gain.setValueAtTime(0.14, now + idx * 0.045);
+                    g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.38);
+                    o.start(now + idx * 0.045);
+                    o.stop(now + idx * 0.045 + 0.4);
                 });
             } else if (type === "tick") {
                 osc.type = "sine";
@@ -1903,7 +2231,7 @@
         });
 
         // ==========================================
-        // 9. MediaPipe PoseLandmarker 肢體辨識與體感招生小遊戲引擎
+        // 10. MediaPipe PoseLandmarker 肢體辨識與街機級體感招生小遊戲引擎
         // ==========================================
         const webcamVideo = document.getElementById("webcam-video");
         const gameCanvas = document.getElementById("game-canvas");
@@ -1915,12 +2243,11 @@
         let cameraStream = null;
         let useCameraMode = false;
 
-        // MediaPipe 33 點全身標準骨架連線定義
         const POSE_CONNECTIONS = [
-            [11, 12], [11, 13], [13, 15], [12, 14], [14, 16], // 雙臂與肩膀
-            [11, 23], [12, 24], [23, 24],                     // 軀幹
-            [23, 25], [25, 27], [24, 26], [26, 28],           // 雙腿
-            [15, 17], [15, 19], [16, 18], [16, 20]            // 手掌指尖延伸
+            [11, 12], [11, 13], [13, 15], [12, 14], [14, 16],
+            [11, 23], [12, 24], [23, 24],
+            [23, 25], [25, 27], [24, 26], [26, 28],
+            [15, 17], [15, 19], [16, 18], [16, 20]
         ];
 
         async function initMediaPipePose() {
@@ -1930,7 +2257,7 @@
 
             try {
                 let retries = 0;
-                while (!window.MediaPipeVision && retries < 30) {
+                while (!window.MediaPipeVision && retries < 35) {
                     await new Promise(r => setTimeout(r, 200));
                     retries++;
                 }
@@ -1973,7 +2300,6 @@
             if (currentActiveTab === "game") resizeGameCanvas();
         });
 
-        // 遊戲核心狀態
         const gameState = {
             isRunning: false,
             score: 0,
@@ -1984,15 +2310,23 @@
             lastSpawnTime: 0,
             lastPoseTriggerTime: 0,
             poseSuccessCount: 0,
+            feverEndTime: 0,
+            bossSpawned: false,
+            bossCore: null,
             counts: {
                 "智慧資訊課群": 0,
                 "機電整合與自動化課群": 0,
                 "電力與再生能源課群": 0
             },
+            unlockedSkills: new Map(),
             orbs: [],
             particles: [],
+            shockwaves: [],
             floatingTexts: [],
             wristTrails: { left: [], right: [] },
+            prevWrists: { left: null, right: null },
+            screenShake: 0,
+            screenFlash: { alpha: 0, color: "#FFFFFF" },
             virtualPointer: { x: window.innerWidth * 0.5, y: window.innerHeight * 0.6 },
             virtualPoseMode: "normal",
             activePoseChallenge: null,
@@ -2008,6 +2342,7 @@
                 group: "電力與再生能源課群",
                 icon: "⚡",
                 title: "雙手高舉過頭充電！（電力能源）",
+                skillUnlocked: "智慧電網與綠能儲能控制",
                 color: "#FBBF24"
             },
             {
@@ -2015,6 +2350,7 @@
                 group: "機電整合與自動化課群",
                 icon: "🤖",
                 title: "雙臂水平張開呈 T 字機械臂！",
+                skillUnlocked: "多軸機器人與機電系統整合",
                 color: "#34D399"
             },
             {
@@ -2022,6 +2358,7 @@
                 group: "智慧資訊課群",
                 icon: "🧠",
                 title: "雙手胸前合十聚能！（智慧資訊）",
+                skillUnlocked: "深度學習神經網路演算法",
                 color: "#38BDF8"
             }
         ];
@@ -2030,7 +2367,8 @@
             {
                 group: "智慧資訊課群",
                 label: "AI 晶片核心",
-                short: "AI",
+                short: "AI視覺",
+                skills: ["AI 電腦視覺辨識", "深度學習模型", "AIoT 智慧聯網"],
                 color: "#38BDF8",
                 points: 100,
                 isHazard: false
@@ -2038,7 +2376,8 @@
             {
                 group: "機電整合與自動化課群",
                 label: "精密伺服齒輪",
-                short: "機電",
+                short: "機電IC",
+                skills: ["單晶片微電腦控制", "高速 PCB 電路設計", "半導體製程整合"],
                 color: "#34D399",
                 points: 100,
                 isHazard: false
@@ -2046,7 +2385,8 @@
             {
                 group: "電力與再生能源課群",
                 label: "綠能太陽電池",
-                short: "綠能",
+                short: "綠能電力",
+                skills: ["電力電子轉換技術", "智慧電網能源管理", "高效節能系統工程"],
                 color: "#FBBF24",
                 points: 100,
                 isHazard: false
@@ -2055,13 +2395,57 @@
                 group: "HAZARD",
                 label: "高壓突波干擾",
                 short: "⚡突波",
+                skills: [],
                 color: "#FB7185",
                 points: -120,
                 isHazard: true
             }
         ];
 
-        // 虛擬模式滑鼠/觸控追蹤與快捷姿勢切換
+        let toastTimer = null;
+        function showSkillUnlockToast(skillName, color) {
+            const toast = document.getElementById("skill-unlock-toast");
+            const card = document.getElementById("skill-toast-card");
+            const textEl = document.getElementById("skill-toast-text");
+            if (!toast || !card || !textEl) return;
+
+            textEl.textContent = skillName;
+            textEl.style.color = color;
+            card.style.borderColor = color;
+
+            toast.classList.remove("hidden", "skill-toast-active");
+            void toast.offsetWidth;
+            toast.classList.add("skill-toast-active");
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add("hidden");
+            }, 1850);
+        }
+
+        function unlockCompetencySkill(skillName, color, group) {
+            if (!skillName) return;
+            const isNew = !gameState.unlockedSkills.has(skillName);
+            gameState.unlockedSkills.set(skillName, { label: skillName, color, group });
+
+            if (isNew) {
+                showSkillUnlockToast(skillName, color);
+                const dockList = document.getElementById("unlocked-skills-list");
+                const counter = document.getElementById("unlocked-skill-counter");
+                if (counter) counter.textContent = `${gameState.unlockedSkills.size}/9`;
+
+                if (dockList) {
+                    if (gameState.unlockedSkills.size === 1) dockList.innerHTML = "";
+                    const chip = document.createElement("span");
+                    chip.className = "chip-unlocked px-2 py-0.5 rounded-lg text-[10px] font-bold bg-slate-950/90 border shadow";
+                    chip.style.borderColor = color;
+                    chip.style.color = color;
+                    chip.textContent = `✦ ${skillName}`;
+                    dockList.prepend(chip);
+                }
+            }
+        }
+
         gameCanvas.addEventListener("mousemove", (e) => {
             gameState.virtualPointer.x = e.clientX;
             gameState.virtualPointer.y = e.clientY;
@@ -2072,37 +2456,29 @@
                 gameState.virtualPointer.y = e.touches[0].clientY;
             }
         }, { passive: true });
+        gameCanvas.addEventListener("mousedown", () => {
+            if (!useCameraMode && gameState.isRunning && gameState.activePoseChallenge) {
+                triggerDemoPose(gameState.activePoseChallenge.id);
+            }
+        });
 
-        function triggerVirtualPose(poseId) {
+        let demoPoseTimeout = null;
+        function triggerDemoPose(poseId) {
             if (useCameraMode || !gameState.isRunning) return;
             gameState.virtualPoseMode = poseId;
-            setTimeout(() => {
-                if (gameState.virtualPoseMode === poseId) {
-                    gameState.virtualPoseMode = "normal";
-                }
+            clearTimeout(demoPoseTimeout);
+            demoPoseTimeout = setTimeout(() => {
+                gameState.virtualPoseMode = "normal";
             }, 1300);
         }
 
-        gameCanvas.addEventListener("mousedown", () => {
-            if (!useCameraMode && gameState.isRunning && gameState.activePoseChallenge) {
-                triggerVirtualPose(gameState.activePoseChallenge.id);
-            }
-        });
-        gameCanvas.addEventListener("touchstart", () => {
-            if (!useCameraMode && gameState.isRunning && gameState.activePoseChallenge) {
-                triggerVirtualPose(gameState.activePoseChallenge.id);
-            }
-        }, { passive: true });
-
-        document.querySelectorAll(".vpose-btn").forEach(btn => {
+        document.querySelectorAll(".demo-pose-btn").forEach(btn => {
             btn.addEventListener("click", (e) => {
                 e.stopPropagation();
-                const poseId = btn.getAttribute("data-vpose");
-                triggerVirtualPose(poseId);
+                triggerDemoPose(btn.getAttribute("data-demo-pose"));
             });
         });
 
-        // 啟動攝影機或虛擬模式
         async function startGame(preferCamera) {
             ensureAudioCtx();
             const errBox = document.getElementById("camera-error-msg");
@@ -2122,7 +2498,7 @@
                     useCameraMode = true;
                 } catch (err) {
                     console.warn("無法開啟攝影機，自動切換至免鏡頭虛擬體感試玩模式:", err);
-                    errBox.textContent = "偵測不到攝影機或未授權鏡頭，已自動為您切換為「免鏡頭虛擬體感模擬模式」（移動滑鼠/手指接球，點擊畫面或下方按鈕即可觸發姿勢連擊）！";
+                    errBox.textContent = "偵測不到攝影機或未授權鏡頭，已自動切換為「免鏡頭虛擬體感模擬模式」（滑鼠/觸控移動接球，使用下方快捷按鈕發動姿勢）！";
                     errBox.classList.remove("hidden");
                     useCameraMode = false;
                 }
@@ -2130,7 +2506,6 @@
                 useCameraMode = false;
             }
 
-            // 重置遊戲數據
             gameState.isRunning = true;
             gameState.score = 0;
             gameState.combo = 0;
@@ -2140,33 +2515,42 @@
             gameState.lastSpawnTime = performance.now();
             gameState.lastPoseTriggerTime = performance.now() - 4500;
             gameState.poseSuccessCount = 0;
+            gameState.feverEndTime = 0;
+            gameState.bossSpawned = false;
+            gameState.bossCore = null;
             gameState.counts = {
                 "智慧資訊課群": 0,
                 "機電整合與自動化課群": 0,
                 "電力與再生能源課群": 0
             };
+            gameState.unlockedSkills.clear();
             gameState.orbs = [];
             gameState.particles = [];
+            gameState.shockwaves = [];
             gameState.floatingTexts = [];
             gameState.wristTrails = { left: [], right: [] };
+            gameState.prevWrists = { left: null, right: null };
+            gameState.screenShake = 0;
+            gameState.screenFlash = { alpha: 0, color: "#FFFFFF" };
             gameState.activePoseChallenge = null;
             gameState.poseHoldFrames = 0;
-            gameState.latestScreenLandmarks = null;
-            gameState.latestNormLandmarks = null;
+            gameState.virtualPoseMode = "normal";
+
+            document.getElementById("unlocked-skill-counter").textContent = "0/9";
+            document.getElementById("unlocked-skills-list").innerHTML =
+                `<span class="text-[11px] text-slate-400 italic">攔截三大課群能量球以點亮工程師實力...</span>`;
 
             updateGameHud();
             document.getElementById("game-start-overlay").classList.add("hidden");
             document.getElementById("game-result-overlay").classList.add("hidden");
             document.getElementById("game-hud-top").classList.remove("hidden");
+            document.getElementById("game-skill-dock").classList.remove("hidden");
             document.getElementById("game-hud-bottom").classList.remove("hidden");
             document.getElementById("pose-frenzy-banner").classList.add("hidden");
 
-            const vPoseCtrl = document.getElementById("virtual-pose-controls");
-            if (useCameraMode) {
-                vPoseCtrl.classList.add("hidden");
-            } else {
-                vPoseCtrl.classList.remove("hidden");
-            }
+            const demoBar = document.getElementById("demo-pose-controls");
+            if (useCameraMode) demoBar.classList.add("hidden");
+            else demoBar.classList.remove("hidden");
 
             resizeGameCanvas();
             requestAnimationFrame(gameLoop);
@@ -2181,6 +2565,7 @@
             webcamVideo.srcObject = null;
             useCameraMode = false;
             document.getElementById("game-hud-top").classList.add("hidden");
+            document.getElementById("game-skill-dock").classList.add("hidden");
             document.getElementById("game-hud-bottom").classList.add("hidden");
             document.getElementById("pose-frenzy-banner").classList.add("hidden");
             document.getElementById("game-result-overlay").classList.add("hidden");
@@ -2194,6 +2579,7 @@
                 cameraStream = null;
             }
             document.getElementById("game-hud-top").classList.add("hidden");
+            document.getElementById("game-skill-dock").classList.add("hidden");
             document.getElementById("game-hud-bottom").classList.add("hidden");
             document.getElementById("pose-frenzy-banner").classList.add("hidden");
             playTechSound("pose_success");
@@ -2204,16 +2590,30 @@
             const matchedGroupData = RAW_DATA.find(g => g.group === topGroupName) || RAW_DATA[0];
 
             const rankBadge = document.getElementById("result-rank-badge");
-            if (gameState.score >= 2200) rankBadge.textContent = "SSS 級未來電機領航員";
-            else if (gameState.score >= 1400) rankBadge.textContent = "S 級首席工程師";
-            else if (gameState.score >= 700) rankBadge.textContent = "A 級潛力工程師";
+            if (gameState.score >= 2400) rankBadge.textContent = "SSS 級未來電機領航員";
+            else if (gameState.score >= 1500) rankBadge.textContent = "S 級首席工程師";
+            else if (gameState.score >= 800) rankBadge.textContent = "A 級潛力工程師";
             else rankBadge.textContent = "B 級電機探索新星";
 
             document.getElementById("res-total-score").textContent = gameState.score;
             document.getElementById("res-max-combo").textContent = `${gameState.maxCombo}x`;
             document.getElementById("res-pose-success").textContent = `${gameState.poseSuccessCount} 次`;
-            document.getElementById("res-breakdown").textContent =
-                `AI:${gameState.counts["智慧資訊課群"]} / 機電:${gameState.counts["機電整合與自動化課群"]} / 電力:${gameState.counts["電力與再生能源課群"]}`;
+            document.getElementById("res-skill-count").textContent = `${gameState.unlockedSkills.size} 項`;
+
+            const skillsContainer = document.getElementById("res-unlocked-skills");
+            if (gameState.unlockedSkills.size > 0) {
+                skillsContainer.innerHTML = Array.from(gameState.unlockedSkills.values()).map(sk => `
+                    <span class="px-2.5 py-1 rounded-xl text-xs font-bold bg-slate-950/90 border" style="border-color:${sk.color}; color:${sk.color}">
+                        ✦ ${sk.label}
+                    </span>
+                `).join("");
+            } else {
+                skillsContainer.innerHTML = matchedGroupData.coreCompetencies.slice(0, 4).map(c => `
+                    <span class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-white/10 border border-white/15 text-slate-200">
+                        ✦ ${c}
+                    </span>
+                `).join("");
+            }
 
             const recTitle = document.getElementById("res-rec-group-title");
             recTitle.textContent = `【${matchedGroupData.group}】`;
@@ -2221,7 +2621,7 @@
 
             const teacherNames = matchedGroupData.faculty.map(f => f.name).join("、");
             document.getElementById("res-rec-description").textContent =
-                `你的反應靈敏度與體感協調表現極佳！系統評估你最適合加入黎明電機【${matchedGroupData.group}】（${matchedGroupData.description}），推薦與 ${teacherNames} 等老師一起深入探索未來科技！`;
+                `你的體感協調與反應力極為出色！系統評估你最適合加入黎明電機【${matchedGroupData.group}】，未來可勝任「${matchedGroupData.careerRoles.join("、")}」，推薦與 ${teacherNames} 等教授共同探索前瞻技術！`;
 
             const teachersWrap = document.getElementById("res-rec-teachers");
             teachersWrap.innerHTML = matchedGroupData.faculty.map(f => `
@@ -2250,119 +2650,190 @@
 
         function updateGameHud() {
             document.getElementById("game-score-display").textContent = gameState.score;
-            document.getElementById("game-combo-display").textContent = `${gameState.combo}x`;
+            const comboEl = document.getElementById("game-combo-display");
+            const odBadge = document.getElementById("overdrive-badge");
+            const scoreCard = document.getElementById("hud-score-card");
+            const isFever = performance.now() < gameState.feverEndTime || gameState.combo >= 5;
+
+            comboEl.textContent = `${gameState.combo}x`;
+            if (isFever) {
+                comboEl.className = "text-lg sm:text-xl font-black font-mono text-amber-300";
+                odBadge.classList.remove("hidden");
+                scoreCard.style.borderColor = "rgba(251, 191, 36, 0.85)";
+                scoreCard.style.boxShadow = "0 0 32px rgba(251, 191, 36, 0.45)";
+            } else {
+                comboEl.className = "text-lg sm:text-xl font-extrabold font-mono text-sky-400";
+                odBadge.classList.add("hidden");
+                scoreCard.style.borderColor = "rgba(255, 255, 255, 0.09)";
+                scoreCard.style.boxShadow = "";
+            }
+
             document.getElementById("game-timer-display").textContent = `${gameState.timeLeft}s`;
             document.getElementById("hud-count-smart").textContent = gameState.counts["智慧資訊課群"];
             document.getElementById("hud-count-mecha").textContent = gameState.counts["機電整合與自動化課群"];
             document.getElementById("hud-count-power").textContent = gameState.counts["電力與再生能源課群"];
         }
 
-        function spawnBurstParticles(x, y, color, count = 22) {
+        function distToSegment(px, py, x1, y1, x2, y2) {
+            const l2 = (x2 - x1) ** 2 + (y2 - y1) ** 2;
+            if (l2 === 0) return Math.hypot(px - x1, py - y1);
+            let t = ((px - x1) * (x2 - x1) + (py - y1) * (y2 - y1)) / l2;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(px - (x1 + t * (x2 - x1)), py - (y1 + t * (y2 - y1)));
+        }
+
+        function spawnBurstParticles(x, y, color, count = 26) {
             for (let i = 0; i < count; i++) {
                 const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-                const speed = 2.5 + Math.random() * 6.5;
+                const speed = 3 + Math.random() * 7.5;
                 gameState.particles.push({
                     x,
                     y,
                     vx: Math.cos(angle) * speed,
                     vy: Math.sin(angle) * speed,
-                    radius: 2 + Math.random() * 3.5,
+                    radius: 2 + Math.random() * 4,
                     color,
                     alpha: 1
                 });
             }
         }
 
-        function spawnFloatingText(x, y, text, color) {
+        function spawnShockwave(x, y, color, maxRadius = 150) {
+            gameState.shockwaves.push({
+                x,
+                y,
+                radius: 14,
+                maxRadius,
+                color,
+                alpha: 0.95
+            });
+        }
+
+        function spawnFloatingText(x, y, text, color, subText = "") {
             gameState.floatingTexts.push({
                 x,
                 y,
                 text,
+                subText,
                 color,
                 alpha: 1,
                 vy: -1.8
             });
         }
 
-        // 產生虛擬模式下的模擬 33 點骨架（回傳正規化座標與螢幕像素座標）
+        function drawLightningArc(ctx, x1, y1, x2, y2, color1, color2) {
+            ctx.save();
+            const segments = 12;
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            for (let i = 1; i < segments; i++) {
+                const t = i / segments;
+                const jitter = (Math.random() - 0.5) * 26;
+                ctx.lineTo(x1 + (x2 - x1) * t + jitter, y1 + (y2 - y1) * t + jitter);
+            }
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = color1;
+            ctx.shadowColor = color2;
+            ctx.shadowBlur = 18;
+            ctx.lineWidth = 3.2;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(x1, y1);
+            for (let i = 1; i < segments; i++) {
+                const t = i / segments;
+                const jitter = (Math.random() - 0.5) * 14;
+                ctx.lineTo(x1 + (x2 - x1) * t + jitter, y1 + (y2 - y1) * t + jitter);
+            }
+            ctx.lineTo(x2, y2);
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.lineWidth = 1.3;
+            ctx.stroke();
+            ctx.restore();
+        }
+
         function getSimulatedLandmarks(w, h) {
             const cx = gameState.virtualPointer.x;
             const cy = gameState.virtualPointer.y;
-            const lms = new Array(33).fill(null).map(() => ({ x: 0.5, y: 0.5, visibility: 0.99 }));
+            const normLms = new Array(33).fill(null).map(() => ({ x: 0.5, y: 0.5, visibility: 0.99 }));
 
             const nx = cx / w;
             const ny = Math.max(0.25, Math.min(0.85, cy / h));
 
-            lms[0] = { x: nx, y: ny - 0.14, visibility: 1 };
-            lms[11] = { x: nx - 0.08, y: ny - 0.04, visibility: 1 };
-            lms[12] = { x: nx + 0.08, y: ny - 0.04, visibility: 1 };
-            lms[23] = { x: nx - 0.06, y: ny + 0.16, visibility: 1 };
-            lms[24] = { x: nx + 0.06, y: ny + 0.16, visibility: 1 };
-            lms[25] = { x: nx - 0.07, y: ny + 0.30, visibility: 1 };
-            lms[26] = { x: nx + 0.07, y: ny + 0.30, visibility: 1 };
-            lms[27] = { x: nx - 0.07, y: ny + 0.44, visibility: 1 };
-            lms[28] = { x: nx + 0.07, y: ny + 0.44, visibility: 1 };
+            normLms[0] = { x: nx, y: ny - 0.14, visibility: 1 };
+            normLms[11] = { x: nx - 0.08, y: ny - 0.04, visibility: 1 };
+            normLms[12] = { x: nx + 0.08, y: ny - 0.04, visibility: 1 };
+            normLms[23] = { x: nx - 0.06, y: ny + 0.16, visibility: 1 };
+            normLms[24] = { x: nx + 0.06, y: ny + 0.16, visibility: 1 };
+            normLms[25] = { x: nx - 0.07, y: ny + 0.30, visibility: 1 };
+            normLms[26] = { x: nx + 0.07, y: ny + 0.30, visibility: 1 };
+            normLms[27] = { x: nx - 0.07, y: ny + 0.44, visibility: 1 };
+            normLms[28] = { x: nx + 0.07, y: ny + 0.44, visibility: 1 };
 
             if (gameState.virtualPoseMode === "hands_up") {
-                lms[13] = { x: nx - 0.12, y: ny - 0.14, visibility: 1 };
-                lms[15] = { x: nx - 0.09, y: ny - 0.25, visibility: 1 };
-                lms[14] = { x: nx + 0.12, y: ny - 0.14, visibility: 1 };
-                lms[16] = { x: nx + 0.09, y: ny - 0.25, visibility: 1 };
+                normLms[13] = { x: nx - 0.12, y: ny - 0.14, visibility: 1 };
+                normLms[15] = { x: nx - 0.09, y: ny - 0.25, visibility: 1 };
+                normLms[14] = { x: nx + 0.12, y: ny - 0.14, visibility: 1 };
+                normLms[16] = { x: nx + 0.09, y: ny - 0.25, visibility: 1 };
             } else if (gameState.virtualPoseMode === "t_pose") {
-                lms[13] = { x: nx - 0.18, y: ny - 0.04, visibility: 1 };
-                lms[15] = { x: nx - 0.28, y: ny - 0.04, visibility: 1 };
-                lms[14] = { x: nx + 0.18, y: ny - 0.04, visibility: 1 };
-                lms[16] = { x: nx + 0.28, y: ny - 0.04, visibility: 1 };
+                normLms[13] = { x: nx - 0.18, y: ny - 0.04, visibility: 1 };
+                normLms[15] = { x: nx - 0.28, y: ny - 0.04, visibility: 1 };
+                normLms[14] = { x: nx + 0.18, y: ny - 0.04, visibility: 1 };
+                normLms[16] = { x: nx + 0.28, y: ny - 0.04, visibility: 1 };
             } else if (gameState.virtualPoseMode === "namaste") {
-                lms[13] = { x: nx - 0.11, y: ny + 0.03, visibility: 1 };
-                lms[15] = { x: nx - 0.015, y: ny - 0.02, visibility: 1 };
-                lms[14] = { x: nx + 0.11, y: ny + 0.03, visibility: 1 };
-                lms[16] = { x: nx + 0.015, y: ny - 0.02, visibility: 1 };
+                normLms[13] = { x: nx - 0.11, y: ny + 0.03, visibility: 1 };
+                normLms[15] = { x: nx - 0.015, y: ny - 0.02, visibility: 1 };
+                normLms[14] = { x: nx + 0.11, y: ny + 0.03, visibility: 1 };
+                normLms[16] = { x: nx + 0.015, y: ny - 0.02, visibility: 1 };
             } else {
-                lms[13] = { x: nx - 0.15, y: ny - 0.02, visibility: 1 };
-                lms[15] = { x: nx - 0.20, y: ny - 0.08, visibility: 1 };
-                lms[14] = { x: nx + 0.15, y: ny - 0.02, visibility: 1 };
-                lms[16] = { x: nx + 0.20, y: ny - 0.08, visibility: 1 };
+                normLms[13] = { x: nx - 0.15, y: ny - 0.02, visibility: 1 };
+                normLms[15] = { x: nx - 0.20, y: ny - 0.08, visibility: 1 };
+                normLms[14] = { x: nx + 0.15, y: ny - 0.02, visibility: 1 };
+                normLms[16] = { x: nx + 0.20, y: ny - 0.08, visibility: 1 };
             }
 
-            lms[17] = lms[19] = { x: lms[15].x - 0.01, y: lms[15].y - 0.015, visibility: 1 };
-            lms[18] = lms[20] = { x: lms[16].x + 0.01, y: lms[16].y - 0.015, visibility: 1 };
+            normLms[17] = normLms[19] = { x: normLms[15].x - 0.01, y: normLms[15].y - 0.015, visibility: 1 };
+            normLms[18] = normLms[20] = { x: normLms[16].x + 0.01, y: normLms[16].y - 0.015, visibility: 1 };
 
-            return {
-                norm: lms,
-                screen: lms.map(pt => ({ x: pt.x * w, y: pt.y * h, visibility: pt.visibility }))
-            };
+            const screenLms = normLms.map(lm => ({
+                x: lm.x * w,
+                y: lm.y * h,
+                visibility: lm.visibility
+            }));
+            return { normLms, screenLms };
         }
 
-        // 即時偵測玩家當前姿勢（用於底部即時提示與姿勢大挑戰比對）
-        function detectCurrentPose(normLandmarks) {
-            if (!normLandmarks || normLandmarks.length < 17) return null;
-            const nose = normLandmarks[0];
-            const lShoulder = normLandmarks[11];
-            const rShoulder = normLandmarks[12];
-            const lWrist = normLandmarks[15];
-            const rWrist = normLandmarks[16];
+        function evaluatePoseMatch(landmarks, challengeId) {
+            if (!landmarks || landmarks.length < 17) return false;
+            const nose = landmarks[0];
+            const lShoulder = landmarks[11];
+            const rShoulder = landmarks[12];
+            const lWrist = landmarks[15];
+            const rWrist = landmarks[16];
 
-            if (!nose || !lShoulder || !rShoulder || !lWrist || !rWrist) return null;
+            if (!nose || !lShoulder || !rShoulder || !lWrist || !rWrist) return false;
             const shoulderWidth = Math.hypot(lShoulder.x - rShoulder.x, lShoulder.y - rShoulder.y) || 0.15;
 
-            // 1. 雙手高舉過頭
-            if (lWrist.y < nose.y && rWrist.y < nose.y) {
-                return "hands_up";
+            if (challengeId === "hands_up") {
+                return lWrist.y < nose.y && rWrist.y < nose.y;
+            } else if (challengeId === "t_pose") {
+                const wristDist = Math.abs(lWrist.x - rWrist.x);
+                const leftLevel = Math.abs(lWrist.y - lShoulder.y) < shoulderWidth * 0.65;
+                const rightLevel = Math.abs(rWrist.y - rShoulder.y) < shoulderWidth * 0.65;
+                return wristDist > shoulderWidth * 2.1 && leftLevel && rightLevel;
+            } else if (challengeId === "namaste") {
+                const handsDist = Math.hypot(lWrist.x - rWrist.x, lWrist.y - rWrist.y);
+                const nearChest = lWrist.y > nose.y && lWrist.y < lShoulder.y + shoulderWidth * 1.1;
+                return handsDist < shoulderWidth * 0.65 && nearChest;
             }
-            // 2. 雙臂水平 T 字展開
-            const wristDist = Math.abs(lWrist.x - rWrist.x);
-            const leftLevel = Math.abs(lWrist.y - lShoulder.y) < shoulderWidth * 0.65;
-            const rightLevel = Math.abs(rWrist.y - rShoulder.y) < shoulderWidth * 0.65;
-            if (wristDist > shoulderWidth * 2.1 && leftLevel && rightLevel) {
-                return "t_pose";
-            }
-            // 3. 雙手胸前合十
-            const handsDist = Math.hypot(lWrist.x - rWrist.x, lWrist.y - rWrist.y);
-            const nearChest = lWrist.y > nose.y && lWrist.y < lShoulder.y + shoulderWidth * 1.1;
-            if (handsDist < shoulderWidth * 0.65 && nearChest) {
-                return "namaste";
-            }
+            return false;
+        }
+
+        function detectCurrentPoseLabel(landmarks) {
+            if (!landmarks) return null;
+            if (evaluatePoseMatch(landmarks, "hands_up")) return "hands_up";
+            if (evaluatePoseMatch(landmarks, "t_pose")) return "t_pose";
+            if (evaluatePoseMatch(landmarks, "namaste")) return "namaste";
             return null;
         }
 
@@ -2374,16 +2845,24 @@
 
             const w = window.innerWidth;
             const h = window.innerHeight;
-            gameCtx.clearRect(0, 0, w, h);
+            gameCtx.save();
 
-            // 1. 繪製底層鏡像視訊或科技虛擬背景，並精準對齊 Cover 裁切座標
+            // 畫面微震效果 (Screen Shake)
+            if (gameState.screenShake > 0) {
+                const dx = (Math.random() - 0.5) * gameState.screenShake;
+                const dy = (Math.random() - 0.5) * gameState.screenShake;
+                gameCtx.translate(dx, dy);
+                gameState.screenShake *= 0.85;
+                if (gameState.screenShake < 0.5) gameState.screenShake = 0;
+            }
+
+            gameCtx.clearRect(-20, -20, w + 40, h + 40);
+
+            // 1. 繪製底層鏡像視訊與座標精準校正
             if (useCameraMode && webcamVideo.readyState >= 2) {
-                const vidW = webcamVideo.videoWidth || 1280;
-                const vidH = webcamVideo.videoHeight || 720;
-                const vidRatio = vidW / vidH;
+                const vidRatio = webcamVideo.videoWidth / webcamVideo.videoHeight;
                 const scrRatio = w / h;
                 let drawW = w, drawH = h, offsetX = 0, offsetY = 0;
-
                 if (vidRatio > scrRatio) {
                     drawW = h * vidRatio;
                     offsetX = (w - drawW) / 2;
@@ -2398,11 +2877,9 @@
                 gameCtx.drawImage(webcamVideo, offsetX, offsetY, drawW, drawH);
                 gameCtx.restore();
 
-                // 壓上深邃科技暗藍遮罩以突顯霓虹骨架與能量球
-                gameCtx.fillStyle = "rgba(6, 11, 25, 0.48)";
+                gameCtx.fillStyle = "rgba(4, 8, 20, 0.52)";
                 gameCtx.fillRect(0, 0, w, h);
 
-                // 執行 MediaPipe PoseLandmarker 即時推論
                 if (isMediaPipeReady && poseLandmarker && webcamVideo.currentTime !== lastVideoTime) {
                     lastVideoTime = webcamVideo.currentTime;
                     const result = poseLandmarker.detectForVideo(webcamVideo, now);
@@ -2413,7 +2890,6 @@
                             y: lm.y,
                             visibility: lm.visibility
                         }));
-                        // 精準映射至鏡像且 cover 裁切後的螢幕像素座標
                         gameState.latestScreenLandmarks = rawLms.map(lm => ({
                             x: w - (offsetX + lm.x * drawW),
                             y: offsetY + lm.y * drawH,
@@ -2422,8 +2898,7 @@
                     }
                 }
             } else {
-                // 免鏡頭虛擬體感背景網格
-                gameCtx.fillStyle = "#060B19";
+                gameCtx.fillStyle = "#040814";
                 gameCtx.fillRect(0, 0, w, h);
                 gameCtx.strokeStyle = "rgba(56, 189, 248, 0.08)";
                 gameCtx.lineWidth = 1;
@@ -2441,41 +2916,69 @@
                 }
 
                 const sim = getSimulatedLandmarks(w, h);
-                gameState.latestNormLandmarks = sim.norm;
-                gameState.latestScreenLandmarks = sim.screen;
+                gameState.latestNormLandmarks = sim.normLms;
+                gameState.latestScreenLandmarks = sim.screenLms;
+            }
+
+            // 黃金 FEVER 超頻狂熱模式全螢幕流光外框
+            const isOverdrive = now < gameState.feverEndTime || gameState.combo >= 5;
+            if (isOverdrive) {
+                const pulseAlpha = 0.34 + Math.sin(now * 0.012) * 0.18;
+                const borderGrad = gameCtx.createLinearGradient(0, 0, w, h);
+                borderGrad.addColorStop(0, `rgba(251, 191, 36, ${pulseAlpha})`);
+                borderGrad.addColorStop(0.5, `rgba(56, 189, 248, ${pulseAlpha})`);
+                borderGrad.addColorStop(1, `rgba(244, 63, 94, ${pulseAlpha})`);
+                gameCtx.strokeStyle = borderGrad;
+                gameCtx.lineWidth = 16;
+                gameCtx.strokeRect(0, 0, w, h);
+            }
+
+            // 全螢幕能量閃光層
+            if (gameState.screenFlash.alpha > 0.01) {
+                gameCtx.save();
+                gameCtx.globalAlpha = gameState.screenFlash.alpha;
+                gameCtx.fillStyle = gameState.screenFlash.color;
+                gameCtx.fillRect(0, 0, w, h);
+                gameCtx.restore();
+                gameState.screenFlash.alpha *= 0.86;
             }
 
             // 更新底部即時姿勢識別狀態列
-            const liveFeedbackEl = document.getElementById("live-pose-feedback");
-            const trackingDotEl = document.getElementById("tracking-dot");
-            const detectedPose = detectCurrentPose(gameState.latestNormLandmarks);
-
-            if (!gameState.latestNormLandmarks) {
-                trackingDotEl.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
-                liveFeedbackEl.textContent = "請站進鏡頭畫面中央，讓 AI 鎖定您的全身骨架！";
-            } else if (detectedPose === "hands_up") {
-                trackingDotEl.className = "w-2 h-2 rounded-full bg-amber-400";
-                liveFeedbackEl.textContent = "⚡ 偵測到姿勢：【雙手高舉充電 · 電力與再生能源課群】";
-            } else if (detectedPose === "t_pose") {
-                trackingDotEl.className = "w-2 h-2 rounded-full bg-emerald-400";
-                liveFeedbackEl.textContent = "🤖 偵測到姿勢：【T 字機械臂展開 · 機電整合課群】";
-            } else if (detectedPose === "namaste") {
-                trackingDotEl.className = "w-2 h-2 rounded-full bg-sky-400";
-                liveFeedbackEl.textContent = "🧠 偵測到姿勢：【雙手胸前合十聚能 · 智慧資訊課群】";
-            } else {
-                trackingDotEl.className = "w-2 h-2 rounded-full bg-emerald-400 animate-pulse";
-                liveFeedbackEl.textContent = useCameraMode
-                    ? "AI 骨架鎖定中：揮動雙手攔截能量球，注意閃避紅色突波！"
-                    : "虛擬體感模擬：移動滑鼠/手指接球，點擊下方姿勢按鈕或畫面可發動大絕！";
+            const detectedPose = detectCurrentPoseLabel(gameState.latestNormLandmarks);
+            const liveStatusEl = document.getElementById("pose-live-status-text");
+            if (liveStatusEl) {
+                if (detectedPose === "hands_up") liveStatusEl.textContent = "⚡ 偵測姿勢：【雙手高舉充電】— 電力與再生能源充能中！";
+                else if (detectedPose === "t_pose") liveStatusEl.textContent = "🤖 偵測姿勢：【T 字機械臂展開】— 機電整合同步率 100%！";
+                else if (detectedPose === "namaste") liveStatusEl.textContent = "🧠 偵測姿勢：【胸前合十聚能】— AI 神經網路共振中！";
+                else liveStatusEl.textContent = isOverdrive
+                    ? "🔥 黃金 FEVER 狂熱中！雙手護盾擴大 1.5 倍，攔截黃金核心雙倍得分！"
+                    : "AI 骨架追蹤中：雙手靠近可釋放高壓等離子電弧橫掃能量球！";
             }
 
-            // 2. 倒數計時器更新
+            // 2. 倒數計時器與 BOSS 融合超導核心登場判定
             if (now - gameState.lastTimerTick >= 1000) {
                 gameState.lastTimerTick = now;
                 gameState.timeLeft -= 1;
                 if (gameState.timeLeft <= 5 && gameState.timeLeft > 0) playTechSound("tick");
+
+                if (gameState.timeLeft === 22 && !gameState.bossSpawned) {
+                    gameState.bossSpawned = true;
+                    gameState.bossCore = {
+                        x: w * 0.5,
+                        y: h * 0.34,
+                        radius: 62,
+                        hp: 3,
+                        maxHp: 3,
+                        hitCooldown: 0,
+                        angle: 0
+                    };
+                    playTechSound("overdrive");
+                    spawnFloatingText(w * 0.5, h * 0.24, "⚠️ BOSS：三課群融合超導核心降臨！", "#FBBF24", "揮手拍擊 3 次引爆超新星 +500 分！");
+                }
+
                 updateGameHud();
                 if (gameState.timeLeft <= 0) {
+                    gameCtx.restore();
                     finishGameAndShowReport();
                     return;
                 }
@@ -2487,12 +2990,13 @@
                 gameState.activePoseChallenge = {
                     ...randomPose,
                     startTime: now,
-                    duration: 4200
+                    duration: 4500
                 };
                 gameState.poseHoldFrames = 0;
                 const banner = document.getElementById("pose-frenzy-banner");
                 document.getElementById("pose-frenzy-icon").textContent = randomPose.icon;
                 document.getElementById("pose-frenzy-title").textContent = randomPose.title;
+                document.getElementById("pose-frenzy-skill-tag").textContent = `解鎖實力：${randomPose.skillUnlocked} · +300 分`;
                 banner.style.borderColor = randomPose.color;
                 banner.classList.remove("hidden");
             }
@@ -2503,64 +3007,81 @@
                 const remainSec = Math.max(0, (chal.duration - elapsed) / 1000);
                 document.getElementById("pose-frenzy-timer").textContent = remainSec.toFixed(1);
 
-                // 檢查玩家姿勢是否符合
-                if (detectedPose === chal.id) {
-                    gameState.poseHoldFrames += 1;
-                    const progress = Math.min(1, gameState.poseHoldFrames / gameState.poseHoldRequired);
-
-                    // 繪製螢幕中央充能鎖定進度環
-                    gameCtx.save();
-                    gameCtx.beginPath();
-                    gameCtx.arc(w / 2, h * 0.45, 76, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
-                    gameCtx.strokeStyle = chal.color;
-                    gameCtx.lineWidth = 10;
-                    gameCtx.lineCap = "round";
-                    gameCtx.shadowColor = chal.color;
-                    gameCtx.shadowBlur = 20;
-                    gameCtx.stroke();
-
-                    gameCtx.fillStyle = "#FFFFFF";
-                    gameCtx.font = "900 18px 'Noto Sans TC', sans-serif";
-                    gameCtx.textAlign = "center";
-                    gameCtx.fillText(`能量充能 ${Math.round(progress * 100)}%`, w / 2, h * 0.45 + 6);
-                    gameCtx.restore();
-
-                    if (gameState.poseHoldFrames >= gameState.poseHoldRequired) {
-                        gameState.score += 300;
-                        gameState.combo += 2;
-                        gameState.maxCombo = Math.max(gameState.maxCombo, gameState.combo);
-                        gameState.poseSuccessCount += 1;
-                        gameState.counts[chal.group] += 2;
-
-                        playTechSound("pose_success");
-                        spawnBurstParticles(w / 2, h / 2, chal.color, 50);
-                        spawnFloatingText(w / 2, h * 0.4, `${chal.icon} ${chal.group} 姿勢達成 +300！`, chal.color);
-
-                        gameState.activePoseChallenge = null;
-                        gameState.lastPoseTriggerTime = now;
-                        document.getElementById("pose-frenzy-banner").classList.add("hidden");
-                        updateGameHud();
-                    }
+                const isMatched = evaluatePoseMatch(gameState.latestNormLandmarks, chal.id);
+                if (isMatched) {
+                    gameState.poseHoldFrames = Math.min(gameState.poseHoldRequired, gameState.poseHoldFrames + 1);
                 } else {
                     gameState.poseHoldFrames = Math.max(0, gameState.poseHoldFrames - 0.5);
-                    if (elapsed >= chal.duration) {
-                        gameState.activePoseChallenge = null;
-                        gameState.lastPoseTriggerTime = now;
-                        document.getElementById("pose-frenzy-banner").classList.add("hidden");
-                    }
+                }
+
+                // 繪製中央六邊形能量充能鎖定環
+                const chargeRatio = gameState.poseHoldFrames / gameState.poseHoldRequired;
+                gameCtx.save();
+                const ringX = w / 2;
+                const ringY = h * 0.44;
+                gameCtx.beginPath();
+                gameCtx.arc(ringX, ringY, 72, 0, Math.PI * 2);
+                gameCtx.strokeStyle = "rgba(255, 255, 255, 0.16)";
+                gameCtx.lineWidth = 8;
+                gameCtx.stroke();
+
+                if (chargeRatio > 0) {
+                    gameCtx.beginPath();
+                    gameCtx.arc(ringX, ringY, 72, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * chargeRatio);
+                    gameCtx.strokeStyle = chal.color;
+                    gameCtx.shadowColor = chal.color;
+                    gameCtx.shadowBlur = 22;
+                    gameCtx.lineWidth = 10;
+                    gameCtx.lineCap = "round";
+                    gameCtx.stroke();
+                }
+
+                gameCtx.fillStyle = "#FFFFFF";
+                gameCtx.font = "900 15px 'Noto Sans TC', sans-serif";
+                gameCtx.textAlign = "center";
+                gameCtx.fillText(`${chal.icon} ${Math.round(chargeRatio * 100)}%`, ringX, ringY + 6);
+                gameCtx.restore();
+
+                if (gameState.poseHoldFrames >= gameState.poseHoldRequired) {
+                    gameState.score += 300;
+                    gameState.combo += 2;
+                    gameState.maxCombo = Math.max(gameState.maxCombo, gameState.combo);
+                    gameState.poseSuccessCount += 1;
+                    gameState.counts[chal.group] += 2;
+                    gameState.feverEndTime = now + 8000;
+
+                    unlockCompetencySkill(chal.skillUnlocked, chal.color, chal.group);
+                    playTechSound("pose_success");
+                    gameState.screenFlash = { alpha: 0.45, color: chal.color };
+                    gameState.screenShake = 18;
+                    spawnShockwave(w / 2, h * 0.44, chal.color, 340);
+                    spawnBurstParticles(w / 2, h * 0.44, chal.color, 55);
+                    spawnFloatingText(w / 2, h * 0.38, `${chal.icon} ${chal.group} 姿勢共振 +300！`, chal.color, `✦ 解鎖實力：${chal.skillUnlocked}`);
+
+                    gameState.activePoseChallenge = null;
+                    gameState.lastPoseTriggerTime = now;
+                    document.getElementById("pose-frenzy-banner").classList.add("hidden");
+                    updateGameHud();
+                } else if (elapsed >= chal.duration) {
+                    gameState.activePoseChallenge = null;
+                    gameState.lastPoseTriggerTime = now;
+                    document.getElementById("pose-frenzy-banner").classList.add("hidden");
                 }
             }
 
-            // 4. 繪製 MediaPipe 33 點科技感機械骨架與雙手能量光環
+            // 4. 繪製 MediaPipe 33 點霓虹骨架、速度星塵與雙手電弧光束
             const handColliders = [];
+            let activePlasmaArc = null;
+
             if (gameState.latestScreenLandmarks) {
                 const screenLms = gameState.latestScreenLandmarks;
+                const skeletonColor = isOverdrive ? "#FBBF24" : "#38BDF8";
 
                 gameCtx.save();
-                gameCtx.strokeStyle = "rgba(56, 189, 248, 0.85)";
-                gameCtx.shadowColor = "#38BDF8";
-                gameCtx.shadowBlur = 12;
-                gameCtx.lineWidth = 3.2;
+                gameCtx.strokeStyle = isOverdrive ? "rgba(251, 191, 36, 0.92)" : "rgba(56, 189, 248, 0.85)";
+                gameCtx.shadowColor = skeletonColor;
+                gameCtx.shadowBlur = isOverdrive ? 20 : 12;
+                gameCtx.lineWidth = isOverdrive ? 4 : 3.2;
 
                 POSE_CONNECTIONS.forEach(([i, j]) => {
                     const p1 = screenLms[i];
@@ -2573,6 +3094,9 @@
                     }
                 });
 
+                let leftWristPos = null;
+                let rightWristPos = null;
+
                 screenLms.forEach((pt, idx) => {
                     if ((pt.visibility ?? 1) < 0.45) return;
                     const px = pt.x;
@@ -2580,30 +3104,78 @@
                     const isWrist = idx === 15 || idx === 16;
 
                     gameCtx.beginPath();
-                    gameCtx.arc(px, py, isWrist ? 10 : 4.2, 0, Math.PI * 2);
-                    gameCtx.fillStyle = isWrist ? "#FDE68A" : "#34D399";
+                    gameCtx.arc(px, py, isWrist ? 11 : 4.2, 0, Math.PI * 2);
+                    gameCtx.fillStyle = isWrist ? "#FDE68A" : (isOverdrive ? "#FB7185" : "#34D399");
                     gameCtx.fill();
 
                     if (isWrist) {
-                        handColliders.push({ x: px, y: py, radius: 44 });
-                        gameCtx.beginPath();
-                        gameCtx.arc(px, py, 34 + Math.sin(now * 0.012) * 4, 0, Math.PI * 2);
-                        gameCtx.strokeStyle = "#FBBF24";
-                        gameCtx.lineWidth = 2.5;
-                        gameCtx.stroke();
+                        const side = idx === 15 ? "left" : "right";
+                        if (side === "left") leftWristPos = { x: px, y: py };
+                        else rightWristPos = { x: px, y: py };
 
-                        const trailArr = idx === 15 ? gameState.wristTrails.left : gameState.wristTrails.right;
+                        const prev = gameState.prevWrists[side];
+                        if (prev) {
+                            const speed = Math.hypot(px - prev.x, py - prev.y);
+                            if (speed > 14) {
+                                gameState.particles.push({
+                                    x: px + (Math.random() - 0.5) * 16,
+                                    y: py + (Math.random() - 0.5) * 16,
+                                    vx: (Math.random() - 0.5) * 3,
+                                    vy: (Math.random() - 0.5) * 3,
+                                    radius: 2 + Math.random() * 2.5,
+                                    color: isOverdrive ? "#FBBF24" : "#38BDF8",
+                                    alpha: 0.95
+                                });
+                            }
+                        }
+                        gameState.prevWrists[side] = { x: px, y: py };
+
+                        const colliderRadius = isOverdrive ? 64 : 44;
+                        handColliders.push({ x: px, y: py, radius: colliderRadius });
+
+                        gameCtx.save();
+                        gameCtx.translate(px, py);
+                        gameCtx.rotate(now * (isOverdrive ? 0.009 : 0.005));
+                        gameCtx.beginPath();
+                        gameCtx.arc(0, 0, (isOverdrive ? 48 : 34) + Math.sin(now * 0.012) * 4, 0, Math.PI * 2);
+                        gameCtx.strokeStyle = isOverdrive ? "#FBBF24" : "#38BDF8";
+                        gameCtx.lineWidth = isOverdrive ? 3.2 : 2.5;
+                        gameCtx.setLineDash([12, 6]);
+                        gameCtx.stroke();
+                        gameCtx.restore();
+
+                        const trailArr = gameState.wristTrails[side];
                         trailArr.push({ x: px, y: py });
-                        if (trailArr.length > 10) trailArr.shift();
+                        if (trailArr.length > 14) trailArr.shift();
                     }
                 });
                 gameCtx.restore();
 
+                // 雙手靠近時產生高壓等離子電弧光束，可直接連鎖橫掃擊破能量球
+                if (leftWristPos && rightWristPos) {
+                    const wristDist = Math.hypot(leftWristPos.x - rightWristPos.x, leftWristPos.y - rightWristPos.y);
+                    if (wristDist < 280 || detectedPose === "namaste" || isOverdrive) {
+                        activePlasmaArc = { x1: leftWristPos.x, y1: leftWristPos.y, x2: rightWristPos.x, y2: rightWristPos.y };
+                        drawLightningArc(
+                            gameCtx,
+                            leftWristPos.x,
+                            leftWristPos.y,
+                            rightWristPos.x,
+                            rightWristPos.y,
+                            isOverdrive ? "#FBBF24" : "#38BDF8",
+                            "#A855F7"
+                        );
+                    }
+                }
+
                 [gameState.wristTrails.left, gameState.wristTrails.right].forEach(trail => {
                     for (let i = 1; i < trail.length; i++) {
                         const alpha = i / trail.length;
-                        gameCtx.strokeStyle = `rgba(251, 191, 36, ${alpha * 0.55})`;
-                        gameCtx.lineWidth = alpha * 8;
+                        gameCtx.strokeStyle = isOverdrive
+                            ? `rgba(251, 191, 36, ${alpha * 0.72})`
+                            : `rgba(56, 189, 248, ${alpha * 0.58})`;
+                        gameCtx.lineWidth = alpha * (isOverdrive ? 12 : 8);
+                        gameCtx.lineCap = "round";
                         gameCtx.beginPath();
                         gameCtx.moveTo(trail[i - 1].x, trail[i - 1].y);
                         gameCtx.lineTo(trail[i].x, trail[i].y);
@@ -2612,17 +3184,98 @@
                 });
             }
 
-            // 5. 生成並更新掉落的三大課群能量球與突波雜訊
-            const spawnInterval = Math.max(480, 920 - (60 - gameState.timeLeft) * 6);
+            // 4.5 BOSS 級「三課群融合超導核心 (Mega Core)」
+            if (gameState.bossCore) {
+                const boss = gameState.bossCore;
+                boss.angle += 0.03;
+                boss.x = w * 0.5 + Math.sin(now * 0.0018) * Math.min(180, w * 0.25);
+                boss.y = h * 0.34 + Math.cos(now * 0.0024) * 28;
+                if (boss.hitCooldown > 0) boss.hitCooldown -= 1;
+
+                gameCtx.save();
+                gameCtx.translate(boss.x, boss.y);
+                const ringColors = ["#38BDF8", "#34D399", "#FBBF24"];
+                ringColors.forEach((rc, rIdx) => {
+                    gameCtx.save();
+                    gameCtx.rotate(boss.angle * (rIdx % 2 === 0 ? 1.4 : -1.4) + rIdx);
+                    gameCtx.beginPath();
+                    gameCtx.ellipse(0, 0, boss.radius + 12, (boss.radius + 12) * 0.42, 0, 0, Math.PI * 2);
+                    gameCtx.strokeStyle = rc;
+                    gameCtx.shadowColor = rc;
+                    gameCtx.shadowBlur = 18;
+                    gameCtx.lineWidth = 3;
+                    gameCtx.stroke();
+                    gameCtx.restore();
+                });
+
+                gameCtx.beginPath();
+                gameCtx.arc(0, 0, boss.radius * 0.65, 0, Math.PI * 2);
+                gameCtx.fillStyle = "rgba(15, 23, 42, 0.92)";
+                gameCtx.fill();
+                gameCtx.lineWidth = 3.5;
+                gameCtx.strokeStyle = "#FDE68A";
+                gameCtx.stroke();
+
+                gameCtx.fillStyle = "#FDE68A";
+                gameCtx.font = "900 13px 'Noto Sans TC', sans-serif";
+                gameCtx.textAlign = "center";
+                gameCtx.fillText(`超導核心 HP:${boss.hp}`, 0, 4);
+                gameCtx.restore();
+
+                if (boss.hitCooldown === 0) {
+                    const hitBoss = handColliders.some(hand => Math.hypot(boss.x - hand.x, boss.y - hand.y) < boss.radius + hand.radius);
+                    if (hitBoss) {
+                        boss.hp -= 1;
+                        boss.hitCooldown = 18;
+                        gameState.screenShake = 14;
+                        playTechSound("catch");
+                        spawnShockwave(boss.x, boss.y, "#FDE68A", 180);
+                        spawnBurstParticles(boss.x, boss.y, "#FBBF24", 26);
+
+                        if (boss.hp <= 0) {
+                            gameState.score += 500;
+                            gameState.combo += 3;
+                            gameState.maxCombo = Math.max(gameState.maxCombo, gameState.combo);
+                            gameState.feverEndTime = now + 8000;
+                            gameState.orbs = gameState.orbs.filter(o => !o.isHazard);
+                            gameState.screenFlash = { alpha: 0.6, color: "#FDE68A" };
+                            gameState.screenShake = 26;
+                            playTechSound("pose_success");
+
+                            spawnShockwave(boss.x, boss.y, "#38BDF8", 480);
+                            spawnShockwave(boss.x, boss.y, "#34D399", 360);
+                            spawnShockwave(boss.x, boss.y, "#FBBF24", 240);
+                            spawnBurstParticles(boss.x, boss.y, "#FDE68A", 85);
+                            spawnFloatingText(boss.x, boss.y, "💥 超導核心融合成功 +500！", "#FDE68A", "全屏突波淨化 · 啟動黃金 FEVER！");
+                            gameState.bossCore = null;
+                            updateGameHud();
+                        } else {
+                            spawnFloatingText(boss.x, boss.y - 30, `⚡ 充能重擊！剩餘 ${boss.hp} 次`, "#38BDF8");
+                        }
+                    }
+                }
+            }
+
+            // 5. 生成並更新掉落的三大課群能量球
+            const spawnInterval = Math.max(440, (isOverdrive ? 680 : 900) - (60 - gameState.timeLeft) * 5);
             if (now - gameState.lastSpawnTime > spawnInterval) {
                 gameState.lastSpawnTime = now;
-                const template = ORB_TYPES[Math.floor(Math.random() * ORB_TYPES.length)];
+                let template = ORB_TYPES[Math.floor(Math.random() * ORB_TYPES.length)];
+                if (isOverdrive && !template.isHazard && Math.random() < 0.45) {
+                    template = {
+                        ...template,
+                        label: `黃金${template.label}`,
+                        short: `★${template.short}`,
+                        points: 200,
+                        isGolden: true
+                    };
+                }
                 const margin = Math.min(110, w * 0.14);
                 gameState.orbs.push({
                     ...template,
                     x: margin + Math.random() * (w - margin * 2),
                     y: -36,
-                    radius: template.isHazard ? 26 : 30,
+                    radius: template.isHazard ? 26 : (template.isGolden ? 35 : 31),
                     vy: 3.2 + Math.random() * 2.4 + (60 - gameState.timeLeft) * 0.035,
                     wobblePhase: Math.random() * Math.PI * 2
                 });
@@ -2634,18 +3287,18 @@
                 orb.x += Math.sin(now * 0.004 + orb.wobblePhase) * 1.1;
 
                 gameCtx.save();
-                gameCtx.shadowColor = orb.color;
-                gameCtx.shadowBlur = 18;
+                gameCtx.shadowColor = orb.isGolden ? "#FDE68A" : orb.color;
+                gameCtx.shadowBlur = orb.isGolden ? 26 : 20;
                 gameCtx.beginPath();
                 gameCtx.arc(orb.x, orb.y, orb.radius, 0, Math.PI * 2);
-                gameCtx.fillStyle = "rgba(15, 23, 42, 0.85)";
+                gameCtx.fillStyle = orb.isGolden ? "rgba(120, 53, 15, 0.88)" : "rgba(15, 23, 42, 0.88)";
                 gameCtx.fill();
-                gameCtx.lineWidth = 3;
-                gameCtx.strokeStyle = orb.color;
+                gameCtx.lineWidth = orb.isGolden ? 4 : 3;
+                gameCtx.strokeStyle = orb.isGolden ? "#FDE68A" : orb.color;
                 gameCtx.stroke();
 
                 gameCtx.fillStyle = "#FFFFFF";
-                gameCtx.font = "bold 12px 'Noto Sans TC', sans-serif";
+                gameCtx.font = "bold 11.5px 'Noto Sans TC', sans-serif";
                 gameCtx.textAlign = "center";
                 gameCtx.textBaseline = "middle";
                 gameCtx.fillText(orb.short, orb.x, orb.y);
@@ -2659,25 +3312,54 @@
                         break;
                     }
                 }
+                if (!caught && !orb.isHazard && activePlasmaArc) {
+                    const arcDist = distToSegment(orb.x, orb.y, activePlasmaArc.x1, activePlasmaArc.y1, activePlasmaArc.x2, activePlasmaArc.y2);
+                    if (arcDist < orb.radius + 16) {
+                        caught = true;
+                    }
+                }
 
                 if (caught) {
                     if (orb.isHazard) {
                         gameState.score = Math.max(0, gameState.score + orb.points);
                         gameState.combo = 0;
+                        gameState.feverEndTime = 0;
+                        gameState.screenShake = 18;
+                        gameState.screenFlash = { alpha: 0.35, color: "#FB7185" };
                         playTechSound("hazard");
-                        spawnBurstParticles(orb.x, orb.y, "#FB7185", 24);
-                        spawnFloatingText(orb.x, orb.y - 15, "突波干擾 -120!", "#FB7185");
+                        spawnShockwave(orb.x, orb.y, "#FB7185", 160);
+                        spawnBurstParticles(orb.x, orb.y, "#FB7185", 28);
+                        spawnFloatingText(orb.x, orb.y - 15, "突波干擾 -120!", "#FB7185", "連擊歸零");
                     } else {
+                        const prevCombo = gameState.combo;
                         gameState.combo += 1;
                         gameState.maxCombo = Math.max(gameState.maxCombo, gameState.combo);
-                        const bonus = Math.min(100, (gameState.combo - 1) * 10);
+                        const bonus = Math.min(120, (gameState.combo - 1) * 10);
                         const gained = orb.points + bonus;
                         gameState.score += gained;
                         gameState.counts[orb.group] += 1;
 
-                        playTechSound("catch");
-                        spawnBurstParticles(orb.x, orb.y, orb.color, 20);
-                        spawnFloatingText(orb.x, orb.y - 15, `${orb.label} +${gained}`, orb.color);
+                        const unlockedSkill = orb.skills[Math.floor(Math.random() * orb.skills.length)];
+                        unlockCompetencySkill(unlockedSkill, orb.color, orb.group);
+
+                        if (prevCombo < 5 && gameState.combo >= 5) {
+                            gameState.feverEndTime = now + 8000;
+                            playTechSound("overdrive");
+                            gameState.screenFlash = { alpha: 0.38, color: "#FBBF24" };
+                            spawnFloatingText(w * 0.5, h * 0.35, "🔥 8秒黃金 FEVER 狂熱啟動！", "#FBBF24", "雙手護盾擴大 · 掉落雙倍黃金核心！");
+                        } else {
+                            playTechSound("catch");
+                        }
+
+                        spawnShockwave(orb.x, orb.y, orb.isGolden ? "#FDE68A" : orb.color, 145);
+                        spawnBurstParticles(orb.x, orb.y, orb.isGolden ? "#FDE68A" : orb.color, 26);
+                        spawnFloatingText(
+                            orb.x,
+                            orb.y - 18,
+                            `${orb.label} +${gained}`,
+                            orb.isGolden ? "#FDE68A" : orb.color,
+                            `✦ 實力：${unlockedSkill}`
+                        );
                     }
                     updateGameHud();
                     gameState.orbs.splice(i, 1);
@@ -2689,12 +3371,30 @@
                 }
             }
 
-            // 6. 更新與繪製爆炸粒子特效與浮動得分文字
+            // 6. 繪製擴散衝擊波、爆炸粒子與雙行浮動實力得分文字
+            for (let i = gameState.shockwaves.length - 1; i >= 0; i--) {
+                const sw = gameState.shockwaves[i];
+                sw.radius += 7.5;
+                sw.alpha -= 0.042;
+                if (sw.alpha <= 0 || sw.radius >= sw.maxRadius) {
+                    gameState.shockwaves.splice(i, 1);
+                    continue;
+                }
+                gameCtx.save();
+                gameCtx.globalAlpha = sw.alpha;
+                gameCtx.strokeStyle = sw.color;
+                gameCtx.lineWidth = 3.5;
+                gameCtx.beginPath();
+                gameCtx.arc(sw.x, sw.y, sw.radius, 0, Math.PI * 2);
+                gameCtx.stroke();
+                gameCtx.restore();
+            }
+
             for (let i = gameState.particles.length - 1; i >= 0; i--) {
                 const p = gameState.particles[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.alpha -= 0.032;
+                p.alpha -= 0.03;
                 if (p.alpha <= 0) {
                     gameState.particles.splice(i, 1);
                     continue;
@@ -2711,21 +3411,29 @@
             for (let i = gameState.floatingTexts.length - 1; i >= 0; i--) {
                 const ft = gameState.floatingTexts[i];
                 ft.y += ft.vy;
-                ft.alpha -= 0.022;
+                ft.alpha -= 0.019;
                 if (ft.alpha <= 0) {
                     gameState.floatingTexts.splice(i, 1);
                     continue;
                 }
                 gameCtx.save();
                 gameCtx.globalAlpha = ft.alpha;
-                gameCtx.font = "900 15px 'Noto Sans TC', sans-serif";
+                gameCtx.font = "900 16px 'Noto Sans TC', sans-serif";
                 gameCtx.textAlign = "center";
                 gameCtx.fillStyle = ft.color;
-                gameCtx.shadowColor = "rgba(0,0,0,0.85)";
-                gameCtx.shadowBlur = 6;
+                gameCtx.shadowColor = "rgba(0,0,0,0.92)";
+                gameCtx.shadowBlur = 8;
                 gameCtx.fillText(ft.text, ft.x, ft.y);
+
+                if (ft.subText) {
+                    gameCtx.font = "700 12px 'Noto Sans TC', sans-serif";
+                    gameCtx.fillStyle = "#F8FAFC";
+                    gameCtx.fillText(ft.subText, ft.x, ft.y + 19);
+                }
                 gameCtx.restore();
             }
+
+            gameCtx.restore();
         }
     </script>
 </body>
